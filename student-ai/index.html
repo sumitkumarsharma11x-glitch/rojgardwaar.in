@@ -41,6 +41,12 @@
     h1 { margin:8px 0 7px; font-size:clamp(27px,4vw,38px); line-height:1.15; letter-spacing:-.035em; }
     .hero p { margin:0; color:var(--ink-soft); font-size:15px; }
     .workspace { background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
+    .study-profile { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; padding:13px 17px; background:#fffaf0; border-bottom:1px solid var(--line); }
+    .profile-field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+    .profile-field label { color:#80612b; font-size:11px; font-weight:800; }
+    .profile-field select { width:100%; min-width:0; border:1px solid #e0d5bd; border-radius:9px; padding:9px 10px; color:var(--ink); background:#fff; font:inherit; font-size:12px; outline-color:var(--gold); }
+    .level-hint { grid-column:1/-1; color:var(--ink-soft); font-size:11px; line-height:1.5; margin-top:-2px; }
+    @media(max-width:600px) { .study-profile { grid-template-columns:1fr 1fr; padding:11px 12px; } .profile-field:last-of-type { grid-column:1/-1; } .level-hint { grid-column:1/-1; } }
     .workspace-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 17px; border-bottom:1px solid var(--line); background:#fffdfa; }
     .assistant-label { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:750; }
     .status-dot { width:9px; height:9px; border-radius:50%; background:#36a36d; box-shadow:0 0 0 4px #e5f4eb; }
@@ -120,6 +126,47 @@
         <div class="privacy">AI जवाबों को हमेशा जाँच लें</div>
       </div>
 
+      <div class="study-profile" aria-label="अपना पढ़ाई स्तर चुनें">
+        <div class="profile-field">
+          <label for="studyLevel">आप किस स्तर पर पढ़ते हैं?</label>
+          <select id="studyLevel">
+            <option value="nursery">Nursery – LKG – UKG</option>
+            <option value="class1-2">कक्षा 1–2</option>
+            <option value="class3-5" selected>कक्षा 3–5</option>
+            <option value="class6-8">कक्षा 6–8</option>
+            <option value="class9-10">कक्षा 9–10</option>
+            <option value="class11-12">कक्षा 11–12</option>
+            <option value="competitive">Competitive Exams</option>
+          </select>
+        </div>
+        <div class="profile-field">
+          <label for="studySubject">विषय</label>
+          <select id="studySubject">
+            <option value="auto">AI खुद चुने</option>
+            <option value="math">गणित</option>
+            <option value="science">विज्ञान</option>
+            <option value="english">अंग्रेज़ी</option>
+            <option value="hindi">हिंदी</option>
+            <option value="social">पर्यावरण / सामाजिक विज्ञान / GK</option>
+            <option value="reasoning">रीजनिंग</option>
+            <option value="computer">कंप्यूटर</option>
+          </select>
+        </div>
+        <div class="profile-field" id="examField" hidden>
+          <label for="examTrack">परीक्षा चुनें</label>
+          <select id="examTrack">
+            <option value="general">सामान्य प्रतियोगी परीक्षा</option>
+            <option value="railway">Railway (RRB)</option>
+            <option value="ssc">SSC</option>
+            <option value="banking">Banking</option>
+            <option value="upsc">UPSC / State PSC</option>
+            <option value="police">Police / Defence</option>
+            <option value="other">अन्य परीक्षा</option>
+          </select>
+        </div>
+        <div class="level-hint" id="levelHint">🌱 छोटी-छोटी बातें, आसान उदाहरण और मज़ेदार अभ्यास।</div>
+      </div>
+
       <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions">
         <div class="welcome" id="welcome">
           <div class="welcome-icon">✦</div>
@@ -160,6 +207,11 @@
       const sendButton = document.getElementById("sendButton");
       const newChatButton = document.getElementById("newChat");
       const counter = document.getElementById("counter");
+      const studyLevel = document.getElementById("studyLevel");
+      const studySubject = document.getElementById("studySubject");
+      const examTrack = document.getElementById("examTrack");
+      const examField = document.getElementById("examField");
+      const levelHint = document.getElementById("levelHint");
       const history = [];
       let cachedModels = null;
       let busy = false;
@@ -167,6 +219,27 @@
 
       document.getElementById("year").textContent = new Date().getFullYear();
 
+      const levelInstructions = {
+        nursery: 'The learner is in Nursery, LKG or UKG (about 3-6 years old). Use very simple, warm language and tiny sentences. Teach through familiar objects, colors, shapes, animals, sounds, counting, rhymes and playful examples. Ask only one tiny question at a time. Avoid abstract explanations, long paragraphs, scary topics and complex vocabulary. Be patient and encouraging. When useful, suggest asking a parent or teacher to help.',
+        'class1-2': 'The learner is in Class 1-2. Use very simple Hindi, short sentences and examples from home, school, toys, animals and games. Explain one small idea at a time. For maths, show tiny steps and simple numbers. End with one easy practice question.',
+        'class3-5': 'The learner is in Class 3-5. Use easy Hindi, everyday examples, short sections and step-by-step explanations. Explain difficult words simply. For maths show each step. End with one or two suitable practice questions when helpful.',
+        'class6-8': 'The learner is in Class 6-8. Use clear school-level Hindi, definitions, examples, step-by-step explanations and practice questions. Align broadly with NCERT level without pretending to quote a textbook.',
+        'class9-10': 'The learner is in Class 9-10. Explain at secondary-school level with definitions, formulas, worked examples, board-exam points and MCQs when useful.',
+        'class11-12': 'The learner is in Class 11-12. Use senior-secondary depth, correct terminology, derivations and worked solutions where relevant.',
+        competitive: 'The learner is preparing for a competitive examination. Focus on the selected exam, syllabus-style concepts, speed, accuracy, formulas, reasoning techniques and exam-style MCQs with explanations. Do not claim questions are official previous-year questions unless verified.'
+      };
+      function updateStudyProfile() {
+        const competitive = studyLevel.value === 'competitive';
+        examField.hidden = !competitive;
+        const hints = { nursery:'🌈 खेल-खेल में सीखें: रंग, आकार, गिनती और अक्षर।', 'class1-2':'⭐ आसान शब्द, छोटी कहानियाँ और शुरुआती गणित।', 'class3-5':'🌱 आसान उदाहरण, स्कूल की पढ़ाई और मज़ेदार अभ्यास।', 'class6-8':'📘 स्कूल के कॉन्सेप्ट, NCERT स्तर और अभ्यास।', 'class9-10':'🎯 बोर्ड परीक्षा, कॉन्सेप्ट और MCQ।', 'class11-12':'📚 गहराई से पढ़ाई, सूत्र और हल किए उदाहरण।', competitive:'🏆 चुनी हुई प्रतियोगी परीक्षा के अनुसार तैयारी।' };
+        levelHint.textContent = hints[studyLevel.value];
+      }
+      function buildStudentContext(question) {
+        const subjects = {auto:'Detect the subject from the question',math:'Mathematics',science:'Science',english:'English',hindi:'Hindi',social:'Environmental Studies / Social Science / General Knowledge',reasoning:'Reasoning',computer:'Computer'};
+        const exams = {general:'General competitive exams',railway:'Railway RRB examinations',ssc:'SSC examinations',banking:'Banking examinations',upsc:'UPSC and State PSC examinations',police:'Police and Defence examinations',other:'Other competitive examinations'};
+        const examLine = studyLevel.value === 'competitive' ? 'Exam target: '+exams[examTrack.value]+'.' : '';
+        return '[STUDENT PROFILE]\n' + levelInstructions[studyLevel.value] + '\nSubject: ' + subjects[studySubject.value] + '. ' + examLine + '\nAnswer in age-appropriate language. Be accurate, kind and clear. For young children, keep answers very short and playful. For maths, show steps. For MCQs, explain the correct answer. Do not invent textbook references.\nStudent question: ' + question;
+      }
       function scrollToBottom() {
         messagesEl.scrollTop = messagesEl.scrollHeight;
       }
@@ -222,7 +295,7 @@
         if (!text || busy) return;
 
         addMessage("user", text);
-        history.push({ role: "user", content: text });
+        history.push({ role: "user", content: buildStudentContext(text) });
         input.value = "";
         updateCounter();
         autoResize();
@@ -270,6 +343,9 @@
         input.style.height = "auto";
         input.style.height = Math.min(input.scrollHeight, 150) + "px";
       }
+
+      studyLevel.addEventListener("change", updateStudyProfile);
+      updateStudyProfile();
 
       form.addEventListener("submit", event => {
         event.preventDefault();
