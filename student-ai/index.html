@@ -47,15 +47,19 @@
     .profile-field select { width:100%; min-width:0; border:1px solid #e0d5bd; border-radius:9px; padding:9px 10px; color:var(--ink); background:#fff; font:inherit; font-size:12px; outline-color:var(--gold); }
     .level-hint { grid-column:1/-1; color:var(--ink-soft); font-size:11px; line-height:1.5; margin-top:-2px; }
     @media(max-width:600px) { .study-profile { grid-template-columns:1fr 1fr; padding:11px 12px; } .profile-field:last-of-type { grid-column:1/-1; } .level-hint { grid-column:1/-1; } }
-    .auth-panel { padding:13px 17px; border-bottom:1px solid var(--line); background:#fbfcff; display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
-    .auth-panel button { border:1px solid #d8deea; border-radius:9px; padding:9px 12px; background:#fff; color:var(--ink); font-size:12px; font-weight:700; }
+    .auth-panel[hidden] { display:none !important; }
+    .auth-panel { position:fixed; inset:0; z-index:1000; display:flex; flex-wrap:wrap; align-content:flex-start; align-items:center; gap:10px; width:min(440px,calc(100% - 28px)); height:max-content; margin:auto; padding:22px; border:1px solid var(--line); border-radius:17px; background:#fff; box-shadow:0 24px 80px rgba(13,25,46,.28); }
+    .auth-panel::before { content:""; position:fixed; inset:0; z-index:-1; background:rgba(15,25,43,.48); }
+    .auth-panel button { border:1px solid #d8deea; border-radius:9px; padding:10px 12px; background:#fff; color:var(--ink); font-size:12px; font-weight:700; }
     .auth-panel .google-btn { background:#fff; border-color:#cbd3e1; }
     .auth-panel .auth-primary { background:var(--ink); color:#fff; border-color:var(--ink); }
     .auth-panel .auth-logout { margin-left:auto; }
     .auth-email { display:flex; flex-wrap:wrap; gap:7px; width:100%; }
-    .auth-email input { min-width:150px; flex:1; border:1px solid #d8deea; border-radius:8px; padding:9px 10px; font:inherit; font-size:12px; }
+    .auth-email input { min-width:150px; flex:1; border:1px solid #d8deea; border-radius:8px; padding:10px; font:inherit; font-size:12px; }
     .auth-message { width:100%; color:var(--ink-soft); font-size:11px; }
     .auth-user { font-size:12px; color:var(--green); font-weight:700; overflow-wrap:anywhere; }
+    .auth-title { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:17px; font-weight:800; margin-bottom:4px; }
+    .auth-close { width:32px; height:32px; padding:0 !important; font-size:18px !important; }
     .workspace-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 17px; border-bottom:1px solid var(--line); background:#fffdfa; }
     .assistant-label { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:750; }
     .status-dot { width:9px; height:9px; border-radius:50%; background:#36a36d; box-shadow:0 0 0 4px #e5f4eb; }
@@ -117,6 +121,7 @@
       </a>
       <div class="top-actions">
         <a class="top-link" href="../home.html" target="_self">← RojgarDwaar Home</a>
+        <button class="top-link" id="accountButton" type="button">Login / Account</button>
         <button class="new-chat" id="newChat" type="button">＋ New Chat</button>
       </div>
     </div>
@@ -135,7 +140,8 @@
         <div class="privacy">AI जवाबों को हमेशा जाँच लें</div>
       </div>
 
-      <div class="auth-panel" id="authPanel" aria-label="विद्यार्थी लॉगिन">
+      <div class="auth-panel" id="authPanel" aria-label="विद्यार्थी लॉगिन" hidden>
+        <div class="auth-title"><span>अपने अकाउंट में लॉगिन करें</span><button class="auth-close" id="closeAuth" type="button" aria-label="Close">×</button></div>
         <button class="google-btn" id="googleLogin" type="button">🌐 Continue with Google</button>
         <button id="showEmailAuth" type="button">Email से Login / Signup</button>
         <span class="auth-user" id="authUser" hidden></span>
@@ -227,7 +233,13 @@
       const SUPABASE_URL = "https://oiyhwxscemdmpujshoyh.supabase.co";
       const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mazhBwNeT97WRQwvZ_2v-w_jagcZPG5";
       const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      const accountButton = document.getElementById("accountButton");
+      const authPanel = document.getElementById("authPanel");
+      const closeAuthButton = document.getElementById("closeAuth");
       const googleLoginButton = document.getElementById("googleLogin");
+      accountButton.addEventListener("click", () => { authPanel.hidden = false; });
+      closeAuthButton.addEventListener("click", () => { authPanel.hidden = true; });
+      authPanel.addEventListener("click", (event) => { if (event.target === authPanel) authPanel.hidden = true; });
       const showEmailAuthButton = document.getElementById("showEmailAuth");
       const emailAuthForm = document.getElementById("emailAuthForm");
       const authEmail = document.getElementById("authEmail");
@@ -249,7 +261,11 @@
         showEmailAuthButton.hidden = !!user;
         emailAuthForm.hidden = !!user || emailAuthForm.dataset.open !== "true";
         authUser.textContent = user ? "लॉगिन: " + (user.email || "Google account") : "";
-        if (user) setAuthMessage("आप सफलतापूर्वक लॉगिन हैं।");
+        accountButton.textContent = user ? "My Account" : "Login";
+        if (user) {
+          setAuthMessage("आप सफलतापूर्वक लॉगिन हैं।");
+          authPanel.hidden = true;
+        }
       }
       googleLoginButton.addEventListener("click", async () => {
         googleLoginButton.disabled = true;
