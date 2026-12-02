@@ -47,6 +47,15 @@
     .profile-field select { width:100%; min-width:0; border:1px solid #e0d5bd; border-radius:9px; padding:9px 10px; color:var(--ink); background:#fff; font:inherit; font-size:12px; outline-color:var(--gold); }
     .level-hint { grid-column:1/-1; color:var(--ink-soft); font-size:11px; line-height:1.5; margin-top:-2px; }
     @media(max-width:600px) { .study-profile { grid-template-columns:1fr 1fr; padding:11px 12px; } .profile-field:last-of-type { grid-column:1/-1; } .level-hint { grid-column:1/-1; } }
+    .auth-panel { padding:13px 17px; border-bottom:1px solid var(--line); background:#fbfcff; display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+    .auth-panel button { border:1px solid #d8deea; border-radius:9px; padding:9px 12px; background:#fff; color:var(--ink); font-size:12px; font-weight:700; }
+    .auth-panel .google-btn { background:#fff; border-color:#cbd3e1; }
+    .auth-panel .auth-primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .auth-panel .auth-logout { margin-left:auto; }
+    .auth-email { display:flex; flex-wrap:wrap; gap:7px; width:100%; }
+    .auth-email input { min-width:150px; flex:1; border:1px solid #d8deea; border-radius:8px; padding:9px 10px; font:inherit; font-size:12px; }
+    .auth-message { width:100%; color:var(--ink-soft); font-size:11px; }
+    .auth-user { font-size:12px; color:var(--green); font-weight:700; overflow-wrap:anywhere; }
     .workspace-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 17px; border-bottom:1px solid var(--line); background:#fffdfa; }
     .assistant-label { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:750; }
     .status-dot { width:9px; height:9px; border-radius:50%; background:#36a36d; box-shadow:0 0 0 4px #e5f4eb; }
@@ -126,6 +135,20 @@
         <div class="privacy">AI जवाबों को हमेशा जाँच लें</div>
       </div>
 
+      <div class="auth-panel" id="authPanel" aria-label="विद्यार्थी लॉगिन">
+        <button class="google-btn" id="googleLogin" type="button">🌐 Continue with Google</button>
+        <button id="showEmailAuth" type="button">Email से Login / Signup</button>
+        <span class="auth-user" id="authUser" hidden></span>
+        <button class="auth-logout" id="logoutButton" type="button" hidden>Logout</button>
+        <form class="auth-email" id="emailAuthForm" hidden>
+          <input id="authEmail" type="email" placeholder="Email address" autocomplete="email" required>
+          <input id="authPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)" autocomplete="current-password" minlength="6" required>
+          <button class="auth-primary" type="submit" id="emailLoginButton">Login</button>
+          <button type="button" id="emailSignupButton">Signup</button>
+        </form>
+        <div class="auth-message" id="authMessage" role="status">लॉगिन वैकल्पिक है। AI chat बिना लॉगिन भी इस्तेमाल कर सकते हैं।</div>
+      </div>
+
       <div class="study-profile" aria-label="अपना पढ़ाई स्तर चुनें">
         <div class="profile-field">
           <label for="studyLevel">आप किस स्तर पर पढ़ते हैं?</label>
@@ -196,10 +219,78 @@
 
   <footer class="site-footer">© <span id="year"></span> RojgarDwaar · Student AI</footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (() => {
       "use strict";
       const API_BASE = "https://student-ai-api.sumitkumarsharma-11x.workers.dev";
+      const SUPABASE_URL = "https://oiyhwxscemdmpujshoyh.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mazhBwNeT97WRQwvZ_2v-w_jagcZPG5";
+      const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      const googleLoginButton = document.getElementById("googleLogin");
+      const showEmailAuthButton = document.getElementById("showEmailAuth");
+      const emailAuthForm = document.getElementById("emailAuthForm");
+      const authEmail = document.getElementById("authEmail");
+      const authPassword = document.getElementById("authPassword");
+      const emailLoginButton = document.getElementById("emailLoginButton");
+      const emailSignupButton = document.getElementById("emailSignupButton");
+      const authUser = document.getElementById("authUser");
+      const logoutButton = document.getElementById("logoutButton");
+      const authMessage = document.getElementById("authMessage");
+      function setAuthMessage(message, isError = false) {
+        authMessage.textContent = message;
+        authMessage.style.color = isError ? "#a83d35" : "";
+      }
+      function renderAuthSession(session) {
+        const user = session && session.user;
+        authUser.hidden = !user;
+        logoutButton.hidden = !user;
+        googleLoginButton.hidden = !!user;
+        showEmailAuthButton.hidden = !!user;
+        emailAuthForm.hidden = !!user || emailAuthForm.dataset.open !== "true";
+        authUser.textContent = user ? "लॉगिन: " + (user.email || "Google account") : "";
+        if (user) setAuthMessage("आप सफलतापूर्वक लॉगिन हैं।");
+      }
+      googleLoginButton.addEventListener("click", async () => {
+        googleLoginButton.disabled = true;
+        setAuthMessage("Google Login खोला जा रहा है…");
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: window.location.origin + "/student-ai/" }
+        });
+        if (error) { setAuthMessage(error.message, true); googleLoginButton.disabled = false; }
+      });
+      showEmailAuthButton.addEventListener("click", () => {
+        emailAuthForm.dataset.open = "true";
+        emailAuthForm.hidden = false;
+        authEmail.focus();
+      });
+      emailAuthForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const { error } = await supabaseClient.auth.signInWithPassword({ email: authEmail.value.trim(), password: authPassword.value });
+        if (error) setAuthMessage(error.message, true);
+      });
+      emailSignupButton.addEventListener("click", async () => {
+        if (!emailAuthForm.reportValidity()) return;
+        const { data, error } = await supabaseClient.auth.signUp({
+          email: authEmail.value.trim(),
+          password: authPassword.value,
+          options: { emailRedirectTo: window.location.origin + "/student-ai/" }
+        });
+        if (error) setAuthMessage(error.message, true);
+        else if (!data.session) setAuthMessage("Signup शुरू हो गया है। अपने Email में आया confirmation link खोलें।");
+        else setAuthMessage("आपका अकाउंट बन गया है।");
+      });
+      logoutButton.addEventListener("click", async () => {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) setAuthMessage(error.message, true);
+        else setAuthMessage("आप Logout हो गए हैं।");
+      });
+      supabaseClient.auth.onAuthStateChange((_event, session) => renderAuthSession(session));
+      supabaseClient.auth.getSession().then(({ data, error }) => {
+        if (error) setAuthMessage(error.message, true);
+        renderAuthSession(data && data.session);
+      });
       const messagesEl = document.getElementById("messages");
       const welcomeEl = document.getElementById("welcome");
       const form = document.getElementById("chatForm");
