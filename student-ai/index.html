@@ -116,12 +116,12 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../home.html" target="_self" aria-label="RojgarDwaar home">
+      <a class="brand" href="../index.html" target="_self" aria-label="RojgarDwaar home">
         <span class="brand-icon">🎓</span>
         <span><span class="brand-name">RojgarDwaar</span><span class="brand-sub">Student AI</span></span>
       </a>
       <div class="top-actions">
-        <a class="top-link" href="../home.html" target="_self">← RojgarDwaar Home</a>
+        <a class="top-link" href="../index.html" target="_self">← RojgarDwaar Home</a>
         <button class="top-link" id="accountButton" type="button">Login / Account</button>
         <button class="new-chat" id="newChat" type="button">＋ New Chat</button>
       </div>
@@ -233,100 +233,112 @@
       const API_BASE = "https://student-ai-api.sumitkumarsharma-11x.workers.dev";
       const SUPABASE_URL = "https://oiyhwxscemdmpujshoyh.supabase.co";
       const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mazhBwNeT97WRQwvZ_2v-w_jagcZPG5";
-      const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-      const accountButton = document.getElementById("accountButton");
-      const authPanel = document.getElementById("authPanel");
-      const closeAuthButton = document.getElementById("closeAuth");
-      const googleLoginButton = document.getElementById("googleLogin");
-      accountButton.addEventListener("click", () => { authPanel.hidden = false; });
-      closeAuthButton.addEventListener("click", () => { authPanel.hidden = true; });
-      authPanel.addEventListener("click", (event) => { if (event.target === authPanel) authPanel.hidden = true; });
-      const showEmailAuthButton = document.getElementById("showEmailAuth");
-      const emailAuthForm = document.getElementById("emailAuthForm");
-      const authEmail = document.getElementById("authEmail");
-      const authPassword = document.getElementById("authPassword");
-      const emailLoginButton = document.getElementById("emailLoginButton");
-      const emailSignupButton = document.getElementById("emailSignupButton");
-      const authUser = document.getElementById("authUser");
-      const logoutButton = document.getElementById("logoutButton");
-      const authMessage = document.getElementById("authMessage");
-      const dailyCreditsEl = document.getElementById("dailyCredits");
-      async function refreshDailyCredits() {
-        const { data: sessionData } = await supabaseClient.auth.getSession();
-        const user = sessionData && sessionData.session && sessionData.session.user;
-        if (!user) {
-          dailyCreditsEl.textContent = "🎨 Login पर 3 daily image credits";
-          dailyCreditsEl.title = "Image credits इस्तेमाल करने के लिए लॉगिन करें";
-          return;
+      let supabaseClient = null;
+      try {
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const accountButton = document.getElementById("accountButton");
+        const authPanel = document.getElementById("authPanel");
+        const closeAuthButton = document.getElementById("closeAuth");
+        const googleLoginButton = document.getElementById("googleLogin");
+        accountButton.addEventListener("click", () => { authPanel.hidden = false; });
+        closeAuthButton.addEventListener("click", () => { authPanel.hidden = true; });
+        authPanel.addEventListener("click", (event) => { if (event.target === authPanel) authPanel.hidden = true; });
+        const showEmailAuthButton = document.getElementById("showEmailAuth");
+        const emailAuthForm = document.getElementById("emailAuthForm");
+        const authEmail = document.getElementById("authEmail");
+        const authPassword = document.getElementById("authPassword");
+        const emailLoginButton = document.getElementById("emailLoginButton");
+        const emailSignupButton = document.getElementById("emailSignupButton");
+        const authUser = document.getElementById("authUser");
+        const logoutButton = document.getElementById("logoutButton");
+        const authMessage = document.getElementById("authMessage");
+        const dailyCreditsEl = document.getElementById("dailyCredits");
+        async function refreshDailyCredits() {
+          const { data: sessionData } = await supabaseClient.auth.getSession();
+          const user = sessionData && sessionData.session && sessionData.session.user;
+          if (!user) {
+            dailyCreditsEl.textContent = "🎨 Login पर 3 daily image credits";
+            dailyCreditsEl.title = "Image credits इस्तेमाल करने के लिए लॉगिन करें";
+            return;
+          }
+          dailyCreditsEl.textContent = "🎨 Credits लोड हो रहे हैं…";
+          const { data, error } = await supabaseClient.rpc("get_daily_image_credits");
+          if (error || !data || typeof data.credits_remaining !== "number") {
+            dailyCreditsEl.textContent = "🎨 Credits setup बाकी है";
+            dailyCreditsEl.title = "Supabase में Daily Image Credits SQL setup करना बाकी है";
+            return;
+          }
+          dailyCreditsEl.textContent = "🎨 आज के Image Credits: " + data.credits_remaining + "/3";
+          dailyCreditsEl.title = "हर दिन भारत के समय के अनुसार 3 free image credits";
         }
-        dailyCreditsEl.textContent = "🎨 Credits लोड हो रहे हैं…";
-        const { data, error } = await supabaseClient.rpc("get_daily_image_credits");
-        if (error || !data || typeof data.credits_remaining !== "number") {
-          dailyCreditsEl.textContent = "🎨 Credits setup बाकी है";
-          dailyCreditsEl.title = "Supabase में Daily Image Credits SQL setup करना बाकी है";
-          return;
+        function setAuthMessage(message, isError = false) {
+          authMessage.textContent = message;
+          authMessage.style.color = isError ? "#a83d35" : "";
         }
-        dailyCreditsEl.textContent = "🎨 आज के Image Credits: " + data.credits_remaining + "/3";
-        dailyCreditsEl.title = "हर दिन भारत के समय के अनुसार 3 free image credits";
-      }
-      function setAuthMessage(message, isError = false) {
-        authMessage.textContent = message;
-        authMessage.style.color = isError ? "#a83d35" : "";
-      }
-      function renderAuthSession(session) {
-        const user = session && session.user;
-        authUser.hidden = !user;
-        logoutButton.hidden = !user;
-        googleLoginButton.hidden = !!user;
-        showEmailAuthButton.hidden = !!user;
-        emailAuthForm.hidden = !!user || emailAuthForm.dataset.open !== "true";
-        authUser.textContent = user ? "लॉगिन: " + (user.email || "Google account") : "";
-        accountButton.textContent = user ? "My Account" : "Login";
-        if (user) {
-          setAuthMessage("आप सफलतापूर्वक लॉगिन हैं।");
-          authPanel.hidden = true;
+        function renderAuthSession(session) {
+          const user = session && session.user;
+          authUser.hidden = !user;
+          logoutButton.hidden = !user;
+          googleLoginButton.hidden = !!user;
+          showEmailAuthButton.hidden = !!user;
+          emailAuthForm.hidden = !!user || emailAuthForm.dataset.open !== "true";
+          authUser.textContent = user ? "लॉगिन: " + (user.email || "Google account") : "";
+          accountButton.textContent = user ? "My Account" : "Login";
+          if (user) {
+            setAuthMessage("आप सफलतापूर्वक लॉगिन हैं।");
+            authPanel.hidden = true;
+          }
         }
-      }
-      googleLoginButton.addEventListener("click", async () => {
-        googleLoginButton.disabled = true;
-        setAuthMessage("Google Login खोला जा रहा है…");
-        const { error } = await supabaseClient.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: window.location.origin + "/student-ai/" }
+        googleLoginButton.addEventListener("click", async () => {
+          googleLoginButton.disabled = true;
+          setAuthMessage("Google Login खोला जा रहा है…");
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: "google",
+            options: { redirectTo: window.location.origin + "/student-ai/" }
+          });
+          if (error) { setAuthMessage(error.message, true); googleLoginButton.disabled = false; }
         });
-        if (error) { setAuthMessage(error.message, true); googleLoginButton.disabled = false; }
-      });
-      showEmailAuthButton.addEventListener("click", () => {
-        emailAuthForm.dataset.open = "true";
-        emailAuthForm.hidden = false;
-        authEmail.focus();
-      });
-      emailAuthForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const { error } = await supabaseClient.auth.signInWithPassword({ email: authEmail.value.trim(), password: authPassword.value });
-        if (error) setAuthMessage(error.message, true);
-      });
-      emailSignupButton.addEventListener("click", async () => {
-        if (!emailAuthForm.reportValidity()) return;
-        const { data, error } = await supabaseClient.auth.signUp({
-          email: authEmail.value.trim(),
-          password: authPassword.value,
-          options: { emailRedirectTo: window.location.origin + "/student-ai/" }
+        showEmailAuthButton.addEventListener("click", () => {
+          emailAuthForm.dataset.open = "true";
+          emailAuthForm.hidden = false;
+          authEmail.focus();
         });
-        if (error) setAuthMessage(error.message, true);
-        else if (!data.session) setAuthMessage("Signup शुरू हो गया है। अपने Email में आया confirmation link खोलें।");
-        else setAuthMessage("आपका अकाउंट बन गया है।");
-      });
-      logoutButton.addEventListener("click", async () => {
-        const { error } = await supabaseClient.auth.signOut();
-        if (error) setAuthMessage(error.message, true);
-        else setAuthMessage("आप Logout हो गए हैं।");
-      });
-      supabaseClient.auth.onAuthStateChange((_event, session) => { renderAuthSession(session); setTimeout(() => refreshDailyCredits(), 0); });
-      supabaseClient.auth.getSession().then(({ data, error }) => {
-        if (error) setAuthMessage(error.message, true);
-        renderAuthSession(data && data.session);\n        refreshDailyCredits();
-      });
+        emailAuthForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const { error } = await supabaseClient.auth.signInWithPassword({ email: authEmail.value.trim(), password: authPassword.value });
+          if (error) setAuthMessage(error.message, true);
+        });
+        emailSignupButton.addEventListener("click", async () => {
+          if (!emailAuthForm.reportValidity()) return;
+          const { data, error } = await supabaseClient.auth.signUp({
+            email: authEmail.value.trim(),
+            password: authPassword.value,
+            options: { emailRedirectTo: window.location.origin + "/student-ai/" }
+          });
+          if (error) setAuthMessage(error.message, true);
+          else if (!data.session) setAuthMessage("Signup शुरू हो गया है। अपने Email में आया confirmation link खोलें।");
+          else setAuthMessage("आपका अकाउंट बन गया है।");
+        });
+        logoutButton.addEventListener("click", async () => {
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) setAuthMessage(error.message, true);
+          else setAuthMessage("आप Logout हो गए हैं।");
+        });
+        supabaseClient.auth.onAuthStateChange((_event, session) => { renderAuthSession(session); setTimeout(() => refreshDailyCredits(), 0); });
+        supabaseClient.auth.getSession().then(({ data, error }) => {
+          if (error) setAuthMessage(error.message, true);
+          renderAuthSession(data && data.session);\n        refreshDailyCredits();
+        });
+  
+      } catch (authInitError) {
+        console.error("Student AI auth initialization failed:", authInitError);
+        accountButton.textContent = "Login unavailable";
+        accountButton.title = "Login service load nahi hua. Page refresh karke phir try karein.";
+        accountButton.addEventListener("click", () => {
+          authPanel.hidden = false;
+          setAuthMessage("Login service load nahi hui. Internet check karke page refresh karein.", true);
+        });
+      }
       const messagesEl = document.getElementById("messages");
       const welcomeEl = document.getElementById("welcome");
       const form = document.getElementById("chatForm");
