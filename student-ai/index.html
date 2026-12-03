@@ -327,7 +327,8 @@
         supabaseClient.auth.onAuthStateChange((_event, session) => { renderAuthSession(session); setTimeout(() => refreshDailyCredits(), 0); });
         supabaseClient.auth.getSession().then(({ data, error }) => {
           if (error) setAuthMessage(error.message, true);
-          renderAuthSession(data && data.session);\n        refreshDailyCredits();
+          renderAuthSession(data && data.session);
+        refreshDailyCredits();
         });
   
       } catch (authInitError) {
