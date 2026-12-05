@@ -453,6 +453,44 @@
         if (!value) input.focus();
       }
 
+      async function refreshConversationList() {
+        const { data: sd } = await supabaseClient.auth.getSession();
+        const uid = sd && sd.session && sd.session.user && sd.session.user.id;
+        conversationSelect.innerHTML = '<option value="">पुरानी चैट चुनें</option>';
+        if (!uid) return;
+        const { data, error } = await supabaseClient.from("student_ai_conversations").select("id,title").eq("user_id",uid).order("updated_at",{ascending:false}).limit(30);
+        if (error) { attachmentStatus.textContent = "Chat History लोड नहीं हुई"; return; }
+        (data || []).forEach(item => { const o=document.createElement("option"); o.value=item.id; o.textContent=item.title || "New chat"; conversationSelect.appendChild(o); });
+        if (currentConversationId) conversationSelect.value=currentConversationId;
+      }
+      async function saveConversationTurn(userText, assistantText) {
+        const { data: sd } = await supabaseClient.auth.getSession();
+        const uid = sd && sd.session && sd.session.user && sd.session.user.id;
+        if (!uid) return;
+        if (!currentConversationId) {
+          const { data: conv, error: ce } = await supabaseClient.from("student_ai_conversations").insert({user_id:uid,title:(userText || "New chat").slice(0,72)}).select("id").single();
+          if (ce) throw ce;
+          currentConversationId=conv.id;
+        }
+        const rows=[
+          {conversation_id:currentConversationId,user_id:uid,role:"user",content:userText || "Attachment",metadata:{attachment:pendingAttachmentLabel || null}},
+          {conversation_id:currentConversationId,user_id:uid,role:"assistant",content:assistantText,metadata:{}}
+        ];
+        const {error}=await supabaseClient.from("student_ai_messages").insert(rows);
+        if(error) throw error;
+        await supabaseClient.from("student_ai_conversations").update({updated_at:new Date().toISOString()}).eq("id",currentConversationId);
+        await refreshConversationList();
+      }
+      async function loadConversation(id) {
+        if(!id || busy) return;
+        const {data,error}=await supabaseClient.from("student_ai_messages").select("role,content").eq("conversation_id",id).order("created_at",{ascending:true});
+        if(error){addMessage("assistant","पुरानी चैट नहीं खुल सकी।",true);return;}
+        currentConversationId=id; history.length=0; messagesEl.innerHTML="";
+        (data || []).forEach(m=>{history.push({role:m.role,content:m.content});addMessage(m.role,m.content);});
+      }
+      conversationSelect.addEventListener("change",()=>loadConversation(conversationSelect.value));
+      refreshConversationList();
+
       async function sendQuestion(question) {
         const text = question.trim();
         if (!text || busy) return;
@@ -503,6 +541,10 @@
             ? "\n\nस्रोत / Sources:\n" + data.sources.map((source, index) => "[" + (index + 1) + "] " + source.title + "\n" + source.url).join("\n\n")
             : "";
           addMessage("assistant", data.answer + sourceText);
+          try { await saveConversationTurn(text, data.answer + sourceText); }
+          catch (saveError) { addMessage("assistant", "जवाब मिल गया, लेकिन History सेव नहीं हुई: " + (saveError.message || "त्रुटि")); }
+          pendingImageDataUrl=null; pendingDocumentText=null; pendingAttachmentLabel="";
+          attachmentInput.value=""; attachmentStatus.textContent="कोई फाइल नहीं चुनी गई";
         } catch (error) {
           typing.remove();
           addMessage("assistant", error.message || "कनेक्शन में समस्या आई। कृपया फिर कोशिश करें।", true);
@@ -588,6 +630,8 @@
       newChatButton.addEventListener("click", () => {
         if (busy) return;
         history.length = 0;
+        currentConversationId = null;
+        conversationSelect.value = "";
         messagesEl.innerHTML = "";
         const clone = document.createElement("div");
         clone.className = "welcome";
