@@ -303,9 +303,14 @@ export default {
       }, 200, origin, env);
 
     } catch (error) {
+      // Log only the exception details; never log authorization headers, tokens, or API keys.
+      console.error("Student AI V3 /chat failed:", {
+        name: error?.name || "Error",
+        message: String(error?.message || error).slice(0, 500),
+        stack: String(error?.stack || "").slice(0, 1500)
+      });
       return json({
-        error: "Student AI V3 is temporarily unavailable. Please try again.",
-        detail: env.ENVIRONMENT === "development" ? String(error?.message || error) : undefined
+        error: "Student AI V3 is temporarily unavailable. Please try again."
       }, 503, origin, env);
     }
   }
