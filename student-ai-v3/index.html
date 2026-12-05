@@ -479,7 +479,7 @@
               "Content-Type": "application/json",
               "Authorization": "Bearer " + accessToken
             },
-            body: JSON.stringify({ messages: history.slice(-20) })
+            body: JSON.stringify({ messages: history.slice(-20), imageDataUrl: pendingImageDataUrl, documentText: pendingDocumentText, webSearch: forceWebSearch })
           });
 
           let data;
@@ -511,6 +511,47 @@
           setBusy(false);
         }
       }
+      attachmentInput.addEventListener("change", async () => {
+        const file = attachmentInput.files && attachmentInput.files[0];
+        if (!file) return;
+        pendingImageDataUrl = null; pendingDocumentText = null; pendingAttachmentLabel = file.name;
+        attachmentStatus.textContent = "फाइल पढ़ी जा रही है…";
+        try {
+          if (file.type === "application/pdf") {
+            if (file.size > 10 * 1024 * 1024) throw new Error("PDF अधिकतम 10 MB का रखें।");
+            if (!window.pdfjsLib) throw new Error("PDF Reader लोड नहीं हुआ। Refresh करें।");
+            const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+            let extracted = "";
+            for (let n=1; n<=Math.min(pdf.numPages,30); n++) {
+              const page = await pdf.getPage(n);
+              const content = await page.getTextContent();
+              extracted += content.items.map(x=>x.str).join(" ") + "\\n";
+              if (extracted.length >= 48000) break;
+            }
+            pendingDocumentText = extracted.slice(0,48000);
+            if (!pendingDocumentText.trim()) throw new Error("इस PDF में selectable text नहीं मिला। Scanned PDF OCR अभी उपलब्ध नहीं है।");
+            attachmentStatus.textContent = file.name + " — PDF तैयार";
+          } else if (["image/png","image/jpeg","image/webp"].includes(file.type)) {
+            if (file.size > 3.5*1024*1024) throw new Error("Image 3.5 MB से छोटी रखें।");
+            pendingImageDataUrl = await new Promise((resolve,reject)=>{
+              const reader=new FileReader(); reader.onload=()=>resolve(reader.result);
+              reader.onerror=()=>reject(new Error("Image पढ़ी नहीं जा सकी।")); reader.readAsDataURL(file);
+            });
+            attachmentStatus.textContent = file.name + " — Image तैयार";
+          } else throw new Error("केवल PNG, JPG, WebP या PDF चुनें।");
+        } catch(e) {
+          pendingImageDataUrl=null; pendingDocumentText=null; pendingAttachmentLabel="";
+          attachmentInput.value=""; attachmentStatus.textContent=e.message || "फाइल पढ़ने में समस्या";
+        }
+      });
+      document.getElementById("exportPdf").addEventListener("click",()=>window.print());
+      document.getElementById("webSearchToggle").addEventListener("click",()=>{
+        forceWebSearch=!forceWebSearch;
+        const b=document.getElementById("webSearchToggle");
+        b.setAttribute("aria-pressed",String(forceWebSearch));
+        b.textContent=forceWebSearch ? "🌐 Web Search: ON" : "🌐 Web Search: Auto";
+      });
+
       function updateCounter() {
         counter.textContent = input.value.length + " / 12000";
       }
