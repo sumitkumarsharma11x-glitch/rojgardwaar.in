@@ -86,3 +86,15 @@ The frontend must not send a Supabase secret/service-role key. It must obtain th
 - If V3 fails, restore the frontend API URL to the existing V2 Worker:
   `https://student-ai-api.sumitkumarsharma-11x.workers.dev`
 - The V3 SQL tables can remain unused; they do not replace existing tables.
+
+
+## 6. Isolated V3 frontend pilot
+
+A separate page has been added at `student-ai-v3/index.html`. It is based on the existing Student AI page but:
+- points only to the V3 Worker at `https://student-ai-v3-api.sumitkumarsharma-11x.workers.dev`;
+- obtains the current Supabase session and sends its access token as a Bearer token;
+- requires login before sending a V3 chat request;
+- displays Tavily source titles and URLs returned by the Worker;
+- leaves `student-ai/index.html` and the V2 Worker unchanged.
+
+This page is committed only to the `student-ai-v3-preparation` branch. It is not live on the production website until the branch is reviewed and deliberately published. Do not merge or publish before the authenticated chat smoke test passes.
