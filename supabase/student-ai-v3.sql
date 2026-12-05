@@ -42,60 +42,36 @@ alter table public.student_ai_conversations enable row level security;
 alter table public.student_ai_messages enable row level security;
 alter table public.student_ai_usage_daily enable row level security;
 
--- Create V3-specific policies only when absent; never drop or replace existing policies.
-do $
-begin
-  if not exists (
-    select 1 from pg_policies
-    where schemaname = 'public'
-      and tablename = 'student_ai_conversations'
-      and policyname = 'Student AI V3 users manage own conversations'
-  ) then
-    create policy "Student AI V3 users manage own conversations"
-    on public.student_ai_conversations
-    for all to authenticated
-    using (auth.uid() = user_id)
-    with check (auth.uid() = user_id);
-  end if;
+-- Create V3-specific policies. These names are unique to this migration.
+-- Run this migration once. No existing policy is dropped or replaced.
+create policy "Student AI V3 users manage own conversations"
+on public.student_ai_conversations
+for all to authenticated
+using (auth.uid() = user_id)
+with check (auth.uid() = user_id);
 
-  if not exists (
-    select 1 from pg_policies
-    where schemaname = 'public'
-      and tablename = 'student_ai_messages'
-      and policyname = 'Student AI V3 users manage own messages'
-  ) then
-    create policy "Student AI V3 users manage own messages"
-    on public.student_ai_messages
-    for all to authenticated
-    using (
-      auth.uid() = user_id
-      and exists (
-        select 1 from public.student_ai_conversations c
-        where c.id = conversation_id and c.user_id = auth.uid()
-      )
-    )
-    with check (
-      auth.uid() = user_id
-      and exists (
-        select 1 from public.student_ai_conversations c
-        where c.id = conversation_id and c.user_id = auth.uid()
-      )
-    );
-  end if;
+create policy "Student AI V3 users manage own messages"
+on public.student_ai_messages
+for all to authenticated
+using (
+  auth.uid() = user_id
+  and exists (
+    select 1 from public.student_ai_conversations c
+    where c.id = conversation_id and c.user_id = auth.uid()
+  )
+)
+with check (
+  auth.uid() = user_id
+  and exists (
+    select 1 from public.student_ai_conversations c
+    where c.id = conversation_id and c.user_id = auth.uid()
+  )
+);
 
-  if not exists (
-    select 1 from pg_policies
-    where schemaname = 'public'
-      and tablename = 'student_ai_usage_daily'
-      and policyname = 'Student AI V3 users read own usage'
-  ) then
-    create policy "Student AI V3 users read own usage"
-    on public.student_ai_usage_daily
-    for select to authenticated
-    using (auth.uid() = user_id);
-  end if;
-end
-$;
+create policy "Student AI V3 users read own usage"
+on public.student_ai_usage_daily
+for select to authenticated
+using (auth.uid() = user_id);
 
 -- Per-user daily caps for the pilot. Adjust only after reviewing provider spend.
 -- chat: 10/day, web search: 2/day, image understanding: 2/day.
