@@ -98,3 +98,15 @@ A separate page has been added at `student-ai-v3/index.html`. It is based on the
 - leaves `student-ai/index.html` and the V2 Worker unchanged.
 
 This page is committed only to the `student-ai-v3-preparation` branch. It is not live on the production website until the branch is reviewed and deliberately published. Do not merge or publish before the authenticated chat smoke test passes.
+
+
+## 7. Pilot page capabilities added
+
+The isolated `student-ai-v3/index.html` page now includes:
+- image upload for PNG/JPEG/WebP (up to 3.5 MB) and PDF text extraction (up to 30 pages / 48,000 characters);
+- a clear notice when a scanned/image-only PDF has no selectable text (OCR is not included yet);
+- a Web Search toggle (Auto by default; ON forces Tavily search);
+- chat history save/load using the V3 conversation and message tables;
+- browser Print / Save as PDF export for the visible conversation.
+
+The chat-history feature depends on the additive SQL migration being applied successfully in Supabase. The PDF export uses the browser print dialog; choose “Save as PDF”. This page remains on the preparation branch and is not part of production until merged and deployed.
