@@ -234,6 +234,8 @@
       const SUPABASE_URL = "https://oiyhwxscemdmpujshoyh.supabase.co";
       const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mazhBwNeT97WRQwvZ_2v-w_jagcZPG5";
       let supabaseClient = null;
+      let authPanelEl = null;
+      let setAuthMessageGlobal = null;
       try {
         supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
         const accountButton = document.getElementById("accountButton");
@@ -275,6 +277,8 @@
           authMessage.textContent = message;
           authMessage.style.color = isError ? "#a83d35" : "";
         }
+        authPanelEl = authPanel;
+        setAuthMessageGlobal = setAuthMessage;
         function renderAuthSession(session) {
           const user = session && session.user;
           authUser.hidden = !user;
@@ -446,8 +450,8 @@
           const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
           const accessToken = sessionData && sessionData.session && sessionData.session.access_token;
           if (sessionError || !accessToken) {
-            authPanel.hidden = false;
-            setAuthMessage("V3 AI इस्तेमाल करने के लिए पहले Login करें।", true);
+            if (authPanelEl) authPanelEl.hidden = false;
+            if (setAuthMessageGlobal) setAuthMessageGlobal("V3 AI इस्तेमाल करने के लिए पहले Login करें।", true);
             throw new Error("पहले अपने अकाउंट में Login करें, फिर सवाल पूछें।");
           }
           const response = await fetch(API_BASE + "/chat", {
