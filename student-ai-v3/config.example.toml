@@ -1,0 +1,17 @@
+# Example only. Replace the placeholder KV namespace ID if you add KV caching.
+# Deploy this as a NEW Worker named student-ai-api-v3.
+name = "student-ai-api-v3"
+main = "worker.js"
+compatibility_date = "2026-12-05"
+workers_dev = true
+
+[vars]
+SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co"
+ALLOWED_ORIGINS = "https://rojgardwaar.in,https://www.rojgardwaar.in"
+
+# Configure secrets in the Cloudflare dashboard or with wrangler secret put:
+# OPENROUTER_API_KEY
+# SUPABASE_PUBLISHABLE_KEY
+# TAVILY_API_KEY (optional; enables web search)
+
+# Keep V2 deployed and unchanged until V3 passes acceptance testing.
