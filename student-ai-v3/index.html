@@ -454,6 +454,7 @@
       }
 
       async function refreshConversationList() {
+        if (!supabaseClient) return;
         const { data: sd } = await supabaseClient.auth.getSession();
         const uid = sd && sd.session && sd.session.user && sd.session.user.id;
         conversationSelect.innerHTML = '<option value="">पुरानी चैट चुनें</option>';
