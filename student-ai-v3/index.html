@@ -97,6 +97,10 @@
     .footer-note { max-width:800px; margin:18px auto 0; text-align:center; color:var(--ink-soft); font-size:11px; line-height:1.6; }
     .footer-note a { color:#805e26; }
     .site-footer { text-align:center; color:#778198; font-size:11px; padding:0 16px 26px; }
+    .v3-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:#fffdfa}
+.v3-tools button,.v3-tools label,.v3-tools select{border:1px solid #d9d6cd;border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.v3-tools input[type=file]{display:none}.v3-tools .tool-status{color:var(--ink-soft);font-size:11px;flex:1 1 180px}
+@media print{.topbar,.hero,.study-profile,.workspace-head,.v3-tools,.composer-wrap,.site-footer{display:none!important}.shell{margin:0;padding:0}.workspace{border:0;box-shadow:none}.messages{max-height:none;overflow:visible}}
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
     @media(max-width:600px) {
       .topbar-inner { padding:11px 14px; }
@@ -211,6 +215,14 @@
         </div>
       </div>
 
+<div class="v3-tools">
+<label for="attachmentInput">📎 Image / PDF जोड़ें</label>
+<input id="attachmentInput" type="file" accept="image/png,image/jpeg,image/webp,application/pdf">
+<span class="tool-status" id="attachmentStatus">कोई फाइल नहीं चुनी गई</span>
+<select id="conversationSelect"><option value="">पुरानी चैट चुनें</option></select>
+<button id="exportPdf" type="button">🖨️ PDF बनाएँ</button>
+<button id="webSearchToggle" type="button" aria-pressed="false">🌐 Web Search: Auto</button>
+</div>
       <div class="composer-wrap">
         <form class="composer" id="chatForm">
           <label class="sr-only" for="question">अपना सवाल लिखें</label>
@@ -227,6 +239,8 @@
   <footer class="site-footer">© <span id="year"></span> RojgarDwaar · Student AI</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";}</script>
   <script>
     (() => {
       "use strict";
@@ -359,6 +373,11 @@
       const history = [];
       let cachedModels = null;
       let busy = false;
+      let pendingImageDataUrl=null, pendingDocumentText=null, pendingAttachmentLabel='';
+      let forceWebSearch=false, currentConversationId=null;
+      const attachmentInput=document.getElementById('attachmentInput');
+      const attachmentStatus=document.getElementById('attachmentStatus');
+      const conversationSelect=document.getElementById('conversationSelect');
 
 
       document.getElementById("year").textContent = new Date().getFullYear();
