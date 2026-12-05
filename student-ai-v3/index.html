@@ -250,10 +250,10 @@
       let supabaseClient = null;
       let authPanelEl = null;
       let setAuthMessageGlobal = null;
+      const accountButton = document.getElementById("accountButton");
+      const authPanel = document.getElementById("authPanel");
       try {
         supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-        const accountButton = document.getElementById("accountButton");
-        const authPanel = document.getElementById("authPanel");
         const closeAuthButton = document.getElementById("closeAuth");
         const googleLoginButton = document.getElementById("googleLogin");
         accountButton.addEventListener("click", () => { authPanel.hidden = false; });
@@ -342,7 +342,7 @@
           if (error) setAuthMessage(error.message, true);
           else setAuthMessage("आप Logout हो गए हैं।");
         });
-        supabaseClient.auth.onAuthStateChange((_event, session) => { renderAuthSession(session); setTimeout(() => refreshDailyCredits(), 0); });
+        supabaseClient.auth.onAuthStateChange((_event, session) => { renderAuthSession(session); setTimeout(() => { refreshDailyCredits(); refreshConversationList(); }, 0); });
         supabaseClient.auth.getSession().then(({ data, error }) => {
           if (error) setAuthMessage(error.message, true);
           renderAuthSession(data && data.session);
@@ -426,6 +426,34 @@
         messagesEl.appendChild(row);
         scrollToBottom();
         return row;
+      }
+
+      function addSourceLinks(row, sources) {
+        if (!row || !Array.isArray(sources) || !sources.length) return;
+        const bubble = row.querySelector(".bubble");
+        const list = document.createElement("div");
+        list.style.marginTop = "12px";
+        list.style.paddingTop = "9px";
+        list.style.borderTop = "1px solid rgba(100,110,130,.22)";
+        const heading = document.createElement("strong");
+        heading.textContent = "स्रोत / Sources";
+        heading.style.display = "block";
+        heading.style.marginBottom = "6px";
+        list.appendChild(heading);
+        sources.forEach((source, index) => {
+          if (!source || typeof source.url !== "string" || !source.url.startsWith("https://")) return;
+          const link = document.createElement("a");
+          link.href = source.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "[" + (index + 1) + "] " + (source.title || source.url);
+          link.style.display = "block";
+          link.style.color = "inherit";
+          link.style.textDecoration = "underline";
+          link.style.marginTop = "4px";
+          list.appendChild(link);
+        });
+        if (list.children.length > 1) bubble.appendChild(list);
       }
 
       function addTyping() {
@@ -541,7 +569,8 @@
           const sourceText = Array.isArray(data.sources) && data.sources.length
             ? "\n\nस्रोत / Sources:\n" + data.sources.map((source, index) => "[" + (index + 1) + "] " + source.title + "\n" + source.url).join("\n\n")
             : "";
-          addMessage("assistant", data.answer + sourceText);
+          const assistantRow = addMessage("assistant", data.answer);
+          addSourceLinks(assistantRow, data.sources);
           try { await saveConversationTurn(text, data.answer + sourceText); }
           catch (saveError) { addMessage("assistant", "जवाब मिल गया, लेकिन History सेव नहीं हुई: " + (saveError.message || "त्रुटि")); }
           pendingImageDataUrl=null; pendingDocumentText=null; pendingAttachmentLabel="";
@@ -568,7 +597,7 @@
             for (let n=1; n<=Math.min(pdf.numPages,30); n++) {
               const page = await pdf.getPage(n);
               const content = await page.getTextContent();
-              extracted += content.items.map(x=>x.str).join(" ") + "\\n";
+              extracted += content.items.map(x=>x.str).join(" ") + "\n";
               if (extracted.length >= 48000) break;
             }
             pendingDocumentText = extracted.slice(0,48000);
