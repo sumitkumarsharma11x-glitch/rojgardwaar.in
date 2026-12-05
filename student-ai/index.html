@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+<!-- Cloudflare Pages rebuild trigger after GitHub App repository access update -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Student AI by RojgarDwaar — ask questions, understand concepts and learn step by step with an AI study assistant.">
   <meta name="theme-color" content="#172744">
-  <title>Student AI — RojgarDwaar</title>
+  <title>Student AI V3 Pilot — RojgarDwaar</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
   <style>
     :root {
@@ -41,12 +42,6 @@
     h1 { margin:8px 0 7px; font-size:clamp(27px,4vw,38px); line-height:1.15; letter-spacing:-.035em; }
     .hero p { margin:0; color:var(--ink-soft); font-size:15px; }
     .workspace { background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
-    .study-profile { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; padding:13px 17px; background:#fffaf0; border-bottom:1px solid var(--line); }
-    .profile-field { display:flex; flex-direction:column; gap:5px; min-width:0; }
-    .profile-field label { color:#80612b; font-size:11px; font-weight:800; }
-    .profile-field select { width:100%; min-width:0; border:1px solid #e0d5bd; border-radius:9px; padding:9px 10px; color:var(--ink); background:#fff; font:inherit; font-size:12px; outline-color:var(--gold); }
-    .level-hint { grid-column:1/-1; color:var(--ink-soft); font-size:11px; line-height:1.5; margin-top:-2px; }
-    @media(max-width:600px) { .study-profile { grid-template-columns:1fr 1fr; padding:11px 12px; } .profile-field:last-of-type { grid-column:1/-1; } .level-hint { grid-column:1/-1; } }
     .auth-panel[hidden] { display:none !important; }
     .auth-panel { position:fixed; inset:0; z-index:1000; display:flex; flex-wrap:wrap; align-content:flex-start; align-items:center; gap:10px; width:min(440px,calc(100% - 28px)); height:max-content; margin:auto; padding:22px; border:1px solid var(--line); border-radius:17px; background:#fff; box-shadow:0 24px 80px rgba(13,25,46,.28); }
     .auth-panel::before { content:""; position:fixed; inset:0; z-index:-1; background:rgba(15,25,43,.48); }
@@ -97,6 +92,10 @@
     .footer-note { max-width:800px; margin:18px auto 0; text-align:center; color:var(--ink-soft); font-size:11px; line-height:1.6; }
     .footer-note a { color:#805e26; }
     .site-footer { text-align:center; color:#778198; font-size:11px; padding:0 16px 26px; }
+    .v3-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:#fffdfa}
+.v3-tools button,.v3-tools label,.v3-tools select{border:1px solid #d9d6cd;border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.v3-tools input[type=file]{display:none}.v3-tools .tool-status{color:var(--ink-soft);font-size:11px;flex:1 1 180px}
+@media print{.topbar,.hero,.workspace-head,.v3-tools,.composer-wrap,.site-footer{display:none!important}.shell{margin:0;padding:0}.workspace{border:0;box-shadow:none}.messages{max-height:none;overflow:visible}}
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
     @media(max-width:600px) {
       .topbar-inner { padding:11px 14px; }
@@ -153,48 +152,7 @@
           <button class="auth-primary" type="submit" id="emailLoginButton">Login</button>
           <button type="button" id="emailSignupButton">Signup</button>
         </form>
-        <div class="auth-message" id="authMessage" role="status">लॉगिन वैकल्पिक है। AI chat बिना लॉगिन भी इस्तेमाल कर सकते हैं।</div>
-      </div>
-
-      <div class="study-profile" aria-label="अपना पढ़ाई स्तर चुनें">
-        <div class="profile-field">
-          <label for="studyLevel">आप किस स्तर पर पढ़ते हैं?</label>
-          <select id="studyLevel">
-            <option value="nursery">Nursery – LKG – UKG</option>
-            <option value="class1-2">कक्षा 1–2</option>
-            <option value="class3-5" selected>कक्षा 3–5</option>
-            <option value="class6-8">कक्षा 6–8</option>
-            <option value="class9-10">कक्षा 9–10</option>
-            <option value="class11-12">कक्षा 11–12</option>
-            <option value="competitive">Competitive Exams</option>
-          </select>
-        </div>
-        <div class="profile-field">
-          <label for="studySubject">विषय</label>
-          <select id="studySubject">
-            <option value="auto">AI खुद चुने</option>
-            <option value="math">गणित</option>
-            <option value="science">विज्ञान</option>
-            <option value="english">अंग्रेज़ी</option>
-            <option value="hindi">हिंदी</option>
-            <option value="social">पर्यावरण / सामाजिक विज्ञान / GK</option>
-            <option value="reasoning">रीजनिंग</option>
-            <option value="computer">कंप्यूटर</option>
-          </select>
-        </div>
-        <div class="profile-field" id="examField" hidden>
-          <label for="examTrack">परीक्षा चुनें</label>
-          <select id="examTrack">
-            <option value="general">सामान्य प्रतियोगी परीक्षा</option>
-            <option value="railway">Railway (RRB)</option>
-            <option value="ssc">SSC</option>
-            <option value="banking">Banking</option>
-            <option value="upsc">UPSC / State PSC</option>
-            <option value="police">Police / Defence</option>
-            <option value="other">अन्य परीक्षा</option>
-          </select>
-        </div>
-        <div class="level-hint" id="levelHint">🌱 छोटी-छोटी बातें, आसान उदाहरण और मज़ेदार अभ्यास।</div>
+        <div class="auth-message" id="authMessage" role="status">V3 Pilot इस्तेमाल करने के लिए पहले लॉगिन करें।</div>
       </div>
 
       <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions">
@@ -211,6 +169,14 @@
         </div>
       </div>
 
+<div class="v3-tools">
+<label for="attachmentInput">📎 Image / PDF जोड़ें</label>
+<input id="attachmentInput" type="file" accept="image/png,image/jpeg,image/webp,application/pdf">
+<span class="tool-status" id="attachmentStatus">कोई फाइल नहीं चुनी गई</span>
+<select id="conversationSelect"><option value="">पुरानी चैट चुनें</option></select>
+<button id="exportPdf" type="button">🖨️ PDF बनाएँ</button>
+<button id="webSearchToggle" type="button" aria-pressed="false">🌐 Web Search: Auto</button>
+</div>
       <div class="composer-wrap">
         <form class="composer" id="chatForm">
           <label class="sr-only" for="question">अपना सवाल लिखें</label>
@@ -227,17 +193,21 @@
   <footer class="site-footer">© <span id="year"></span> RojgarDwaar · Student AI</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";}</script>
   <script>
     (() => {
       "use strict";
-      const API_BASE = "https://student-ai-api.sumitkumarsharma-11x.workers.dev";
+      const API_BASE = "https://student-ai-v3-api.sumitkumarsharma-11x.workers.dev";
       const SUPABASE_URL = "https://oiyhwxscemdmpujshoyh.supabase.co";
       const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mazhBwNeT97WRQwvZ_2v-w_jagcZPG5";
       let supabaseClient = null;
+      let authPanelEl = null;
+      let setAuthMessageGlobal = null;
+      const accountButton = document.getElementById("accountButton");
+      const authPanel = document.getElementById("authPanel");
       try {
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-        const accountButton = document.getElementById("accountButton");
-        const authPanel = document.getElementById("authPanel");
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
         const closeAuthButton = document.getElementById("closeAuth");
         const googleLoginButton = document.getElementById("googleLogin");
         accountButton.addEventListener("click", () => { authPanel.hidden = false; });
@@ -275,6 +245,8 @@
           authMessage.textContent = message;
           authMessage.style.color = isError ? "#a83d35" : "";
         }
+        authPanelEl = authPanel;
+        setAuthMessageGlobal = setAuthMessage;
         function renderAuthSession(session) {
           const user = session && session.user;
           authUser.hidden = !user;
@@ -324,7 +296,7 @@
           if (error) setAuthMessage(error.message, true);
           else setAuthMessage("आप Logout हो गए हैं।");
         });
-        supabaseClient.auth.onAuthStateChange((_event, session) => { renderAuthSession(session); setTimeout(() => refreshDailyCredits(), 0); });
+        supabaseClient.auth.onAuthStateChange((_event, session) => { renderAuthSession(session); setTimeout(() => { refreshDailyCredits(); refreshConversationList(); }, 0); });
         supabaseClient.auth.getSession().then(({ data, error }) => {
           if (error) setAuthMessage(error.message, true);
           renderAuthSession(data && data.session);
@@ -347,38 +319,21 @@
       const sendButton = document.getElementById("sendButton");
       const newChatButton = document.getElementById("newChat");
       const counter = document.getElementById("counter");
-      const studyLevel = document.getElementById("studyLevel");
-      const studySubject = document.getElementById("studySubject");
-      const examTrack = document.getElementById("examTrack");
-      const examField = document.getElementById("examField");
-      const levelHint = document.getElementById("levelHint");
       const history = [];
       let cachedModels = null;
       let busy = false;
+      let pendingImageDataUrl=null, pendingDocumentText=null, pendingAttachmentLabel='';
+      let forceWebSearch=false, currentConversationId=null;
+      const attachmentInput=document.getElementById('attachmentInput');
+      const attachmentStatus=document.getElementById('attachmentStatus');
+      const conversationSelect=document.getElementById('conversationSelect');
 
 
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      const levelInstructions = {
-        nursery: 'The learner is in Nursery, LKG or UKG (about 3-6 years old). Use very simple, warm language and tiny sentences. Teach through familiar objects, colors, shapes, animals, sounds, counting, rhymes and playful examples. Ask only one tiny question at a time. Avoid abstract explanations, long paragraphs, scary topics and complex vocabulary. Be patient and encouraging. When useful, suggest asking a parent or teacher to help.',
-        'class1-2': 'The learner is in Class 1-2. Use very simple Hindi, short sentences and examples from home, school, toys, animals and games. Explain one small idea at a time. For maths, show tiny steps and simple numbers. End with one easy practice question.',
-        'class3-5': 'The learner is in Class 3-5. Use easy Hindi, everyday examples, short sections and step-by-step explanations. Explain difficult words simply. For maths show each step. End with one or two suitable practice questions when helpful.',
-        'class6-8': 'The learner is in Class 6-8. Use clear school-level Hindi, definitions, examples, step-by-step explanations and practice questions. Align broadly with NCERT level without pretending to quote a textbook.',
-        'class9-10': 'The learner is in Class 9-10. Explain at secondary-school level with definitions, formulas, worked examples, board-exam points and MCQs when useful.',
-        'class11-12': 'The learner is in Class 11-12. Use senior-secondary depth, correct terminology, derivations and worked solutions where relevant.',
-        competitive: 'The learner is preparing for a competitive examination. Focus on the selected exam, syllabus-style concepts, speed, accuracy, formulas, reasoning techniques and exam-style MCQs with explanations. Do not claim questions are official previous-year questions unless verified.'
-      };
-      function updateStudyProfile() {
-        const competitive = studyLevel.value === 'competitive';
-        examField.hidden = !competitive;
-        const hints = { nursery:'🌈 खेल-खेल में सीखें: रंग, आकार, गिनती और अक्षर।', 'class1-2':'⭐ आसान शब्द, छोटी कहानियाँ और शुरुआती गणित।', 'class3-5':'🌱 आसान उदाहरण, स्कूल की पढ़ाई और मज़ेदार अभ्यास।', 'class6-8':'📘 स्कूल के कॉन्सेप्ट, NCERT स्तर और अभ्यास।', 'class9-10':'🎯 बोर्ड परीक्षा, कॉन्सेप्ट और MCQ।', 'class11-12':'📚 गहराई से पढ़ाई, सूत्र और हल किए उदाहरण।', competitive:'🏆 चुनी हुई प्रतियोगी परीक्षा के अनुसार तैयारी।' };
-        levelHint.textContent = hints[studyLevel.value];
-      }
       function buildStudentContext(question) {
-        const subjects = {auto:'Detect the subject from the question',math:'Mathematics',science:'Science',english:'English',hindi:'Hindi',social:'Environmental Studies / Social Science / General Knowledge',reasoning:'Reasoning',computer:'Computer'};
-        const exams = {general:'General competitive exams',railway:'Railway RRB examinations',ssc:'SSC examinations',banking:'Banking examinations',upsc:'UPSC and State PSC examinations',police:'Police and Defence examinations',other:'Other competitive examinations'};
-        const examLine = studyLevel.value === 'competitive' ? 'Exam target: '+exams[examTrack.value]+'.' : '';
-        return '[STUDENT PROFILE]\n' + levelInstructions[studyLevel.value] + '\nSubject: ' + subjects[studySubject.value] + '. ' + examLine + '\nAnswer in age-appropriate language. Be accurate, kind and clear. For young children, keep answers very short and playful. For maths, show steps. For MCQs, explain the correct answer. Do not invent textbook references.\nStudent question: ' + question;
+        return '[USER QUESTION]\\n' + question +
+          '\\n\\nAnswer at the level appropriate to the question. Support school learning (including NCERT Classes 6–10), competitive exams such as Railway and SSC, general knowledge, coding, maths, science and everyday tasks. Ask a brief clarifying question only when necessary. Explain clearly with examples and step-by-step working when useful. For MCQs, explain the correct answer. Do not invent textbook references or claim content is official unless verified.';
       }
       function scrollToBottom() {
         messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -403,6 +358,34 @@
         messagesEl.appendChild(row);
         scrollToBottom();
         return row;
+      }
+
+      function addSourceLinks(row, sources) {
+        if (!row || !Array.isArray(sources) || !sources.length) return;
+        const bubble = row.querySelector(".bubble");
+        const list = document.createElement("div");
+        list.style.marginTop = "12px";
+        list.style.paddingTop = "9px";
+        list.style.borderTop = "1px solid rgba(100,110,130,.22)";
+        const heading = document.createElement("strong");
+        heading.textContent = "स्रोत / Sources";
+        heading.style.display = "block";
+        heading.style.marginBottom = "6px";
+        list.appendChild(heading);
+        sources.forEach((source, index) => {
+          if (!source || typeof source.url !== "string" || !source.url.startsWith("https://")) return;
+          const link = document.createElement("a");
+          link.href = source.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "[" + (index + 1) + "] " + (source.title || source.url);
+          link.style.display = "block";
+          link.style.color = "inherit";
+          link.style.textDecoration = "underline";
+          link.style.marginTop = "4px";
+          list.appendChild(link);
+        });
+        if (list.children.length > 1) bubble.appendChild(list);
       }
 
       function addTyping() {
@@ -430,6 +413,45 @@
         if (!value) input.focus();
       }
 
+      async function refreshConversationList() {
+        if (!supabaseClient) return;
+        const { data: sd } = await supabaseClient.auth.getSession();
+        const uid = sd && sd.session && sd.session.user && sd.session.user.id;
+        conversationSelect.innerHTML = '<option value="">पुरानी चैट चुनें</option>';
+        if (!uid) return;
+        const { data, error } = await supabaseClient.from("student_ai_conversations").select("id,title").eq("user_id",uid).order("updated_at",{ascending:false}).limit(30);
+        if (error) { attachmentStatus.textContent = "Chat History लोड नहीं हुई"; return; }
+        (data || []).forEach(item => { const o=document.createElement("option"); o.value=item.id; o.textContent=item.title || "New chat"; conversationSelect.appendChild(o); });
+        if (currentConversationId) conversationSelect.value=currentConversationId;
+      }
+      async function saveConversationTurn(userText, assistantText) {
+        const { data: sd } = await supabaseClient.auth.getSession();
+        const uid = sd && sd.session && sd.session.user && sd.session.user.id;
+        if (!uid) return;
+        if (!currentConversationId) {
+          const { data: conv, error: ce } = await supabaseClient.from("student_ai_conversations").insert({user_id:uid,title:(userText || "New chat").slice(0,72)}).select("id").single();
+          if (ce) throw ce;
+          currentConversationId=conv.id;
+        }
+        const rows=[
+          {conversation_id:currentConversationId,user_id:uid,role:"user",content:userText || "Attachment",metadata:{attachment:pendingAttachmentLabel || null}},
+          {conversation_id:currentConversationId,user_id:uid,role:"assistant",content:assistantText,metadata:{}}
+        ];
+        const {error}=await supabaseClient.from("student_ai_messages").insert(rows);
+        if(error) throw error;
+        await supabaseClient.from("student_ai_conversations").update({updated_at:new Date().toISOString()}).eq("id",currentConversationId);
+        await refreshConversationList();
+      }
+      async function loadConversation(id) {
+        if(!id || busy) return;
+        const {data,error}=await supabaseClient.from("student_ai_messages").select("role,content").eq("conversation_id",id).order("created_at",{ascending:true});
+        if(error){addMessage("assistant","पुरानी चैट नहीं खुल सकी।",true);return;}
+        currentConversationId=id; history.length=0; messagesEl.innerHTML="";
+        (data || []).forEach(m=>{history.push({role:m.role,content:m.content});addMessage(m.role,m.content);});
+      }
+      conversationSelect.addEventListener("change",()=>loadConversation(conversationSelect.value));
+      refreshConversationList();
+
       async function sendQuestion(question) {
         const text = question.trim();
         if (!text || busy) return;
@@ -443,10 +465,20 @@
         const typing = addTyping();
 
         try {
+          const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+          const accessToken = sessionData && sessionData.session && sessionData.session.access_token;
+          if (sessionError || !accessToken) {
+            if (authPanelEl) authPanelEl.hidden = false;
+            if (setAuthMessageGlobal) setAuthMessageGlobal("V3 AI इस्तेमाल करने के लिए पहले Login करें।", true);
+            throw new Error("पहले अपने अकाउंट में Login करें, फिर सवाल पूछें।");
+          }
           const response = await fetch(API_BASE + "/chat", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ messages: history.slice(-20) })
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + accessToken
+            },
+            body: JSON.stringify({ messages: history.slice(-20), imageDataUrl: pendingImageDataUrl, documentText: pendingDocumentText, webSearch: forceWebSearch })
           });
 
           let data;
@@ -466,7 +498,15 @@
 
           history.push({ role: "assistant", content: data.answer });
           typing.remove();
-          addMessage("assistant", data.answer);
+          const sourceText = Array.isArray(data.sources) && data.sources.length
+            ? "\n\nस्रोत / Sources:\n" + data.sources.map((source, index) => "[" + (index + 1) + "] " + source.title + "\n" + source.url).join("\n\n")
+            : "";
+          const assistantRow = addMessage("assistant", data.answer);
+          addSourceLinks(assistantRow, data.sources);
+          try { await saveConversationTurn(text, data.answer + sourceText); }
+          catch (saveError) { addMessage("assistant", "जवाब मिल गया, लेकिन History सेव नहीं हुई: " + (saveError.message || "त्रुटि")); }
+          pendingImageDataUrl=null; pendingDocumentText=null; pendingAttachmentLabel="";
+          attachmentInput.value=""; attachmentStatus.textContent="कोई फाइल नहीं चुनी गई";
         } catch (error) {
           typing.remove();
           addMessage("assistant", error.message || "कनेक्शन में समस्या आई। कृपया फिर कोशिश करें।", true);
@@ -475,6 +515,47 @@
           setBusy(false);
         }
       }
+      attachmentInput.addEventListener("change", async () => {
+        const file = attachmentInput.files && attachmentInput.files[0];
+        if (!file) return;
+        pendingImageDataUrl = null; pendingDocumentText = null; pendingAttachmentLabel = file.name;
+        attachmentStatus.textContent = "फाइल पढ़ी जा रही है…";
+        try {
+          if (file.type === "application/pdf") {
+            if (file.size > 10 * 1024 * 1024) throw new Error("PDF अधिकतम 10 MB का रखें।");
+            if (!window.pdfjsLib) throw new Error("PDF Reader लोड नहीं हुआ। Refresh करें।");
+            const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+            let extracted = "";
+            for (let n=1; n<=Math.min(pdf.numPages,30); n++) {
+              const page = await pdf.getPage(n);
+              const content = await page.getTextContent();
+              extracted += content.items.map(x=>x.str).join(" ") + "\n";
+              if (extracted.length >= 48000) break;
+            }
+            pendingDocumentText = extracted.slice(0,48000);
+            if (!pendingDocumentText.trim()) throw new Error("इस PDF में selectable text नहीं मिला। Scanned PDF OCR अभी उपलब्ध नहीं है।");
+            attachmentStatus.textContent = file.name + " — PDF तैयार";
+          } else if (["image/png","image/jpeg","image/webp"].includes(file.type)) {
+            if (file.size > 3.5*1024*1024) throw new Error("Image 3.5 MB से छोटी रखें।");
+            pendingImageDataUrl = await new Promise((resolve,reject)=>{
+              const reader=new FileReader(); reader.onload=()=>resolve(reader.result);
+              reader.onerror=()=>reject(new Error("Image पढ़ी नहीं जा सकी।")); reader.readAsDataURL(file);
+            });
+            attachmentStatus.textContent = file.name + " — Image तैयार";
+          } else throw new Error("केवल PNG, JPG, WebP या PDF चुनें।");
+        } catch(e) {
+          pendingImageDataUrl=null; pendingDocumentText=null; pendingAttachmentLabel="";
+          attachmentInput.value=""; attachmentStatus.textContent=e.message || "फाइल पढ़ने में समस्या";
+        }
+      });
+      document.getElementById("exportPdf").addEventListener("click",()=>window.print());
+      document.getElementById("webSearchToggle").addEventListener("click",()=>{
+        forceWebSearch=!forceWebSearch;
+        const b=document.getElementById("webSearchToggle");
+        b.setAttribute("aria-pressed",String(forceWebSearch));
+        b.textContent=forceWebSearch ? "🌐 Web Search: ON" : "🌐 Web Search: Auto";
+      });
+
       function updateCounter() {
         counter.textContent = input.value.length + " / 12000";
       }
@@ -484,8 +565,6 @@
         input.style.height = Math.min(input.scrollHeight, 150) + "px";
       }
 
-      studyLevel.addEventListener("change", updateStudyProfile);
-      updateStudyProfile();
 
       form.addEventListener("submit", event => {
         event.preventDefault();
@@ -511,6 +590,8 @@
       newChatButton.addEventListener("click", () => {
         if (busy) return;
         history.length = 0;
+        currentConversationId = null;
+        conversationSelect.value = "";
         messagesEl.innerHTML = "";
         const clone = document.createElement("div");
         clone.className = "welcome";
