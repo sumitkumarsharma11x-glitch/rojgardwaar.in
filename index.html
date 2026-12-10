@@ -4,7 +4,7 @@
   <!-- GA4 deployment check: 2026-09-20 -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ROJGARDWAAR.IN के मुफ्त ऑनलाइन टूल्स से फोटो-सिग्नेचर का आकार बदलें, दस्तावेज़ स्कैन करें और इमेज-PDF कन्वर्ट करें।">
+  <meta name="description" content="भारत की नवीनतम सरकारी नौकरी सूचनाएँ, आधिकारिक आवेदन लिंक और मुफ्त Photo-Signature, Document Scanner व PDF Tools एक ही जगह पाएँ।">
   <meta name="keywords" content="RojgarDwaar, photo signature resizer, document scanner, image to PDF, PDF to JPG">
   <meta name="author" content="ROJGARDWAAR.IN">
   <meta name="robots" content="index, follow">
@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="ROJGARDWAAR.IN | Free Photo, Document & PDF Tools">
   <meta name="twitter:description" content="Free browser-based photo and signature resizing, document scanning, and image/PDF conversion tools with practical Hindi instructions.">
   <meta name="theme-color" content="#111827">
-  <title>ROJGARDWAAR.IN | Free Photo, Document & PDF Tools</title>
+  <title>RojgarDwaar | Latest Government Jobs & Free Application Tools</title>
   <link rel="stylesheet" href="./css/style.css?v=20261014results4">
   <link rel="icon" type="image/svg+xml" href="./rd-logo.svg">
   <link rel="apple-touch-icon" href="./rd-logo.svg">
@@ -133,6 +133,15 @@
     </div>
   </div></section>
   <div class="rd-wrap">
+    <section class="rd-sec" id="latest-government-jobs" aria-labelledby="latest-jobs-heading">
+      <h2 id="latest-jobs-heading">Latest Government Jobs</h2>
+      <p class="rd-lead">नई भर्ती सूचनाएँ देखें। आवेदन करने से पहले आधिकारिक नोटिफिकेशन और पात्रता अवश्य जाँचें।</p>
+      <div class="rd-grid" id="home-latest-jobs" aria-live="polite">
+        <article class="rd-card"><h3>भर्ती सूचनाएँ लोड हो रही हैं…</h3><p>कृपया प्रतीक्षा करें।</p></article>
+      </div>
+      <div class="rd-more"><a href="./jobs/">सभी Government Jobs देखें →</a></div>
+      <p class="rd-lead">अंतिम जाँच की तारीख हर भर्ती के साथ दी गई है। RojgarDwaar एक स्वतंत्र सूचना मंच है; आधिकारिक नोटिफिकेशन ही अंतिम माना जाएगा।</p>
+    </section>
     <section class="rd-sec" id="tools">
       <h2>हमारे फ्री टूल्स</h2><p class="rd-lead">फोटो-सिग्नेचर तैयार करें, दस्तावेज़ स्कैन करें और इमेज व PDF कन्वर्ट करें। हर टूल के साथ उपयोग के निर्देश और जरूरी जाँच सूची दी गई है।</p>
       <div class="rd-grid">
@@ -219,6 +228,22 @@
 <footer class="rd-foot"><div class="rd-wrap">ROJGARDWAAR.IN · आवेदन से पहले संबंधित पोर्टल के आधिकारिक निर्देश जाँचें।<p><a href="./student-ai/">Student AI</a> · <a href="./form-tools.html">Free Tools</a> · <a href="./guides/">Hindi Guides</a> · <a href="./pages/about.html">About</a> · <a href="./pages/contact.html">Contact</a> · <a href="./pages/privacy-policy.html">Privacy Policy</a> · <a href="./pages/terms.html">Terms</a> · <a href="./pages/disclaimer.html">Disclaimer</a></p><span>© 2026 ROJGARDWAAR.IN. All rights reserved.</span></div></footer>
 <script>
 (function(){const b=document.getElementById('rdMenuToggle'),m=document.getElementById('rdMobile');if(b&&m){b.addEventListener('click',function(){const open=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',String(open));m.classList.toggle('open',open);});}})();
+<script>
+(function(){
+  const root=document.getElementById('home-latest-jobs');
+  if(!root)return;
+  const lang=(document.documentElement.lang||'hi').slice(0,2);
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const field=(j,k)=>j[k+(lang==='hi'?'Hi':lang==='bn'?'Bn':'')]||j[k]||'';
+  fetch('./jobs/data/jobs.json').then(r=>{if(!r.ok)throw new Error('load failed');return r.json();}).then(data=>{
+    if(!Array.isArray(data))throw new Error('invalid data');
+    const jobs=data.filter(j=>j&&j.id&&j.title&&j.organization&&j.lastChecked)
+      .sort((a,b)=>String(b.lastChecked).localeCompare(String(a.lastChecked))).slice(0,4);
+    if(!jobs.length){root.innerHTML='<article class="rd-card"><h3>अभी कोई सत्यापित भर्ती उपलब्ध नहीं है</h3><p>नई सूचनाएँ आधिकारिक पुष्टि के बाद प्रकाशित होंगी।</p></article>';return;}
+    root.innerHTML=jobs.map(j=>'<article class="rd-card"><div class="rd-ic">🇮🇳</div><h3><a href="./jobs/job.html?id='+encodeURIComponent(j.id)+'">'+esc(field(j,'title'))+'</a></h3><p>'+esc(field(j,'organization'))+'</p><p>'+esc(lang==='hi'?'अंतिम तारीख: ':lang==='bn'?'শেষ তারিখ: ':'Last date: ')+esc(j.applicationEnd||'Official notice देखें')+'</p><p>'+esc(lang==='hi'?'अंतिम जाँच: ':lang==='bn'?'শেষ যাচাই: ':'Last checked: ')+esc(j.lastChecked)+'</p><a href="./jobs/job.html?id='+encodeURIComponent(j.id)+'">'+esc(lang==='hi'?'पूरी जानकारी देखें →':lang==='bn'?'বিস্তারিত দেখুন →':'View details →')+'</a></article>').join('');
+  }).catch(()=>{root.innerHTML='<article class="rd-card"><h3>भर्ती सूची अभी लोड नहीं हो सकी</h3><p><a href="./jobs/">Government Jobs Portal खोलें →</a></p></article>';});
+})();
+</script>
 </script>
 <script src="./js/supabase-config.js" defer></script>
 
