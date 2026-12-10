@@ -5,33 +5,40 @@
   const status = document.getElementById("status-filter");
   const count = document.getElementById("result-count");
   const clear = document.getElementById("clear-filters");
+  const lang = (document.documentElement.lang || "en").slice(0,2);
   let jobs = [];
 
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  const statusLabel = value => ({open:"Applications open",upcoming:"Upcoming",closed:"Closed"}[value] || "Status to be confirmed");
+  const field = (job, key) => job[key + (lang === "hi" ? "Hi" : lang === "bn" ? "Bn" : "")] || job[key] || "";
+  const labels = {
+    en:{open:"Applications open",upcoming:"Upcoming",closed:"Applications closed",qualification:"Qualification",lastChecked:"Last verified"},
+    hi:{open:"आवेदन जारी",upcoming:"जल्द शुरू",closed:"आवेदन बंद",qualification:"योग्यता",lastChecked:"अंतिम जाँच"},
+    bn:{open:"আবেদন চলছে",upcoming:"শীঘ্রই শুরু",closed:"আবেদন বন্ধ",qualification:"যোগ্যতা",lastChecked:"শেষ যাচাই"}
+  }[lang] || {open:"Applications open",upcoming:"Upcoming",closed:"Applications closed",qualification:"Qualification",lastChecked:"Last verified"};
+  const statusLabel = value => labels[value] || (lang==="hi"?"स्थिति जाँचें":lang==="bn"?"অবস্থা যাচাই করুন":"Status to be confirmed");
 
   function render() {
     const term = search.value.trim().toLowerCase();
     const filtered = jobs.filter(job => {
-      const haystack = [job.title,job.organization,job.category,job.qualification,job.location].join(" ").toLowerCase();
+      const haystack = [field(job,"title"),field(job,"organization"),job.title,job.organization,job.category,field(job,"qualification"),field(job,"location")].join(" ").toLowerCase();
       return (!term || haystack.includes(term)) &&
         (category.value === "all" || job.category === category.value) &&
         (status.value === "all" || job.status === status.value);
     });
-    count.textContent = filtered.length + (filtered.length === 1 ? " notice" : " notices");
+    count.textContent = filtered.length + (filtered.length === 1 ? (lang==="hi"?" सूचना":lang==="bn"?" বিজ্ঞপ্তি":" notice") : (lang==="hi"?" सूचनाएँ":lang==="bn"?" বিজ্ঞপ্তি":" notices"));
     if (!filtered.length) {
       list.innerHTML = jobs.length
-        ? '<p class="notice">No notices match these filters. Try another search or clear the filters.</p>'
-        : '<p class="notice"><strong>Verified job notices are being prepared.</strong><br>We will publish a recruitment here only after checking its official notification. Please check back soon.</p>';
+        ? (lang==="hi" ? '<p class="notice">इस फ़िल्टर से कोई भर्ती नहीं मिली। खोज बदलें या फ़िल्टर हटाएँ।</p>' : lang==="bn" ? '<p class="notice">এই ফিল্টারে কোনও বিজ্ঞপ্তি মেলেনি। অনুসন্ধান বদলান বা ফিল্টার মুছুন।</p>' : '<p class="notice">No notices match these filters. Try another search or clear the filters.</p>')
+        : (lang==="hi" ? '<p class="notice">अभी सत्यापित भर्ती सूचनाएँ उपलब्ध नहीं हैं।</p>' : lang==="bn" ? '<p class="notice">এখনও যাচাইকৃত চাকরির বিজ্ঞপ্তি নেই।</p>' : '<p class="notice">Verified job notices are being prepared. Please check back soon.</p>');
       return;
     }
     list.innerHTML = filtered.map(job => `
       <article class="job-card">
-        <h3><a href="./job.html?id=${encodeURIComponent(job.id)}">${escapeHTML(job.title)}</a></h3>
-        <p>${escapeHTML(job.organization)} · ${escapeHTML(job.location || "India")}</p>
-        <p>Qualification: ${escapeHTML(job.qualification || "See official notification")}</p>
-        <div class="meta"><span class="pill ${escapeHTML(job.status)}">${statusLabel(job.status)}</span><span class="pill">${escapeHTML(job.categoryLabel || job.category)}</span></div>
-        <p>Last checked: ${escapeHTML(job.lastChecked || "Not provided")}</p>
+        <h3><a href="./job.html?id=${encodeURIComponent(job.id)}">${escapeHTML(field(job,"title"))}</a></h3>
+        <p>${escapeHTML(field(job,"organization"))} · ${escapeHTML(field(job,"location") || "India")}</p>
+        <p>${escapeHTML(labels.qualification)}: ${escapeHTML(field(job,"qualification") || (lang==="hi"?"आधिकारिक नोटिफिकेशन देखें":lang==="bn"?"সরকারি বিজ্ঞপ্তি দেখুন":"See official notification"))}</p>
+        <div class="meta"><span class="pill ${escapeHTML(job.status)}">${statusLabel(job.status)}</span><span class="pill">${escapeHTML(field(job,"categoryLabel") || job.category)}</span></div>
+        <p>${escapeHTML(labels.lastChecked)}: ${escapeHTML(job.lastChecked || "—")}</p>
       </article>`).join("");
   }
 
@@ -45,7 +52,7 @@
     jobs = data.filter(job => job && job.id && job.title && job.organization && job.officialNotificationUrl && job.lastChecked);
     render();
   }).catch(() => {
-    count.textContent = "Unavailable";
-    list.innerHTML = '<p class="notice">Job data could not be loaded right now. Please refresh later.</p>';
+    count.textContent = lang==="hi"?"उपलब्ध नहीं":lang==="bn"?"পাওয়া যাচ্ছে না":"Unavailable";
+    list.innerHTML = lang==="hi" ? '<p class="notice">भर्ती डेटा अभी लोड नहीं हो पाया। कृपया बाद में फिर कोशिश करें।</p>' : lang==="bn" ? '<p class="notice">চাকরির তথ্য লোড করা যায়নি। পরে আবার চেষ্টা করুন।</p>' : '<p class="notice">Job data could not be loaded right now. Please refresh later.</p>';
   });
 })();
