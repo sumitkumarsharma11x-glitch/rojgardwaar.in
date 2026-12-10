@@ -94,6 +94,11 @@
     .markdown-body pre { position:relative; overflow:auto; max-width:100%; padding:13px; padding-top:38px; border-radius:9px; background:#172033; color:#f5f7fb; line-height:1.5; }
     .markdown-body pre code { padding:0; background:transparent; color:inherit; white-space:pre; }
     .code-copy { position:absolute; top:6px; right:7px; border:1px solid #65718a; border-radius:6px; padding:4px 8px; background:#2a3853; color:#fff; font-size:11px; cursor:pointer; }
+    .message-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+    .message-action { border:1px solid #d9d6cd; border-radius:8px; padding:6px 9px; background:#fff; color:var(--ink); font:inherit; font-size:11px; cursor:pointer; }
+    .message-action:hover { border-color:var(--gold); background:#fffaf0; }
+    .message-action:disabled { opacity:.55; cursor:not-allowed; }
+
     .markdown-body hr { border:0; border-top:1px solid #d9d6cd; margin:1em 0; }
 
     .message.error .bubble { background:#fff0ed; color:#8b3029; border:1px solid #f0cbc5; }
@@ -402,6 +407,78 @@
         });
       }
 
+      let activeSpeechRow = null;
+      function addAssistantActions(row, bubble) {
+        const actions = document.createElement("div");
+        actions.className = "message-actions";
+
+        const copyButton = document.createElement("button");
+        copyButton.type = "button";
+        copyButton.className = "message-action";
+        copyButton.textContent = "📋 Copy";
+        copyButton.addEventListener("click", async () => {
+          const value = bubble.innerText || bubble.textContent || "";
+          try {
+            await navigator.clipboard.writeText(value);
+            copyButton.textContent = "✓ Copied!";
+            setTimeout(() => { copyButton.textContent = "📋 Copy"; }, 1400);
+          } catch {
+            copyButton.textContent = "Copy unavailable";
+          }
+        });
+        actions.appendChild(copyButton);
+
+        if ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
+          const speakButton = document.createElement("button");
+          speakButton.type = "button";
+          speakButton.className = "message-action";
+          speakButton.textContent = "🔊 सुनें";
+          const stopButton = document.createElement("button");
+          stopButton.type = "button";
+          stopButton.className = "message-action";
+          stopButton.textContent = "■ बंद करें";
+          stopButton.hidden = true;
+
+          speakButton.addEventListener("click", () => {
+            if (activeSpeechRow === row && window.speechSynthesis.speaking) {
+              if (window.speechSynthesis.paused) {
+                window.speechSynthesis.resume();
+                speakButton.textContent = "⏸️ रोकें";
+              } else {
+                window.speechSynthesis.pause();
+                speakButton.textContent = "▶️ जारी रखें";
+              }
+              return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(bubble.innerText || bubble.textContent || "");
+            utterance.lang = "hi-IN";
+            utterance.rate = 0.95;
+            utterance.pitch = 1;
+            const voices = window.speechSynthesis.getVoices();
+            const hindiVoice = voices.find(voice => /^hi(-|_)/i.test(voice.lang));
+            if (hindiVoice) utterance.voice = hindiVoice;
+            activeSpeechRow = row;
+            speakButton.textContent = "⏸️ रोकें";
+            stopButton.hidden = false;
+            utterance.onend = utterance.onerror = () => {
+              speakButton.textContent = "🔊 फिर सुनें";
+              stopButton.hidden = true;
+              activeSpeechRow = null;
+            };
+            window.speechSynthesis.speak(utterance);
+          });
+          stopButton.addEventListener("click", () => {
+            window.speechSynthesis.cancel();
+            speakButton.textContent = "🔊 फिर सुनें";
+            stopButton.hidden = true;
+            activeSpeechRow = null;
+          });
+          actions.append(speakButton, stopButton);
+        }
+        row.appendChild(actions);
+      }
+
       function addMessage(role, text, isError = false) {
         if (welcomeEl && welcomeEl.isConnected) welcomeEl.remove();
 
@@ -419,6 +496,7 @@
         else bubble.textContent = text;
 
         row.append(avatar, bubble);
+        if (role === "assistant" && !isError) addAssistantActions(row, bubble);
         messagesEl.appendChild(row);
         scrollToBottom();
         return row;
