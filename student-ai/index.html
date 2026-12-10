@@ -359,7 +359,9 @@
       document.getElementById("year").textContent = new Date().getFullYear();
 
       function buildStudentContext(question) {
-        return '[USER QUESTION]\\n' + question +
+        return '[ASSISTANT IDENTITY AND USER QUESTION]\\n' +
+          'Your name is RojgarDwaar AI. You are the official AI study and career assistant of RojgarDwaar. If the user asks your name or identity, confidently introduce yourself as RojgarDwaar AI. Never say that you do not know your name or that the user has not told you your name.\\n\\n' +
+          '[USER QUESTION]\\n' + question +
           '\\n\\nAnswer at the level appropriate to the question. Support school learning (including NCERT Classes 6–10), competitive exams such as Railway and SSC, general knowledge, coding, maths, science and everyday tasks. Ask a brief clarifying question only when necessary. Explain clearly with examples and step-by-step working when useful. For MCQs, explain the correct answer. Do not invent textbook references or claim content is official unless verified.';
       }
       function scrollToBottom() {
