@@ -27,3 +27,9 @@ create index if not exists job_notifications_category_idx
   on public.job_notifications(category, published_at desc);
 alter table public.job_notifications enable row level security;
 -- No public policies: only trusted server-side service-role access can write/read this queue.
+
+-- SEO fields used by AI-generated drafts (safe to re-run).
+alter table public.job_notifications add column if not exists seo_title text;
+alter table public.job_notifications add column if not exists slug text;
+alter table public.job_notifications add column if not exists focus_keyword text;
+create unique index if not exists job_notifications_slug_uidx on public.job_notifications(slug) where slug is not null;
