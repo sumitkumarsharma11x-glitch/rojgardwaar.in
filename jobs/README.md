@@ -8,6 +8,13 @@ This folder contains the first static All India Government Jobs MVP.
 - `data/jobs.json`: editorially maintained recruitment data.
 - `jobs.js` and `job-detail.js`: browser-side rendering.
 
+## Language support
+
+- English listing: `/jobs/`
+- Bengali listing: `/bn/jobs/`
+- Bengali pages share the same reviewed notice dataset and show Bengali fields (`titleBn`, `organizationBn`, `qualificationBn`, etc.) when supplied; otherwise they fall back to the English field. Add and proofread Bengali translations before publishing a notice to Bengali readers.
+- Detail-page translation fields can use the `Bn` suffix, including `postBn`, `vacanciesBn`, `ageLimitBn`, `feeBn`, `applicationStartBn`, `applicationEndBn`, `selectionProcessBn`, `locationBn`, and `importantNotesBn`.
+
 ## Publishing a notice
 
 Add one JSON object to `data/jobs.json` only after checking the recruiting authority's official notification and any corrigendum. Required fields:
