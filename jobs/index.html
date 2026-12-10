@@ -27,41 +27,19 @@
     <label class="search-label" for="job-search">Search by post, department or qualification</label>
     <input id="job-search" type="search" placeholder="e.g. SSC, Railway, Clerk…" autocomplete="off">
   </section>
-
   <section class="filters" aria-label="Filter jobs">
-    <label>Recruitment category
-      <select id="category-filter">
-        <option value="all">All categories</option>
-        <option value="central">Central Government</option>
-        <option value="railway">Railway</option>
-        <option value="ssc">SSC</option>
-        <option value="banking">Banking</option>
-        <option value="defence">Defence</option>
-        <option value="state">State Government</option>
-        <option value="other">Other</option>
-      </select>
-    </label>
-    <label>Application status
-      <select id="status-filter">
-        <option value="all">All statuses</option>
-        <option value="open">Applications open</option>
-        <option value="upcoming">Upcoming</option>
-        <option value="closed">Closed</option>
-      </select>
-    </label>
+    <label>Recruitment category<select id="category-filter"><option value="all">All categories</option><option value="central">Central Government</option><option value="railway">Railway</option><option value="ssc">SSC</option><option value="banking">Banking</option><option value="defence">Defence</option><option value="state">State Government</option><option value="other">Other</option></select></label>
+    <label>Application status<select id="status-filter"><option value="all">All statuses</option><option value="open">Applications open</option><option value="upcoming">Upcoming</option><option value="closed">Closed</option></select></label>
     <button id="clear-filters" type="button" class="button secondary">Clear filters</button>
   </section>
-
   <section class="results" aria-live="polite">
     <div class="results-heading"><h2>Latest verified notifications</h2><span id="result-count">Loading…</span></div>
     <div id="job-list" class="job-list"><p class="notice">Loading job notifications…</p></div>
   </section>
-
-  <aside class="trust-note">
-    <strong>Important:</strong> RojgarDwaar is an independent information platform, not a government website. Always read the official notification before applying. Eligibility and dates can change through corrigenda.
-  </aside>
+  <aside class="trust-note"><strong>Important:</strong> RojgarDwaar is an independent information platform, not a government website. Always read the official notification before applying. Eligibility and dates can change through corrigenda.</aside>
+  <section class="trust-note"><strong>Applicant guide:</strong> Learn <a href="/jobs/verify-notification.html">how to verify a government job notification before applying</a>, check official links and avoid recruitment scams.</section>
 </main>
-<footer><a href="/pages/disclaimer.html">Disclaimer</a> · <a href="/pages/contact.html">Report a correction</a> · RojgarDwaar</footer>
+<footer><a href="/pages/about.html">About</a> · <a href="/pages/contact.html">Report a correction</a> · <a href="/pages/privacy-policy.html">Privacy</a> · <a href="/pages/disclaimer.html">Disclaimer</a> · RojgarDwaar</footer>
 <script src="./jobs.js" defer></script>
 </body>
 </html>
