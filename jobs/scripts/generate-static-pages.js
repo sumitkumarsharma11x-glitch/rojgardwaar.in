@@ -25,7 +25,7 @@ const config = {
     "location": "Location / training",
     "extra": "Before you apply",
     "official": "Official notification (PDF)",
-    "apply": "Apply through UPSC portal",
+    "apply": "Apply through official portal",
     "last": "Last verified",
     "correction": "Report a correction",
     "warning": "RojgarDwaar is an independent information platform, not a government website. The recruiting authority's official notification and any corrigendum take precedence. Check every condition in the complete notice before applying.",
@@ -94,7 +94,7 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;"
 const field = (job,key,lang) => job[key + (lang === "hi" ? "Hi" : lang === "bn" ? "Bn" : "")] || job[key] || "Not stated in official notification";
 function render(job,lang) {
   const L=config[lang], title=field(job,"title",lang), org=field(job,"organization",lang);
-  const description=lang==="en" ? title+": vacancies, eligibility, age limit, fees, important dates and official UPSC links." : lang==="hi" ? title+": रिक्तियाँ, योग्यता, आयु सीमा, शुल्क, महत्वपूर्ण तारीखें और आधिकारिक भर्ती लिंक।" : title+": শূন্যপদ, যোগ্যতা, বয়সসীমা, ফি, গুরুত্বপূর্ণ তারিখ ও সরকারি নিয়োগ লিংক।";
+  const description=lang==="en" ? title+": vacancies, eligibility, age limit, fees, important dates and official recruitment links." : lang==="hi" ? title+": रिक्तियाँ, योग्यता, आयु सीमा, शुल्क, महत्वपूर्ण तारीखें और आधिकारिक भर्ती लिंक।" : title+": শূন্যপদ, যোগ্যতা, বয়সসীমা, ফি, গুরুত্বপূর্ণ তারিখ ও সরকারি নিয়োগ লিংক।";
   const canonical="https://rojgardwaar.in/"+L.dir+"/"+job.id+".html";
   const alternates=Object.entries(config).map(([code,c])=>'  <link rel="alternate" hreflang="'+(code==="en"?"en-IN":code==="hi"?"hi-IN":"bn-IN")+'" href="https://rojgardwaar.in/'+c.dir+'/'+job.id+'.html">').join("\n");
   const labels=[["post",L.post],["vacancies",L.vac],["qualification",L.qual],["ageLimit",L.age],["fee",L.fee],["selectionProcess",L.selection],["location",L.location]];
