@@ -11,7 +11,10 @@ This folder contains the first static All India Government Jobs MVP.
 ## Language support
 
 - English listing: `/jobs/`
+- Hindi listing: `/hi/jobs/`
 - Bengali listing: `/bn/jobs/`
+- Hindi pages use `Hi`-suffixed fields such as `titleHi`, `organizationHi`, `qualificationHi`, `postHi`, `ageLimitHi`, `feeHi`, `applicationStartHi`, `applicationEndHi`, `selectionProcessHi`, `locationHi`, and `importantNotesHi`; if absent, English text is used as a fallback.
+- Add and proofread Hindi translations before publishing a notice to Hindi readers.
 - Bengali pages share the same reviewed notice dataset and show Bengali fields (`titleBn`, `organizationBn`, `qualificationBn`, etc.) when supplied; otherwise they fall back to the English field. Add and proofread Bengali translations before publishing a notice to Bengali readers.
 - Detail-page translation fields can use the `Bn` suffix, including `postBn`, `vacanciesBn`, `ageLimitBn`, `feeBn`, `applicationStartBn`, `applicationEndBn`, `selectionProcessBn`, `locationBn`, and `importantNotesBn`.
 
