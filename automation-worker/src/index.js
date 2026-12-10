@@ -95,6 +95,11 @@ export default {
       try { return Response.json({ok:true,...await collect(env)}); }
       catch(e) { return Response.json({ok:false,error:e.message},{status:500}); }
     }
-    if (url.pathname === "/draft" && request.method === "POST") {\n      if (!env.ADMIN_RUN_TOKEN || request.headers.get("Authorization") !== "Bearer " + env.ADMIN_RUN_TOKEN) return new Response("Unauthorized",{status:401});\n      try { const body=await request.json(); if (!body.id) return Response.json({ok:false,error:"id is required"},{status:400}); return Response.json(await makeDraft(env,body.id)); }\n      catch(e) { return Response.json({ok:false,error:e.message},{status:400}); }\n    }\n    return new Response("Not found",{status:404});
+    if (url.pathname === "/draft" && request.method === "POST") {
+      if (!env.ADMIN_RUN_TOKEN || request.headers.get("Authorization") !== "Bearer " + env.ADMIN_RUN_TOKEN) return new Response("Unauthorized",{status:401});
+      try { const body=await request.json(); if (!body.id) return Response.json({ok:false,error:"id is required"},{status:400}); return Response.json(await makeDraft(env,body.id)); }
+      catch(e) { return Response.json({ok:false,error:e.message},{status:400}); }
+    }
+    return new Response("Not found",{status:404});
   }
 };
