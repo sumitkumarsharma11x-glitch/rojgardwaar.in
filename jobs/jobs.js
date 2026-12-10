@@ -34,7 +34,7 @@
     }
     list.innerHTML = filtered.map(job => `
       <article class="job-card">
-        <h3><a href="./job.html?id=${encodeURIComponent(job.id)}">${escapeHTML(field(job,"title"))}</a></h3>
+        <h3><a href="./${encodeURIComponent(job.id)}.html">${escapeHTML(field(job,"title"))}</a></h3>
         <p>${escapeHTML(field(job,"organization"))} · ${escapeHTML(field(job,"location") || "India")}</p>
         <p>${escapeHTML(labels.qualification)}: ${escapeHTML(field(job,"qualification") || (lang==="hi"?"आधिकारिक नोटिफिकेशन देखें":lang==="bn"?"সরকারি বিজ্ঞপ্তি দেখুন":"See official notification"))}</p>
         <div class="meta"><span class="pill ${escapeHTML(job.status)}">${statusLabel(job.status)}</span><span class="pill">${escapeHTML(field(job,"categoryLabel") || job.category)}</span></div>

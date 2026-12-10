@@ -6,7 +6,7 @@
 - Bengali listing: /bn/jobs/
 - Applicant verification guides: /jobs/verify-notification.html, /hi/jobs/verify-notification.html, /bn/jobs/verify-notification.html
 - The three guide pages are original, indexable evergreen guidance and are listed in sitemap.xml.
-- The three live job listings remain noindex while the verified dataset is empty. Do not remove this safeguard just to make the pages appear in search.
+- The three job listing pages remain noindex while the active dataset is small. Individual static detail pages are indexable only after the official notice has been checked and the page has been generated from the verified record.
 
 ## Publishing a recruitment notice
 Only publish after an editor has opened the recruiting authority's official notification and checked any corrigendum/revised notice. Required data:
@@ -37,8 +37,8 @@ Do not publish a thin page simply to target a keyword. If the source does not co
 ## SEO rules
 - Use one descriptive, human-readable title and meta description per page.
 - Use a stable canonical URL for each language version and reciprocal hreflang links only between equivalent, fully translated pages.
-- Keep parameter-based template URLs such as job.html?id=... noindex and out of the sitemap. A query-driven JavaScript page is not a substitute for a crawlable static detail page.
-- When individual notices are ready, generate a unique static HTML URL for each notice and language version, with server-rendered/main HTML content, canonical/hreflang, breadcrumbs, useful internal links and structured data only when it accurately describes visible content.
+- Keep parameter-based template URLs such as job.html?id=... noindex and out of the sitemap. The listing cards should link to the generated static detail pages (for example, /jobs/upsc-nda-na-i-2027.html).
+- Generate unique static HTML pages for each verified notice and language version. Run `node jobs/scripts/generate-static-pages.js` from the repository root after updating jobs/data/jobs.json. Pages include server-rendered content, self-canonical URLs, reciprocal hreflang, and direct official links. Do not add structured data unless it accurately describes the visible content and meets the relevant search feature rules.
 - Do not add empty listing pages or expired placeholder pages to the sitemap.
 - Add a page to sitemap only after it is live, returns HTTP 200, is canonical, indexable and has substantial reviewed content.
 - Use internal links from listings, relevant guides and category pages; avoid orphan pages.
@@ -54,4 +54,4 @@ Do not publish a thin page simply to target a keyword. If the source does not co
 - A policy checklist reduces avoidable risk but cannot guarantee AdSense approval.
 
 ## Current dataset status
-The initial jobs/data/jobs.json file is intentionally empty. Keep listing pages noindex and do not claim that live vacancies are available until verified records are published.
+The current dataset contains two UPSC defence examination notices last checked on 2026-12-10. Their static English, Hindi and Bengali detail pages are generated from the same records. Keep listing pages noindex until the listing contains enough current, reviewed information to be useful on its own. Re-check deadlines and corrigenda before extending or renewing a notice.
