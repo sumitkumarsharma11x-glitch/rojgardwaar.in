@@ -54,4 +54,4 @@ Do not publish a thin page simply to target a keyword. If the source does not co
 - A policy checklist reduces avoidable risk but cannot guarantee AdSense approval.
 
 ## Current dataset status
-The current dataset contains two UPSC defence examination notices last checked on 2026-12-10. Their static English, Hindi and Bengali detail pages are generated from the same records. Keep listing pages noindex until the listing contains enough current, reviewed information to be useful on its own. Re-check deadlines and corrigenda before extending or renewing a notice.
+The current dataset contains five verified notices as of 2026-12-11: UPSC NDA-I 2027, UPSC CDS-I 2027, CSIR MTS 2026, CSIR-CMERI Durgapur project engagement PRCT/06/2026, and Purulia AYUSH RBSK Medical Officer reopening. Each record has English, Hindi and Bengali static detail pages generated from the same data. Keep listing pages noindex until the listing contains enough current, reviewed information to be useful on its own. Re-check deadlines, walk-in schedules and corrigenda before extending or renewing a notice.
