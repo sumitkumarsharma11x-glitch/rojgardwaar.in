@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Browse government job notifications across India. Check eligibility, important dates and official recruitment links.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://rojgardwaar.in/jobs/">
+  <meta name="theme-color" content="#123b78">
+  <title>All India Government Jobs | RojgarDwaar</title>
+  <link rel="stylesheet" href="./jobs.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">ROJGARDWAAR<span>.IN</span></a>
+  <nav aria-label="Main navigation"><a href="/">Home</a><a href="./" aria-current="page">Government Jobs</a><a href="/student-ai/">Student AI</a><a href="/form-tools.html">Online Tools</a></nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <p class="eyebrow">ALL INDIA • GOVERNMENT RECRUITMENT</p>
+    <h1>Government Jobs in India</h1>
+    <p>Find recruitment notices, important dates and official application links in one place.</p>
+    <label class="search-label" for="job-search">Search by post, department or qualification</label>
+    <input id="job-search" type="search" placeholder="e.g. SSC, Railway, Clerk…" autocomplete="off">
+  </section>
+
+  <section class="filters" aria-label="Filter jobs">
+    <label>Recruitment category
+      <select id="category-filter">
+        <option value="all">All categories</option>
+        <option value="central">Central Government</option>
+        <option value="railway">Railway</option>
+        <option value="ssc">SSC</option>
+        <option value="banking">Banking</option>
+        <option value="defence">Defence</option>
+        <option value="state">State Government</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+    <label>Application status
+      <select id="status-filter">
+        <option value="all">All statuses</option>
+        <option value="open">Applications open</option>
+        <option value="upcoming">Upcoming</option>
+        <option value="closed">Closed</option>
+      </select>
+    </label>
+    <button id="clear-filters" type="button" class="button secondary">Clear filters</button>
+  </section>
+
+  <section class="results" aria-live="polite">
+    <div class="results-heading"><h2>Latest verified notifications</h2><span id="result-count">Loading…</span></div>
+    <div id="job-list" class="job-list"><p class="notice">Loading job notifications…</p></div>
+  </section>
+
+  <aside class="trust-note">
+    <strong>Important:</strong> RojgarDwaar is an independent information platform, not a government website. Always read the official notification before applying. Eligibility and dates can change through corrigenda.
+  </aside>
+</main>
+<footer><a href="/pages/disclaimer.html">Disclaimer</a> · <a href="/pages/contact.html">Report a correction</a> · RojgarDwaar</footer>
+<script src="./jobs.js" defer></script>
+</body>
+</html>
