@@ -44,3 +44,9 @@ Allowed status values: `open`, `upcoming`, `closed`. Update status based on the 
 7. RojgarDwaar is independent and is not affiliated with a government authority.
 
 The initial dataset is intentionally empty. No live vacancy is represented as verified until an editor has checked its official source.
+
+## Search indexing
+
+- While `data/jobs.json` is empty, all three listing pages use `noindex,follow` and are omitted from `sitemap.xml` to avoid indexing thin, empty listing pages.
+- After at least one fully verified notice is published and the English, Hindi, and Bengali listings have useful content, change the listing pages to `index,follow` and add their canonical URLs back to `sitemap.xml`.
+- Keep individual query-based detail pages `noindex,follow`; they are parameterized URLs and should not be submitted as separate sitemap entries.
