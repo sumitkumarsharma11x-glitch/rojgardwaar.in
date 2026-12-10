@@ -1,52 +1,57 @@
-# RojgarDwaar Jobs Portal MVP
+# RojgarDwaar Jobs Portal — SEO and editorial quality rules
 
-This folder contains the first static All India Government Jobs MVP.
+## Public pages
+- English listing: /jobs/
+- Hindi listing: /hi/jobs/
+- Bengali listing: /bn/jobs/
+- Applicant verification guides: /jobs/verify-notification.html, /hi/jobs/verify-notification.html, /bn/jobs/verify-notification.html
+- The three guide pages are original, indexable evergreen guidance and are listed in sitemap.xml.
+- The three live job listings remain noindex while the verified dataset is empty. Do not remove this safeguard just to make the pages appear in search.
 
-## Pages
-- `index.html`: searchable/filterable jobs listing.
-- `job.html?id=<id>`: reusable recruitment detail page.
-- `data/jobs.json`: editorially maintained recruitment data.
-- `jobs.js` and `job-detail.js`: browser-side rendering.
+## Publishing a recruitment notice
+Only publish after an editor has opened the recruiting authority's official notification and checked any corrigendum/revised notice. Required data:
+- stable unique id, accurate title, organization, category and status
+- officialNotificationUrl (HTTPS official source)
+- lastChecked (YYYY-MM-DD)
+- applicationStart/applicationEnd when stated in the official notice
+- application URL only when linked by the recruiting authority
+- qualification, age limit, fee, selection process, location and vacancy count only when stated by the source
 
-## Language support
+Never guess missing details. Write “Not stated in the official notification” where appropriate. Record source title/number and source checked date in the editorial record. Re-check live notices on a documented schedule and immediately after an official correction or deadline extension.
 
-- English listing: `/jobs/`
-- Hindi listing: `/hi/jobs/`
-- Bengali listing: `/bn/jobs/`
-- Hindi pages use `Hi`-suffixed fields such as `titleHi`, `organizationHi`, `qualificationHi`, `postHi`, `ageLimitHi`, `feeHi`, `applicationStartHi`, `applicationEndHi`, `selectionProcessHi`, `locationHi`, and `importantNotesHi`; if absent, English text is used as a fallback.
-- Add and proofread Hindi translations before publishing a notice to Hindi readers.
-- Bengali pages share the same reviewed notice dataset and show Bengali fields (`titleBn`, `organizationBn`, `qualificationBn`, etc.) when supplied; otherwise they fall back to the English field. Add and proofread Bengali translations before publishing a notice to Bengali readers.
-- Detail-page translation fields can use the `Bn` suffix, including `postBn`, `vacanciesBn`, `ageLimitBn`, `feeBn`, `applicationStartBn`, `applicationEndBn`, `selectionProcessBn`, `locationBn`, and `importantNotesBn`.
+## Minimum useful-content standard for each job detail page
+A published detail page must contain meaningful, human-reviewed information beyond a copied notice or a short summary:
+1. Recruitment authority and official notice number/date.
+2. Posts and vacancy breakdown, if published by the authority.
+3. Eligibility explained clearly: education, age cut-off date, category relaxation and other conditions.
+4. Application dates, fee and payment exemptions.
+5. Selection stages and exam/skill/physical requirements, if stated.
+6. Required documents and application steps based on the official notice.
+7. Official notification and official apply link.
+8. Last checked/updated date, correction history and a visible note that the official notice prevails.
+9. Original editorial explanation: who may find the post relevant, common eligibility pitfalls, and what applicants should double-check. Do not pad pages with generic text.
+10. Reviewed English/Hindi/Bengali translations; do not machine-publish unreviewed or incomplete translations.
 
-## Publishing a notice
+Do not publish a thin page simply to target a keyword. If the source does not contain enough verified information, wait rather than invent content.
 
-Add one JSON object to `data/jobs.json` only after checking the recruiting authority's official notification and any corrigendum. Required fields:
+## SEO rules
+- Use one descriptive, human-readable title and meta description per page.
+- Use a stable canonical URL for each language version and reciprocal hreflang links only between equivalent, fully translated pages.
+- Keep parameter-based template URLs such as job.html?id=... noindex and out of the sitemap. A query-driven JavaScript page is not a substitute for a crawlable static detail page.
+- When individual notices are ready, generate a unique static HTML URL for each notice and language version, with server-rendered/main HTML content, canonical/hreflang, breadcrumbs, useful internal links and structured data only when it accurately describes visible content.
+- Do not add empty listing pages or expired placeholder pages to the sitemap.
+- Add a page to sitemap only after it is live, returns HTTP 200, is canonical, indexable and has substantial reviewed content.
+- Use internal links from listings, relevant guides and category pages; avoid orphan pages.
+- Do not add fake ratings, review markup, salary figures, vacancy counts, deadlines or “open now” claims.
 
-- `id`: stable URL-safe unique identifier.
-- `title`, `organization`, `category`, `status`.
-- `officialNotificationUrl`: HTTPS URL to the official notification.
-- `lastChecked`: ISO date (YYYY-MM-DD) when the official source was checked.
+## AdSense and trust safeguards
+- No ad code or ad placement on empty, error, loading-only or thin pages.
+- Keep ads visually separate from navigation, filters, official apply links and download/action controls. Never disguise ads as job cards or buttons, and never encourage ad clicks.
+- Do not place ads where accidental clicks are likely, including immediately beside application buttons or form controls.
+- Clearly identify RojgarDwaar as an independent information platform, not a government authority.
+- Maintain working About, Contact, Privacy Policy, Terms and Disclaimer pages with accurate descriptions of actual data collection, cookies, analytics, account features and advertising.
+- No copied bulk feeds, scraped notices, fabricated vacancies, misleading claims or guaranteed-selection language.
+- A policy checklist reduces avoidable risk but cannot guarantee AdSense approval.
 
-Recommended fields: `post`, `vacancies`, `qualification`, `ageLimit`, `fee`, `applicationStart`, `applicationEnd`, `selectionProcess`, `location`, `applyUrl`, `importantNotes`, `lastUpdated`, `categoryLabel`.
-
-Allowed category values: `central`, `railway`, `ssc`, `banking`, `defence`, `state`, `other`.
-
-Allowed status values: `open`, `upcoming`, `closed`. Update status based on the official dates; do not infer an open deadline. Use plain text such as "Not stated in notification" when the source does not provide a detail.
-
-## Editorial safety rules
-
-1. Never invent vacancy counts, dates, fees, age rules or eligibility.
-2. Link directly to the recruiting authority's official notification and, when available, official application portal.
-3. Record the date the official source was checked.
-4. Re-check notices after corrigenda and application deadline changes.
-5. Clearly mark expired/closed notices; do not silently delete useful historical information.
-6. Do not scrape or bulk-publish unverified third-party listings.
-7. RojgarDwaar is independent and is not affiliated with a government authority.
-
-The initial dataset is intentionally empty. No live vacancy is represented as verified until an editor has checked its official source.
-
-## Search indexing
-
-- While `data/jobs.json` is empty, all three listing pages use `noindex,follow` and are omitted from `sitemap.xml` to avoid indexing thin, empty listing pages.
-- After at least one fully verified notice is published and the English, Hindi, and Bengali listings have useful content, change the listing pages to `index,follow` and add their canonical URLs back to `sitemap.xml`.
-- Keep individual query-based detail pages `noindex,follow`; they are parameterized URLs and should not be submitted as separate sitemap entries.
+## Current dataset status
+The initial jobs/data/jobs.json file is intentionally empty. Keep listing pages noindex and do not claim that live vacancies are available until verified records are published.
