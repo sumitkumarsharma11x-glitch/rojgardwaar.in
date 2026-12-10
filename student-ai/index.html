@@ -75,7 +75,27 @@
     .message.user .avatar { background:var(--gold-soft); color:var(--ink); }
     .bubble { max-width:min(82%,680px); padding:12px 15px; border-radius:13px; background:#f3f4f7; color:#24334e; font-size:14px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
     .message.user .bubble { background:var(--ink); color:#fff; border-top-right-radius:4px; }
+
     .message.assistant .bubble { border-top-left-radius:4px; }
+    .bubble.markdown-body { white-space:normal; overflow-wrap:anywhere; }
+    .markdown-body > :first-child { margin-top:0; }
+    .markdown-body > :last-child { margin-bottom:0; }
+    .markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4 { line-height:1.3; margin:1.1em 0 .45em; color:var(--ink); }
+    .markdown-body h1 { font-size:1.35em; } .markdown-body h2 { font-size:1.2em; } .markdown-body h3 { font-size:1.08em; }
+    .markdown-body p { margin:.55em 0; }
+    .markdown-body ul,.markdown-body ol { padding-left:1.5em; margin:.55em 0; }
+    .markdown-body li { margin:.2em 0; }
+    .markdown-body blockquote { margin:.7em 0; padding:.15em .85em; border-left:3px solid var(--gold); color:var(--ink-soft); background:rgba(215,166,75,.08); }
+    .markdown-body a { color:#805e26; text-decoration:underline; overflow-wrap:anywhere; }
+    .markdown-body table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse:collapse; margin:.8em 0; font-size:.92em; }
+    .markdown-body th,.markdown-body td { border:1px solid #d9d6cd; padding:7px 9px; text-align:left; vertical-align:top; }
+    .markdown-body th { background:#eee9dc; font-weight:750; }
+    .markdown-body code { padding:.12em .35em; border-radius:5px; background:#e8eaf0; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.9em; }
+    .markdown-body pre { position:relative; overflow:auto; max-width:100%; padding:13px; padding-top:38px; border-radius:9px; background:#172033; color:#f5f7fb; line-height:1.5; }
+    .markdown-body pre code { padding:0; background:transparent; color:inherit; white-space:pre; }
+    .code-copy { position:absolute; top:6px; right:7px; border:1px solid #65718a; border-radius:6px; padding:4px 8px; background:#2a3853; color:#fff; font-size:11px; cursor:pointer; }
+    .markdown-body hr { border:0; border-top:1px solid #d9d6cd; margin:1em 0; }
+
     .message.error .bubble { background:#fff0ed; color:#8b3029; border:1px solid #f0cbc5; }
     .typing { display:inline-flex; gap:4px; align-items:center; }
     .typing i { width:6px; height:6px; border-radius:50%; background:#75829a; animation:bounce 1s infinite ease-in-out; }
@@ -195,6 +215,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";}</script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script>
     (() => {
       "use strict";
@@ -339,6 +361,47 @@
         messagesEl.scrollTop = messagesEl.scrollHeight;
       }
 
+      function renderAssistantMarkdown(target, source) {
+        // Render Markdown only when both libraries loaded; otherwise keep safe plain text.
+        if (!window.marked || !window.DOMPurify) {
+          target.textContent = source;
+          return;
+        }
+        const rendered = window.marked.parse(String(source || ""), {
+          gfm: true,
+          breaks: true
+        });
+        target.innerHTML = window.DOMPurify.sanitize(rendered, {
+          USE_PROFILES: { html: true }
+        });
+        target.classList.add("markdown-body");
+        target.querySelectorAll("a[href]").forEach(link => {
+          const href = link.getAttribute("href") || "";
+          if (/^https:\/\//i.test(href)) {
+            link.setAttribute("target", "_blank");
+            link.setAttribute("rel", "noopener noreferrer");
+          }
+        });
+        target.querySelectorAll("pre").forEach(pre => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "code-copy";
+          button.textContent = "Copy";
+          button.addEventListener("click", async () => {
+            const code = pre.querySelector("code");
+            const value = code ? code.innerText : pre.innerText;
+            try {
+              await navigator.clipboard.writeText(value);
+              button.textContent = "Copied!";
+              setTimeout(() => { button.textContent = "Copy"; }, 1400);
+            } catch {
+              button.textContent = "Select code";
+            }
+          });
+          pre.appendChild(button);
+        });
+      }
+
       function addMessage(role, text, isError = false) {
         if (welcomeEl && welcomeEl.isConnected) welcomeEl.remove();
 
@@ -352,7 +415,8 @@
 
         const bubble = document.createElement("div");
         bubble.className = "bubble";
-        bubble.textContent = text;
+        if (role === "assistant" && !isError) renderAssistantMarkdown(bubble, text);
+        else bubble.textContent = text;
 
         row.append(avatar, bubble);
         messagesEl.appendChild(row);
