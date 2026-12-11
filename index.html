@@ -50,17 +50,21 @@
   }
   </script>
 <meta name="google-adsense-account" content="ca-pub-3071186741089562">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQY9L8W4TQ"></script>
+  <!-- Analytics loads after the page so third-party requests do not delay first paint. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-NQY9L8W4TQ');
+    window.addEventListener('load', function () {
+      window.setTimeout(function () {
+        var analytics = document.createElement('script');
+        analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-NQY9L8W4TQ';
+        analytics.async = true;
+        document.head.appendChild(analytics);
+      }, 1800);
+    }, { once: true });
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
   :root{--rd-blue:#1a56db;--rd-deep:#1e3a8a;--rd-sky:#eaf1fb;--rd-yellow:#ffc531;--rd-green:#17a05a;--rd-red:#d7383b;--rd-ink:#16223a;--rd-muted:#52607a;--rd-line:#d5dff0}
   body{margin:0;background:#f4f7fc;color:var(--rd-ink);font-family:Inter,'Noto Sans Devanagari','Segoe UI',system-ui,sans-serif;line-height:1.65}
@@ -104,7 +108,17 @@
   @media(max-width:520px){.rd-update-grid{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.rd-card{transition:none;transform:none}}
   </style>
-  <script src="/js/meta-pixel.js" defer></script>
+  <!-- Facebook Pixel loads after the main page has finished loading. -->
+  <script>
+    window.addEventListener('load', function () {
+      window.setTimeout(function () {
+        var pixel = document.createElement('script');
+        pixel.src = '/js/meta-pixel.js';
+        pixel.async = true;
+        document.head.appendChild(pixel);
+      }, 2500);
+    }, { once: true });
+  </script>
 </head>
 <body>
 <a href="#main-content" style="position:absolute;left:-9999px;top:auto" onfocus="this.style.left='10px'">Skip to content</a>
