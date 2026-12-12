@@ -12,7 +12,7 @@
     "official": true,
     "lookback_days": 21,
     "language": "en",
-    "allowed_hosts": ["www.jpsc.gov.in"]
+    "allowed_hosts": ["jpsc.gov.in", "www.jpsc.gov.in"]
   },
   {
     "name": "Bihar Public Service Commission",
