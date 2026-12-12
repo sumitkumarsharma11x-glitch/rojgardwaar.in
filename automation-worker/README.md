@@ -14,7 +14,7 @@ The website uses a static `jobs/data/jobs.json` file and has English, Hindi and 
 2. Set Cloudflare Worker secrets: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_RUN_TOKEN`, `SOURCES_JSON`, `GEMINI_API_KEY`.
 3. Optional Cloudflare variable: `GEMINI_MODEL` (default `gemini-2.5-flash`).
 4. Configure only authorized HTTPS RSS/Atom feeds in `SOURCES_JSON` and official HTML notice pages in `HTML_SOURCES_JSON` (example: `html-sources.example.json`). HTML sources must set `official: true`; only same-host/explicitly allowed HTTPS notice links are accepted. Notices without a parseable recent date are skipped.
-5. Deploy using `npx wrangler deploy`.
+5. When deploying from the repository root with Cloudflare Git builds, use `npx wrangler deploy --config automation-worker/wrangler.toml`. If running the command from inside `automation-worker/`, use `npx wrangler deploy`.
 
 ## Schedule
 Cloudflare cron `0 */2 * * *` runs at minute 0 every two hours (UTC). This is a feed-check schedule, not a guarantee that an article will be published every two hours. No suitable new notice means no new item.
