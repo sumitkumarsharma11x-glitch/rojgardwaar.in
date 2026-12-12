@@ -1,0 +1,24 @@
+[
+  {
+    "name": "West Bengal Public Service Commission",
+    "url": "https://psc.wb.gov.in/notification_announcement.jsp",
+    "official": true,
+    "lookback_days": 21,
+    "language": "en"
+  },
+  {
+    "name": "Jharkhand Public Service Commission",
+    "url": "https://jps.jpsc.gov.in/",
+    "official": true,
+    "lookback_days": 21,
+    "language": "en",
+    "allowed_hosts": ["jpsc.gov.in", "www.jpsc.gov.in"]
+  },
+  {
+    "name": "Bihar Public Service Commission",
+    "url": "https://bpsc.bihar.gov.in/",
+    "official": true,
+    "lookback_days": 21,
+    "language": "en"
+  }
+]
