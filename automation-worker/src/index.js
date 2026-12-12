@@ -4,6 +4,7 @@
  * It does NOT copy third-party articles or auto-publish unverified claims.
  */
 import { makeDraft } from "./draft.js";
+import { collectHtmlSources } from "./html-collector.js";
 
 const CATEGORIES = [
   ["admit-card", /admit.?card|hall.?ticket/i],
@@ -53,7 +54,7 @@ async function collect(env) {
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) throw new Error("Missing Supabase secrets");
   let sources = [];
   try { sources = JSON.parse(env.SOURCES_JSON || "[]"); } catch { throw new Error("SOURCES_JSON must be valid JSON"); }
-  if (!Array.isArray(sources) || !sources.length) return {checked:0, inserted:0, message:"No RSS sources configured"};
+  if (!Array.isArray(sources)) throw new Error("SOURCES_JSON must be an array");
   let checked=0, inserted=0, errors=[];
   for (const source of sources.slice(0,30)) {
     if (!source || !source.url || !/^https:\/\//i.test(source.url)) continue;
@@ -83,7 +84,8 @@ async function collect(env) {
       }
     } catch(e) { errors.push({source:source.name || source.url,error:String(e.message || e)}); }
   }
-  return {checked,inserted,errors};
+  const htmlResult = await collectHtmlSources(env);
+  return {checked,inserted,errors,...htmlResult};
 }
 export default {
   async scheduled(_event, env, ctx) { ctx.waitUntil(collect(env).then(r=>console.log("collector",JSON.stringify(r))).catch(e=>console.error("collector failed",e))); },
