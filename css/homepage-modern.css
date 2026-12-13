@@ -139,3 +139,37 @@
 .rd-foot a{color:#1a56db}
 @media(max-width:900px){.home-header .rd-nav{display:none}.home-header .rd-menu-btn{display:block}.rd-head{min-height:64px}.rd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.rd-wrap{width:calc(100% - 28px)}.rd-grid{grid-template-columns:1fr}.rd-card{padding:15px}.rd-sec{padding-top:28px}}
+
+/* Bengali homepage latest jobs: dedicated, robust card layout */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+#main-content,.rd-wrap{box-sizing:border-box;min-width:0}
+#main-content>.rd-wrap{width:min(1120px,calc(100% - 40px));margin-left:auto;margin-right:auto}
+#latest-government-jobs{width:100%;max-width:100%;min-width:0}
+#home-latest-jobs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;max-width:100%;min-width:0;margin:18px 0 0;padding:0;align-items:stretch}
+#home-latest-jobs>.home-job-card{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;width:100%;max-width:100%;min-width:0;min-height:220px;margin:0;padding:20px;background:#fff;border:1px solid #dce5f1;border-radius:16px;box-shadow:0 5px 18px rgba(16,45,85,.07);overflow-wrap:anywhere}
+.home-job-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home-job-tag{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:#e6f7ed;color:#087b45;font-size:12px;font-weight:800}
+.home-job-flag{font-size:19px}
+#home-latest-jobs>.home-job-card h3{margin:0;color:#1457b8;font-size:19px;line-height:1.45;overflow-wrap:anywhere}
+#home-latest-jobs>.home-job-card h3 a{color:#1457b8;text-decoration:none}
+#home-latest-jobs>.home-job-card h3 a:hover{text-decoration:underline}
+#home-latest-jobs>.home-job-card p{margin:0;color:#53627a;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#home-latest-jobs>.home-job-card p:nth-of-type(2){margin-top:auto;padding-top:8px;border-top:1px solid #edf1f6}
+#home-latest-jobs>.home-job-card>a{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:38px;padding:8px 14px;border-radius:9px;background:#edf4ff;color:#1457b8;font-weight:800;text-decoration:none}
+#home-latest-jobs>.home-job-card>a:hover{background:#1457b8;color:#fff}
+#latest-government-jobs>.rd-lead{max-width:75ch}
+@media(max-width:700px){
+ #main-content>.rd-wrap{width:calc(100% - 28px)}
+ #home-latest-jobs{grid-template-columns:minmax(0,1fr);gap:12px}
+ #home-latest-jobs>.home-job-card{min-height:0;padding:17px}
+ #home-latest-jobs>.home-job-card h3{font-size:17px}
+}
+
+/* Style the existing dynamically rendered job-card markup. */
+#home-latest-jobs>.rd-card{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;width:100%;max-width:100%;min-width:0;min-height:220px;margin:0;padding:20px;background:#fff;border:1px solid #dce5f1;border-radius:16px;box-shadow:0 5px 18px rgba(16,45,85,.07);overflow-wrap:anywhere}
+#home-latest-jobs>.rd-card h3{margin:0;color:#1457b8;font-size:19px;line-height:1.45;overflow-wrap:anywhere}
+#home-latest-jobs>.rd-card h3 a{color:#1457b8;text-decoration:none}
+#home-latest-jobs>.rd-card p{margin:0;color:#53627a;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#home-latest-jobs>.rd-card p:last-of-type{margin-top:auto;padding-top:8px;border-top:1px solid #edf1f6}
+#home-latest-jobs>.rd-card>a{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:38px;padding:8px 14px;border-radius:9px;background:#edf4ff;color:#1457b8;font-weight:800;text-decoration:none}
+#home-latest-jobs>.rd-card>a:hover{background:#1457b8;color:#fff}
