@@ -1231,3 +1231,23 @@ html, body { max-width: 100%; overflow-x: clip; }
 .exam-posts summary{cursor:pointer;font-weight:600}
 .cell-sub{font-size:.75rem;color:var(--text-muted);margin-top:.25rem}
 .cell-why{font-size:.875rem;color:var(--text-secondary);line-height:1.5}
+
+
+/* ===== ROJGAR DWAAR VIBRANT SITE-WIDE THEME ===== */
+:root{--primary:#3156d9;--primary-dark:#243da8;--primary-light:#e9edff;--success:#07865d;--success-bg:#dff8ed;--warning:#d97706;--warning-bg:#fff3d9;--danger:#dc3f59;--danger-bg:#ffe8ed;--info:#087eae;--info-bg:#e0f5ff;--neutral:#667085;--neutral-bg:#f1f3f8;--text-primary:#17223f;--text-secondary:#52617d;--text-muted:#75819a;--border:#dce3f2;--border-light:#edf0f8;--bg-white:#fff;--bg-light:#f5f6ff;--bg-card:#fff;--shadow-sm:0 3px 10px rgba(49,66,140,.06);--shadow:0 6px 18px rgba(49,66,140,.08);--shadow-md:0 10px 26px rgba(49,66,140,.11);--shadow-lg:0 18px 42px rgba(49,66,140,.14)}
+body{background:radial-gradient(ellipse at 5% 0%,rgba(124,92,255,.08),transparent 28%),radial-gradient(ellipse at 95% 8%,rgba(0,190,170,.08),transparent 25%),#f6f7ff}
+.site-header{background:linear-gradient(100deg,#fff 0%,#f5f7ff 55%,#f1fbff 100%);border-bottom:1px solid #d9e2fb;box-shadow:0 5px 22px rgba(46,69,151,.09)}
+.logo{color:#3156d9}.logo span{color:#e04b72}
+.main-nav .nav-link{border-radius:9px;padding:9px 11px;transition:all .2s}.main-nav .nav-link:hover,.main-nav .nav-link:focus{background:#e9edff;color:#3156d9}
+button,.btn,.button,.primary-btn{background:linear-gradient(110deg,#365be0,#7853df);color:#fff;border:0;box-shadow:0 5px 14px rgba(72,79,200,.18);border-radius:11px}
+button:hover,.btn:hover,.button:hover,.primary-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.card,.panel,.tool-card,.feature-card,.job-card,.result-card{border:1px solid #dce3f5;border-radius:16px;box-shadow:0 7px 22px rgba(49,66,140,.07)}
+.card:nth-child(4n+1),.tool-card:nth-child(4n+1){border-top:4px solid #4c67e8}.card:nth-child(4n+2),.tool-card:nth-child(4n+2){border-top:4px solid #14a88a}.card:nth-child(4n+3),.tool-card:nth-child(4n+3){border-top:4px solid #ef9a36}.card:nth-child(4n),.tool-card:nth-child(4n){border-top:4px solid #9a62d8}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#cbd5ef;border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(89,105,230,.18);border-color:#5269df}
+table thead,thead{background:linear-gradient(90deg,#3156d9,#7652d8);color:#fff}
+th{color:inherit}tbody tr:nth-child(even){background:#f3f6ff}
+.badge,.tag,.status-badge{border-radius:999px;font-weight:750}
+footer,.site-footer{background:linear-gradient(110deg,#172b62,#344a9b 55%,#087e93);color:#eef4ff;border-top:4px solid #f3b544}
+footer a,.site-footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
