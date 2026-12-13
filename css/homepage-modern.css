@@ -420,3 +420,33 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #portal-faq-heading~.rd-grid>.rd-card:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(24,57,100,.11)}
 @media(max-width:520px){#job-guide .rd-guide-panel>div{padding:15px}#states-heading+.rd-lead+.rd-chips a{flex:1 1 calc(50% - 10px)}}
 @media(prefers-reduced-motion:reduce){#job-guide .rd-guide-panel>div,#states-heading+.rd-lead+.rd-chips a,#portal-faq-heading~.rd-grid>.rd-card{transition:none}#job-guide .rd-guide-panel>div:hover,#states-heading+.rd-lead+.rd-chips a:hover,#portal-faq-heading~.rd-grid>.rd-card:hover{transform:none}}
+
+/* Editorial vacancy dashboard: compact three-column portal layout */
+.vacancy-dashboard{padding-top:25px;padding-bottom:4px}
+.vacancy-dashboard-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:13px}
+.vacancy-eyebrow{display:inline-block;color:#1760b8;font-size:10px;font-weight:900;letter-spacing:.13em;margin-bottom:4px}
+.vacancy-dashboard-heading h2{margin:0;color:#132c50;font-size:clamp(21px,3vw,27px);line-height:1.25}
+.vacancy-dashboard-heading p{margin:5px 0 0;color:#58677d;font-size:13px}
+.vacancy-dashboard-heading>a{flex:0 0 auto;padding:9px 13px;border:1px solid #bcd3f4;border-radius:9px;background:#f0f6ff;color:#1555aa;font-size:12px;font-weight:850}
+.vacancy-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.vacancy-column{min-width:0;overflow:hidden;border:1px solid #d9e3f0;border-radius:14px;background:#fff;box-shadow:0 5px 17px rgba(18,52,93,.06)}
+.vacancy-column h3{display:flex;align-items:center;gap:8px;margin:0;padding:12px 14px;color:#fff;font-size:16px;line-height:1.3;background:linear-gradient(100deg,#174f9f,#2477ce)}
+.vacancy-column h3 span{font-size:18px}
+.vacancy-admit h3{background:linear-gradient(100deg,#087b45,#18a36a)}
+.vacancy-keys h3{background:linear-gradient(100deg,#6c3bb4,#925bd3)}
+.vacancy-column ul{list-style:none;margin:0;padding:7px 13px 0}
+.vacancy-column li{position:relative;padding:9px 3px 9px 17px;border-bottom:1px solid #edf1f6;font-size:12px;line-height:1.5}
+.vacancy-column li:last-child{border-bottom:0}
+.vacancy-column li:before{content:"";position:absolute;left:2px;top:16px;width:6px;height:6px;border-radius:50%;background:#2874d0}
+.vacancy-admit li:before{background:#15965a}
+.vacancy-keys li:before{background:#8050c8}
+.vacancy-column li a{color:#174f9f;font-weight:700;text-decoration:none}
+.vacancy-column li a:hover{text-decoration:underline}
+.vacancy-admit li a{color:#087b45}.vacancy-keys li a{color:#6936b1}
+.vacancy-column .vacancy-empty{color:#7a8798;font-style:italic;font-size:11px}
+.vacancy-column .vacancy-empty:before{background:#aab6c5}
+.vacancy-more{display:inline-flex;margin:10px 13px 13px;padding:8px 11px;border-radius:8px;background:#eaf2ff;color:#1555aa;font-size:11px;font-weight:850}
+.vacancy-admit .vacancy-more{background:#e5f7ed;color:#087b45}
+.vacancy-keys .vacancy-more{background:#f0eaff;color:#6936b1}
+@media(max-width:900px){.vacancy-columns{grid-template-columns:1fr}.vacancy-column ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.vacancy-column li:nth-child(odd){border-right:1px solid #edf1f6;padding-right:10px}}
+@media(max-width:560px){.vacancy-dashboard{padding-top:20px}.vacancy-dashboard-heading{align-items:flex-start;flex-direction:column}.vacancy-dashboard-heading>a{align-self:flex-start}.vacancy-column ul{grid-template-columns:1fr}.vacancy-column li:nth-child(odd){border-right:0;padding-right:3px}.vacancy-column li{font-size:12px}}
