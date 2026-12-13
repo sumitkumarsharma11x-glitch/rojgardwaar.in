@@ -108,7 +108,54 @@
   @media(max-width:900px){.rd-update-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rd-guide-panel{grid-template-columns:1fr}}
   @media(max-width:520px){.rd-update-grid{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.rd-card{transition:none;transform:none}}
-  </style>
+  
+
+/* ===== HOMEPAGE TOOL GUIDANCE + REAL-WORLD EXAMPLE CARDS ===== */
+#choose-tool-heading,#real-use-heading{color:#2448b4!important;font-weight:900;letter-spacing:-.35px}
+section[aria-labelledby="choose-tool-heading"] .rd-lead,
+section[aria-labelledby="real-use-heading"] .rd-lead{color:#536581;max-width:1050px}
+section[aria-labelledby="choose-tool-heading"] .rd-grid,
+section[aria-labelledby="real-use-heading"] .rd-grid{gap:16px}
+section[aria-labelledby="choose-tool-heading"] .rd-card,
+section[aria-labelledby="real-use-heading"] .rd-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #d8e2f4!important;border-radius:16px!important;padding:19px 17px!important;box-shadow:0 8px 22px #233e8910;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+section[aria-labelledby="choose-tool-heading"] .rd-card:before,
+section[aria-labelledby="real-use-heading"] .rd-card:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:6px;background:var(--guide-accent)}
+section[aria-labelledby="choose-tool-heading"] .rd-card:nth-child(4n+1),
+section[aria-labelledby="real-use-heading"] .rd-card:nth-child(4n+1){--guide-accent:linear-gradient(90deg,#3156d9,#6686f2);background:linear-gradient(150deg,#fff 0%,#f0f4ff 100%)!important;border-color:#cbd8fb!important}
+section[aria-labelledby="choose-tool-heading"] .rd-card:nth-child(4n+2),
+section[aria-labelledby="real-use-heading"] .rd-card:nth-child(4n+2){--guide-accent:linear-gradient(90deg,#07966e,#55c9a0);background:linear-gradient(150deg,#fff 0%,#edfbf5 100%)!important;border-color:#c7eadb!important}
+section[aria-labelledby="choose-tool-heading"] .rd-card:nth-child(4n+3),
+section[aria-labelledby="real-use-heading"] .rd-card:nth-child(4n+3){--guide-accent:linear-gradient(90deg,#e18a20,#f6bd55);background:linear-gradient(150deg,#fff 0%,#fff7e9 100%)!important;border-color:#f0dfbd!important}
+section[aria-labelledby="choose-tool-heading"] .rd-card:nth-child(4n),
+section[aria-labelledby="real-use-heading"] .rd-card:nth-child(4n){--guide-accent:linear-gradient(90deg,#8050c8,#b58be8);background:linear-gradient(150deg,#fff 0%,#f7f1ff 100%)!important;border-color:#e0d2f4!important}
+section[aria-labelledby="choose-tool-heading"] .rd-card h3,
+section[aria-labelledby="real-use-heading"] .rd-card h3{color:#203f83;font-weight:850;line-height:1.35;margin:5px 0 3px}
+section[aria-labelledby="choose-tool-heading"] .rd-card p,
+section[aria-labelledby="real-use-heading"] .rd-card p{color:#53647e;line-height:1.65}
+section[aria-labelledby="choose-tool-heading"] .rd-card a,
+section[aria-labelledby="real-use-heading"] .rd-card a{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:auto;padding:8px 12px;border-radius:9px;background:#fff;color:#3156c9!important;border:1px solid #d7e0f5;font-weight:800;text-decoration:none;box-shadow:0 3px 9px #253f8b0b}
+section[aria-labelledby="choose-tool-heading"] .rd-card:nth-child(4n+2) a,
+section[aria-labelledby="real-use-heading"] .rd-card:nth-child(4n+2) a{color:#087e5d!important;border-color:#c6e8da}
+section[aria-labelledby="choose-tool-heading"] .rd-card:nth-child(4n+3) a,
+section[aria-labelledby="real-use-heading"] .rd-card:nth-child(4n+3) a{color:#a85f0d!important;border-color:#efdfbf}
+section[aria-labelledby="choose-tool-heading"] .rd-card:nth-child(4n) a,
+section[aria-labelledby="real-use-heading"] .rd-card:nth-child(4n) a{color:#7445b4!important;border-color:#dfd1f1}
+section[aria-labelledby="choose-tool-heading"] .rd-card:hover,
+section[aria-labelledby="real-use-heading"] .rd-card:hover{transform:translateY(-4px);box-shadow:0 13px 28px #233e8918}
+@media(max-width:640px){
+ section[aria-labelledby="choose-tool-heading"] .rd-grid,
+ section[aria-labelledby="real-use-heading"] .rd-grid{gap:12px}
+ section[aria-labelledby="choose-tool-heading"] .rd-card,
+ section[aria-labelledby="real-use-heading"] .rd-card{padding:17px 14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ section[aria-labelledby="choose-tool-heading"] .rd-card,
+ section[aria-labelledby="real-use-heading"] .rd-card{transition:none}
+ section[aria-labelledby="choose-tool-heading"] .rd-card:hover,
+ section[aria-labelledby="real-use-heading"] .rd-card:hover{transform:none}
+}
+
+</style>
   <!-- Facebook Pixel loads after the main page has finished loading. -->
   <script>
     window.addEventListener('load', function () {
