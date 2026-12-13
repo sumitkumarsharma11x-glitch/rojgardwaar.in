@@ -165,3 +165,16 @@
 /* Auth mode visibility: keep inactive login panels hidden even if theme styles override [hidden]. */
 #passwordLoginForm[hidden], #otpLoginBox[hidden], #loginOtpVerify[hidden] { display: none !important; }
 
+
+
+/* ===== VIBRANT AUTHENTICATION PAGES ===== */
+.auth-page{background:radial-gradient(circle at 15% 10%,#a6b4ff55,transparent 28%),radial-gradient(circle at 90% 85%,#69e4ca55,transparent 25%),linear-gradient(135deg,#eef1ff,#f8f3ff 55%,#eafaff)}
+.auth-card{border:1px solid #d9def9;box-shadow:0 18px 48px rgba(57,67,153,.13)}
+.auth-btn,.account-actions a,.account-actions button{background:linear-gradient(110deg,#365be0,#8250d4);box-shadow:0 6px 15px #514cc533}
+.auth-msg.success{background:#ddf8eb;color:#087c57}.auth-msg.info{background:#e6f6ff;color:#0879a6}
+.auth-register-page{background:radial-gradient(circle at 10% 8%,#9a8aff38,transparent 30%),radial-gradient(circle at 90% 80%,#40cdbb35,transparent 27%),linear-gradient(135deg,#f1f3ff,#f9f1ff 55%,#edfbff)}
+.premium-auth-card:before{background:linear-gradient(90deg,#365be0,#12b89a,#f2a33a,#a35bd6)}
+.auth-brand-mark{background:linear-gradient(145deg,#365be0,#8250d4);color:#fff}
+.premium-badge{background:#f0edff;border-color:#d6ceff;color:#5842b5}
+.premium-auth-card h1{color:#273d99}
+.auth-progress-step.is-active{color:#4b50bf}.auth-progress-step.is-active span{background:#e9eaff;border-color:#7c83e8;color:#3948ba}
