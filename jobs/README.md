@@ -54,4 +54,12 @@ Do not publish a thin page simply to target a keyword. If the source does not co
 - A policy checklist reduces avoidable risk but cannot guarantee AdSense approval.
 
 ## Current dataset status
-The current dataset contains five verified notices as of 2026-12-11: UPSC NDA-I 2027, UPSC CDS-I 2027, CSIR MTS 2026, CSIR-CMERI Durgapur project engagement PRCT/06/2026, and Purulia AYUSH RBSK Medical Officer reopening. Each record has English, Hindi and Bengali static detail pages generated from the same data. Keep listing pages noindex until the listing contains enough current, reviewed information to be useful on its own. Re-check deadlines, walk-in schedules and corrigenda before extending or renewing a notice.
+The current dataset contains six verified notices as of 2026-12-13: UPSC NDA-I 2027, UPSC CDS-I 2027, CSIR MTS 2026, CSIR-CMERI Durgapur project engagement PRCT/06/2026, Purulia AYUSH RBSK Medical Officer reopening, and Purulia CMOH multiple contractual posts (Memo CMOH/Samiti/1105). Each record has English, Hindi and Bengali static detail pages generated from the same data. Keep listing pages noindex until the listing contains enough current, reviewed information to be useful on its own. Re-check deadlines, walk-in schedules and corrigenda before extending or renewing a notice.
+
+
+## Exam updates
+- English index: /updates/
+- Hindi index: /hi/updates/
+- Bengali index: /bn/updates/
+- Current verified articles: UPSC EPFO APFC e-Admit Card (20 December 2026) and TNPSC Combined Technical Services Interview Posts Hall Ticket (18–21 December 2026).
+- Keep admit-card and exam-schedule updates separate from recruitment records. Re-check official portals before changing status or dates.
