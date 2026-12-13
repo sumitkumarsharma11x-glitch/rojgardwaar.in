@@ -3530,3 +3530,9 @@ body.rjd-chapter-page{
   background:#f4d78d;
   border-radius:50%;
 }
+
+
+/* Vibrant RojgarDwaar exam practice accents */
+:root{--ink:#1b2a4a;--ink-soft:#45557a;--paper:#f2f3ff;--paper-deep:#e6e9ff;--line:#d8def3;--stamp-red:#dc4b67;--stamp-red-soft:#ffe8ed;--gold:#e49b32;--gold-soft:#fff1d8;--success:#07865d;--success-soft:#def8eb;--shadow:0 5px 18px rgba(53,67,145,.1)}
+body{background:radial-gradient(circle at 0 0,#a8b5ff26,transparent 28%),radial-gradient(circle at 100% 0,#80e2d226,transparent 25%),var(--paper)}
+button,.btn{background:linear-gradient(110deg,#365be0,#8051d5);border-radius:10px}
