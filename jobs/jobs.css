@@ -27,3 +27,15 @@ a{color:var(--blue)}.site-header{min-height:68px;background:#fff;border-bottom:1
 .site-header nav a:hover{background:#edf4ff}
 @media(max-width:700px){.detail-card .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.detail-card .facts{grid-template-columns:1fr}.detail-card .apply-link{width:100%;margin-right:0}.detail-card h1{font-size:27px}.detail-card h2{font-size:18px}}
+
+
+/* ===== VIBRANT JOB PORTAL THEME ===== */
+:root{--navy:#243b91;--blue:#3f5ddd;--ink:#1b2747;--muted:#62708e;--line:#dce3f7;--bg:#f5f6ff;--green:#07865d}
+body{background:radial-gradient(circle at 0 0,#a9b5ff20,transparent 30%),radial-gradient(circle at 100% 5%,#8be7d320,transparent 26%),#f5f6ff}
+.site-header{background:linear-gradient(100deg,#fff,#f2f4ff 60%,#edfbff);border-color:#dce3f7}
+.brand{color:#3f55cb}.brand span{color:#e04d79}
+.hero{background:radial-gradient(circle at 88% 8%,#f7be6955,transparent 22%),linear-gradient(120deg,#243b91,#4d4fca 62%,#7950c9);box-shadow:0 15px 34px #293d9d30}
+.pill{background:#eceeff;color:#4051c4}.pill.open{background:#dcf8e9;color:#08794f}.pill.closed{background:#ffe7eb;color:#b52d4d}.pill.upcoming{background:#fff0d8;color:#9a5d0a}
+.results,.detail-card{border-color:#dce3f7;box-shadow:0 9px 26px rgba(49,66,140,.08)}
+.job-card:nth-child(4n+1){border-left:5px solid #5067e7}.job-card:nth-child(4n+2){border-left:5px solid #13a784}.job-card:nth-child(4n+3){border-left:5px solid #e99a37}.job-card:nth-child(4n){border-left:5px solid #9860d1}
+.apply-link{background:linear-gradient(100deg,#087b65,#13a77f)}
