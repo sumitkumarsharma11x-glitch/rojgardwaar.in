@@ -5,3 +5,6 @@ compatibility_date = "2026-12-11"
 [triggers]
 # Run at minute 0 every two hours (UTC).
 crons = ["0 */2 * * *"]
+
+[previews]
+# Required by `npx wrangler preview`; this Worker has no preview-only bindings.
