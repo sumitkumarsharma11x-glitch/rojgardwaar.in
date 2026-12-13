@@ -63,3 +63,16 @@ The current dataset contains six verified notices as of 2026-12-13: UPSC NDA-I 2
 - Bengali index: /bn/updates/
 - Current verified articles: UPSC EPFO APFC e-Admit Card (20 December 2026) and TNPSC Combined Technical Services Interview Posts Hall Ticket (18–21 December 2026).
 - Keep admit-card and exam-schedule updates separate from recruitment records. Re-check official portals before changing status or dates.
+
+
+## Regional job hubs (added 2026-12-13)
+- Central Government: /jobs/central/, /hi/jobs/central/, /bn/jobs/central/
+- West Bengal: /jobs/west-bengal/, /hi/jobs/west-bengal/, /bn/jobs/west-bengal/
+- Jharkhand: /jobs/jharkhand/, /hi/jobs/jharkhand/, /bn/jobs/jharkhand/
+- Bihar: /jobs/bihar/, /hi/jobs/bihar/, /bn/jobs/bihar/
+- Each hub is a translated, indexable directory of relevant recruitment bodies and applicant checks. The hubs link to the general verified-notice listing and language-specific exam-updates index.
+- The main Jobs listing remains noindex while its active dataset is small. Regional hubs must not imply that all listed boards have an active vacancy.
+- The current hub pages are navigation/editorial directories, not yet dynamic state filters. Before claiming that a hub lists only that region's active vacancies, add a reviewed `region` field (central / state) and `state` field (west-bengal / jharkhand / bihar) to each applicable record, update `jobs.js` to filter by those fields, and regenerate static detail pages.
+- Keep the central-vs-state distinction based on the recruiting authority and service, not merely the job's physical posting location. A central institute located in West Bengal remains a central recruitment.
+- Daily editorial priority: Central Government first, followed by West Bengal, Jharkhand and Bihar. Target mix: 4 central and 4 state articles per day when verified updates are available; shift unused slots to another verified region rather than inventing or duplicating news.
+- Publish every article in reviewed English, Hindi and Bengali. Each version must preserve the same facts, dates, eligibility, source links and correction history.
