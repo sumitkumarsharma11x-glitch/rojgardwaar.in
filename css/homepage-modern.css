@@ -1,0 +1,112 @@
+/* RojgarDwaar homepage refresh — lightweight, responsive, no external assets */
+.home-topline{background:#073b78;color:#fff;font-size:13px}
+.home-topline-inner{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home-languages{display:flex;gap:7px;align-items:center}
+.home-languages a{color:#fff;text-decoration:none;padding:3px 10px;border-radius:7px;font-weight:700}
+.home-languages a:hover,.home-languages a:focus-visible{background:#ffffff22;outline:2px solid #fff;outline-offset:1px}
+.home-header{background:#fff;box-shadow:0 4px 18px #0c2e5a0c}
+.home-header .rd-head{min-height:78px}
+.home-brand{display:flex;align-items:center;gap:10px;text-decoration:none!important}
+.home-brand img{width:48px;height:48px;object-fit:contain}
+.home-brand-name{font-size:27px;line-height:1.05;color:#092e63;font-weight:850;letter-spacing:-.8px}
+.home-brand-name>span{color:#dc202b}
+.home-brand-name small{display:block;margin-top:5px;color:#53627a;font-size:11px;letter-spacing:0;font-weight:600}
+.home-header .rd-nav{gap:3px;flex-wrap:nowrap}
+.home-header .rd-nav a{white-space:nowrap;font-weight:650;font-size:13px;padding:9px 11px}
+.home-header .rd-nav a.acc{background:#0b58c8;color:#fff}
+.home-hero{background:linear-gradient(115deg,#062d67 0%,#0756aa 55%,#1498d2 100%);color:#fff;position:relative;overflow:hidden;padding:42px 0 48px}
+.home-hero:before,.home-hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
+.home-hero:before{width:440px;height:440px;right:-90px;top:-210px}
+.home-hero:after{width:330px;height:330px;right:20px;bottom:-255px}
+.home-hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.75fr);gap:34px;align-items:center;position:relative;z-index:1}
+.home-eyebrow{display:inline-flex;align-items:center;background:#ffffff1c;border:1px solid #ffffff3b;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.home-hero h1{color:#fff;font-size:clamp(34px,4.5vw,58px);line-height:1.08;letter-spacing:-1.7px;margin:17px 0 12px;font-weight:850}
+.home-hero h1 strong{color:#ffdf32}
+.home-hero-copy>p{color:#e4f1ff;font-size:clamp(15px,1.6vw,19px);margin:0 0 17px;font-weight:550}
+.home-trust-pill{display:inline-flex;gap:9px;flex-wrap:wrap;background:#ffdf32;color:#172b48;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800}
+.home-trust-pill i{font-style:normal;opacity:.55}
+.home-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-primary-btn,.home-outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:48px;padding:11px 19px;border-radius:12px;font-weight:800;text-decoration:none!important}
+.home-primary-btn{background:#fff;color:#0a4a9e;box-shadow:0 7px 18px #001c4538}
+.home-primary-btn span{font-size:20px}
+.home-primary-btn:hover{background:#ffdf32;color:#172b48}
+.home-outline-btn{border:1px solid #ffffff80;color:#fff}
+.home-outline-btn:hover{background:#ffffff18}
+.home-alert-card{background:#fff;color:#15243b;border-radius:18px;padding:24px 25px;box-shadow:0 16px 40px #001c453d;position:relative}
+.home-alert-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#fff3d6;font-size:25px;float:left;margin:0 13px 8px 0}
+.home-alert-card h2{font-size:23px;line-height:1.25;margin:2px 0 4px;color:#101d32}
+.home-alert-card>p{font-size:13px;color:#5d6b80;margin:0 0 15px}
+.home-alert-card ul{list-style:none;padding:0;margin:15px 0 19px;display:grid;gap:10px;clear:both}
+.home-alert-card li{font-size:14px;font-weight:650;display:flex;align-items:center;gap:9px}
+.home-alert-card li:before{content:"✓";display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#d8f7e5;color:#078b4d;font-weight:900}
+.home-alert-btn{display:flex;justify-content:center;align-items:center;min-height:45px;background:#d91522;color:#fff;border-radius:11px;font-weight:800;text-decoration:none!important;padding:10px 14px}
+.home-alert-btn:hover{background:#b90e1a}
+.home-region-section{padding-top:27px}
+.home-section-title{font-size:23px;line-height:1.3;color:#132c50;margin:0;font-weight:850}
+.home-region-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:15px}
+.home-region-card{min-width:0;min-height:135px;padding:18px 16px;border:1px solid #d9e5f4;border-radius:15px;display:grid;grid-template-columns:43px minmax(0,1fr) 25px;gap:10px;align-items:center;color:#14243b;text-decoration:none!important;transition:transform .16s ease,box-shadow .16s ease}
+.home-region-card:hover{transform:translateY(-3px);box-shadow:0 9px 22px #163c6818}
+.home-region-card>span{font-size:32px}
+.home-region-card h3{font-size:17px;line-height:1.25;margin:0 0 7px;color:#102c50}
+.home-region-card p{font-size:12px;line-height:1.45;margin:0;color:#46566e}
+.home-region-card>b{align-self:end;justify-self:end;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#145fc8;color:#fff}
+.region-central{background:linear-gradient(120deg,#e4f2ff,#f4f9ff)}
+.region-wb{background:linear-gradient(120deg,#ddfaed,#f3fff8)}
+.region-wb>b{background:#07964c}
+.region-jh{background:linear-gradient(120deg,#fff0d9,#fffaf0)}
+.region-jh>b{background:#e87512}
+.region-bihar{background:linear-gradient(120deg,#eee8ff,#faf8ff)}
+.region-bihar>b{background:#7539c8}
+.home-shortcuts{padding-top:27px}
+.home-shortcuts-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home-shortcuts-heading>a{font-size:13px;color:#145fc8;font-weight:800;text-decoration:none}
+.home-shortcut-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-top:14px}
+.home-shortcut-grid a{min-height:91px;border:1px solid #dce5f0;background:#fff;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#182a43;font-size:13px;font-weight:750;text-align:center;text-decoration:none;padding:10px 6px}
+.home-shortcut-grid a:hover{border-color:#2871d4;box-shadow:0 5px 15px #174d8d12}
+.home-shortcut-grid span{font-size:24px}
+#latest-government-jobs{scroll-margin-top:20px}
+#home-latest-jobs .rd-card{border-width:1px;box-shadow:0 4px 14px #18385d0b}
+.rd-sec{scroll-margin-top:20px}
+@media(min-width:1200px){.rd-wrap{width:min(1280px,100% - 48px)}}
+@media(max-width:980px){
+ .home-header .rd-nav{display:none}.home-header .rd-menu-btn{display:block}
+ .home-hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:20px}
+ .home-region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .home-topline-inner{min-height:38px;font-size:11px}
+ .home-languages{gap:2px}.home-languages a{padding:4px 7px}
+ .home-header .rd-head{min-height:66px}
+ .home-brand img{width:40px;height:40px}
+ .home-brand-name{font-size:23px}.home-brand-name small{font-size:9px}
+ .home-hero{padding:32px 0 34px}
+ .home-hero-grid{grid-template-columns:1fr;gap:23px}
+ .home-hero h1{font-size:clamp(34px,9vw,44px);letter-spacing:-1px}
+ .home-hero-copy>p{font-size:15px}
+ .home-hero-actions{display:grid;grid-template-columns:1fr;gap:9px}
+ .home-primary-btn,.home-outline-btn{width:100%}
+ .home-alert-card{padding:19px}
+ .home-region-section,.home-shortcuts{padding-top:23px}
+ .home-section-title{font-size:20px}
+ .home-region-grid{gap:9px}
+ .home-region-card{grid-template-columns:30px minmax(0,1fr);min-height:128px;padding:13px 11px;gap:8px}
+ .home-region-card>span{font-size:25px;align-self:start}
+ .home-region-card h3{font-size:14px}
+ .home-region-card p{font-size:11px}
+ .home-region-card>b{display:none}
+ .home-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .home-shortcut-grid a{min-height:82px;font-size:11px}
+ .rd-sec{padding-top:28px}
+ .rd-grid,.rd-update-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){
+ .home-topline-inner>span{font-size:10px}
+ .home-brand-name{font-size:20px}
+ .home-region-grid{grid-template-columns:1fr}
+ .home-region-card{min-height:95px;grid-template-columns:36px minmax(0,1fr) 25px}
+ .home-region-card>b{display:grid}
+ .home-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rd-grid,.rd-update-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.home-region-card{transition:none}.home-region-card:hover{transform:none}}
