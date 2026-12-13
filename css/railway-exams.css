@@ -75,3 +75,8 @@
     display: grid !important;
   }
 }
+
+
+/* ===== RAILWAY EXAM CONTENT: BRIGHTER COLOUR ACCENTS ===== */
+:root{--ink:#1c2c52;--ink-soft:#566887;--paper:#f3f4ff;--paper-deep:#e8eaff;--line:#d8def3;--stamp-red:#dc4b67;--stamp-red-soft:#ffe8ed;--gold:#e49b32;--gold-soft:#fff1d8;--success:#07865d;--success-soft:#def8eb;--shadow:0 5px 18px rgba(53,67,145,.1)}
+body{background:radial-gradient(circle at 0 0,#a8b5ff26,transparent 28%),radial-gradient(circle at 100% 0,#80e2d226,transparent 25%),var(--paper)}
