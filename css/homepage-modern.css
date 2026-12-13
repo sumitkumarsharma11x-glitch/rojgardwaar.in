@@ -368,3 +368,55 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .rd-update-grid>.rd-update-muted:nth-child(6n)>span:last-child{background:#dcf6fb;color:#087b91}
 @media(max-width:520px){.rd-update-grid>.rd-update-card{min-height:170px}}
 @media(prefers-reduced-motion:reduce){.rd-update-grid>.rd-update-card{transition:none}.rd-update-grid>.rd-update-card:hover{transform:none}}
+
+/* Colorful guide steps, state chips and FAQ cards on the Hindi homepage */
+#job-guide .rd-guide-panel>div{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid #d5e2f2;border-left:5px solid #2874d0;border-radius:15px;
+ background:linear-gradient(135deg,#fff 0%,#f1f6ff 100%);
+ box-shadow:0 5px 16px rgba(22,62,112,.065);
+ transition:transform .18s ease,box-shadow .18s ease;
+}
+#job-guide .rd-guide-panel>div:after{
+ content:"";position:absolute;z-index:-1;right:-35px;top:-48px;width:125px;height:125px;
+ border-radius:50%;background:radial-gradient(circle,rgba(40,116,208,.13),transparent 70%);pointer-events:none;
+}
+#job-guide .rd-guide-panel>div:nth-child(6n+2){background:linear-gradient(135deg,#fff 0%,#effbf4 100%);border-color:#ccebd8;border-left-color:#16965a}
+#job-guide .rd-guide-panel>div:nth-child(6n+2):after{background:radial-gradient(circle,rgba(22,150,90,.14),transparent 70%)}
+#job-guide .rd-guide-panel>div:nth-child(6n+3){background:linear-gradient(135deg,#fff 0%,#fff7e9 100%);border-color:#f1dfbd;border-left-color:#e28a16}
+#job-guide .rd-guide-panel>div:nth-child(6n+3):after{background:radial-gradient(circle,rgba(226,138,22,.15),transparent 70%)}
+#job-guide .rd-guide-panel>div:nth-child(6n+4){background:linear-gradient(135deg,#fff 0%,#f5f0ff 100%);border-color:#e0d4f5;border-left-color:#8050c8}
+#job-guide .rd-guide-panel>div:nth-child(6n+4):after{background:radial-gradient(circle,rgba(128,80,200,.14),transparent 70%)}
+#job-guide .rd-guide-panel>div:nth-child(6n+5){background:linear-gradient(135deg,#fff 0%,#fff0f3 100%);border-color:#f3d1da;border-left-color:#d83b62}
+#job-guide .rd-guide-panel>div:nth-child(6n+5):after{background:radial-gradient(circle,rgba(216,59,98,.13),transparent 70%)}
+#job-guide .rd-guide-panel>div:nth-child(6n){background:linear-gradient(135deg,#fff 0%,#eafaff 100%);border-color:#c9e9f2;border-left-color:#0891b2}
+#job-guide .rd-guide-panel>div:nth-child(6n):after{background:radial-gradient(circle,rgba(8,145,178,.14),transparent 70%)}
+#job-guide .rd-guide-panel h3{position:relative;font-size:17px}
+#job-guide .rd-guide-panel>div:nth-child(6n+2) h3{color:#087b45}
+#job-guide .rd-guide-panel>div:nth-child(6n+3) h3{color:#a45d08}
+#job-guide .rd-guide-panel>div:nth-child(6n+4) h3{color:#6936b1}
+#job-guide .rd-guide-panel>div:nth-child(6n+5) h3{color:#b4234c}
+#job-guide .rd-guide-panel>div:nth-child(6n) h3{color:#087b91}
+#job-guide .rd-guide-panel>div:hover{transform:translateY(-3px);box-shadow:0 11px 22px rgba(22,62,112,.11)}
+#job-guide .rd-guide-note{background:linear-gradient(100deg,#fff8e8,#fff3d7);border-left:5px solid #e2a52c;box-shadow:0 4px 13px rgba(133,93,22,.07)}
+#job-guide .rd-guide-note a{color:#1555aa}
+#states-heading+.rd-lead+.rd-chips{display:flex;flex-wrap:wrap;gap:10px}
+#states-heading+.rd-lead+.rd-chips a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #cbdcf4;border-radius:999px;background:linear-gradient(135deg,#edf5ff,#fff);color:#1555aa;font-weight:800;box-shadow:0 3px 10px rgba(22,62,112,.06);transition:transform .16s,box-shadow .16s}
+#states-heading+.rd-lead+.rd-chips a:nth-child(2){background:linear-gradient(135deg,#eaf9f0,#fff);border-color:#c8e9d5;color:#087b45}
+#states-heading+.rd-lead+.rd-chips a:nth-child(3){background:linear-gradient(135deg,#fff4e3,#fff);border-color:#f0dfc1;color:#a45d08}
+#states-heading+.rd-lead+.rd-chips a:nth-child(4){background:linear-gradient(135deg,#f4edff,#fff);border-color:#dfd2f4;color:#6936b1}
+#states-heading+.rd-lead+.rd-chips a:nth-child(5){background:linear-gradient(135deg,#e9faff,#fff);border-color:#c8eaf1;color:#087b91}
+#states-heading+.rd-lead+.rd-chips a:hover{transform:translateY(-2px);box-shadow:0 7px 15px rgba(22,62,112,.12)}
+#portal-faq-heading~.rd-grid>.rd-card{
+ border:1px solid #d7e2f0;border-top:4px solid #2874d0;border-radius:15px;
+ background:linear-gradient(145deg,#fff,#f1f6ff);box-shadow:0 5px 15px rgba(24,57,100,.06);
+ transition:transform .18s,box-shadow .18s;
+}
+#portal-faq-heading~.rd-grid>.rd-card:nth-child(6n+2){background:linear-gradient(145deg,#fff,#effbf4);border-color:#ccebd8;border-top-color:#16965a}
+#portal-faq-heading~.rd-grid>.rd-card:nth-child(6n+3){background:linear-gradient(145deg,#fff,#fff7e9);border-color:#f1dfbd;border-top-color:#e28a16}
+#portal-faq-heading~.rd-grid>.rd-card:nth-child(6n+4){background:linear-gradient(145deg,#fff,#f5f0ff);border-color:#e0d4f5;border-top-color:#8050c8}
+#portal-faq-heading~.rd-grid>.rd-card:nth-child(6n+5){background:linear-gradient(145deg,#fff,#fff0f3);border-color:#f3d1da;border-top-color:#d83b62}
+#portal-faq-heading~.rd-grid>.rd-card:nth-child(6n){background:linear-gradient(145deg,#fff,#eafaff);border-color:#c9e9f2;border-top-color:#0891b2}
+#portal-faq-heading~.rd-grid>.rd-card:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(24,57,100,.11)}
+@media(max-width:520px){#job-guide .rd-guide-panel>div{padding:15px}#states-heading+.rd-lead+.rd-chips a{flex:1 1 calc(50% - 10px)}}
+@media(prefers-reduced-motion:reduce){#job-guide .rd-guide-panel>div,#states-heading+.rd-lead+.rd-chips a,#portal-faq-heading~.rd-grid>.rd-card{transition:none}#job-guide .rd-guide-panel>div:hover,#states-heading+.rd-lead+.rd-chips a:hover,#portal-faq-heading~.rd-grid>.rd-card:hover{transform:none}}
