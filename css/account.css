@@ -856,3 +856,14 @@
     flex-direction:row !important;
   }
 }
+
+
+/* ===== VIBRANT STUDENT DASHBOARD ACCENTS ===== */
+.account-dashboard-page{background:radial-gradient(circle at 5% 0%,#8c9cff30,transparent 28%),radial-gradient(circle at 96% 4%,#40d6bd30,transparent 25%),linear-gradient(180deg,#f4f5ff,#eefbff)}
+.dashboard-header .rjd-universal-nav a.active,.dashboard-header .rjd-universal-nav a:hover{background:#e9edff;color:#4352cf}
+.dashboard-profile-mini{border-color:#d8def8;background:linear-gradient(120deg,#fff,#f4f6ff)}
+.mini-avatar{background:linear-gradient(145deg,#365be0,#8051d5)}
+.dashboard-hero{background:radial-gradient(circle at 82% 20%,#ffd98c55,transparent 22%),linear-gradient(110deg,#fff 0%,#edf0ff 58%,#e8fbff 100%);border-color:#d5def8}
+.dashboard-kicker{color:#4c50c7}
+.hero-quote{background:linear-gradient(145deg,#fff,#f1f5ff)}
+.dashboard-metric:nth-child(6n+1){border-top:4px solid #5268e8}.dashboard-metric:nth-child(6n+2){border-top:4px solid #13a784}.dashboard-metric:nth-child(6n+3){border-top:4px solid #eea33b}.dashboard-metric:nth-child(6n+4){border-top:4px solid #9b62d3}.dashboard-metric:nth-child(6n+5){border-top:4px solid #e65e85}.dashboard-metric:nth-child(6n){border-top:4px solid #1c9bb7}
