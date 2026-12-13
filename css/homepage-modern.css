@@ -164,3 +164,12 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  #home-latest-jobs>.home-job-card{min-height:0;padding:17px}
  #home-latest-jobs>.home-job-card h3{font-size:17px}
 }
+
+/* Style the existing dynamically rendered job-card markup. */
+#home-latest-jobs>.rd-card{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;width:100%;max-width:100%;min-width:0;min-height:220px;margin:0;padding:20px;background:#fff;border:1px solid #dce5f1;border-radius:16px;box-shadow:0 5px 18px rgba(16,45,85,.07);overflow-wrap:anywhere}
+#home-latest-jobs>.rd-card h3{margin:0;color:#1457b8;font-size:19px;line-height:1.45;overflow-wrap:anywhere}
+#home-latest-jobs>.rd-card h3 a{color:#1457b8;text-decoration:none}
+#home-latest-jobs>.rd-card p{margin:0;color:#53627a;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#home-latest-jobs>.rd-card p:last-of-type{margin-top:auto;padding-top:8px;border-top:1px solid #edf1f6}
+#home-latest-jobs>.rd-card>a{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:38px;padding:8px 14px;border-radius:9px;background:#edf4ff;color:#1457b8;font-weight:800;text-decoration:none}
+#home-latest-jobs>.rd-card>a:hover{background:#1457b8;color:#fff}
