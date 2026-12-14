@@ -110,3 +110,52 @@ body:has(.article)>footer a{color:#fff;text-decoration:underline}
  .article .detail-card td{min-width:145px!important}
  .article .detail-card a.apply-link,.article .detail-card p a.apply-link{width:100%;margin:7px 0!important}
 }
+
+
+/* Accessible action-button contrast fix — all recruitment article pages */
+.article .detail-card .actions a,
+.article .detail-card .actions a:link,
+.article .detail-card .actions a:visited,
+.article .detail-card .actions a:hover,
+.article .detail-card .actions a:focus,
+.article .detail-card a.apply-link,
+.article .detail-card a.apply-link:link,
+.article .detail-card a.apply-link:visited,
+.article .detail-card a.apply-link:hover,
+.article .detail-card a.apply-link:focus {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  filter: none;
+}
+.article .detail-card .actions a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px !important;
+  border-radius: 10px !important;
+  background: #155fc4 !important;
+  border: 2px solid #155fc4 !important;
+  line-height: 1.35;
+}
+.article .detail-card .actions a.secondary {
+  background: #087443 !important;
+  border-color: #087443 !important;
+}
+.article .detail-card .actions a:hover,
+.article .detail-card a.apply-link:hover {
+  filter: brightness(.92) !important;
+  transform: translateY(-1px);
+}
+.article .detail-card .actions a:focus-visible,
+.article .detail-card a.apply-link:focus-visible {
+  outline: 3px solid #f0b429 !important;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .article .detail-card .actions a { width: 100%; margin: 7px 0 !important; }
+}
