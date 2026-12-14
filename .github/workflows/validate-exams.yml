@@ -12,6 +12,8 @@ on:
       - 'bn/jobs/**/*.js'
       - 'bn/jobs/**/*.html'
       - 'jobs/scripts/validate-jobs.js'
+      - 'jobs/scripts/generate-sitemap.js'
+      - 'sitemap.xml'
       - 'data/exams.json'
       - 'js/eligibility-engine.js'
       - 'js/app.js'
@@ -39,7 +41,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -51,6 +53,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Generate language-specific job detail pages
+        run: node jobs/scripts/generate-static-pages.js
+      - name: Generate sitemap from master jobs database
+        run: node jobs/scripts/generate-sitemap.js
       - name: Validate master jobs database
         run: node jobs/scripts/validate-jobs.js
       - name: Validate exam data
@@ -64,6 +70,7 @@ jobs:
           node --check bn/jobs/jobs.js
           node --check jobs/scripts/generate-static-pages.js
           node --check jobs/scripts/validate-jobs.js
+          node --check jobs/scripts/generate-sitemap.js
           node --check js/eligibility-engine.js
           node --check js/app.js
           node --check scripts/validate-exams.js
@@ -71,6 +78,16 @@ jobs:
           node --check js/document-scanner-core.js
       - name: Run unit tests
         run: node --test tests/*.test.js
+      - name: Commit generated job pages and sitemap
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add jobs/*.html hi/jobs/*.html bn/jobs/*.html sitemap.xml
+            git commit -m "chore: generate job pages and sitemap"
+            git push
+          fi
 
   document-scanner-browser:
     runs-on: ubuntu-latest
