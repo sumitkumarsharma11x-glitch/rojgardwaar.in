@@ -4,6 +4,14 @@ on:
   push:
     branches: [main]
     paths:
+      - 'jobs/data/jobs.json'
+      - 'jobs/**/*.js'
+      - 'jobs/**/*.html'
+      - 'hi/jobs/**/*.js'
+      - 'hi/jobs/**/*.html'
+      - 'bn/jobs/**/*.js'
+      - 'bn/jobs/**/*.html'
+      - 'jobs/scripts/validate-jobs.js'
       - 'data/exams.json'
       - 'js/eligibility-engine.js'
       - 'js/app.js'
@@ -43,10 +51,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Validate master jobs database
+        run: node jobs/scripts/validate-jobs.js
       - name: Validate exam data
         run: node scripts/validate-exams.js
       - name: Check JavaScript syntax
         run: |
+          node --check jobs/jobs.js
+          node --check jobs/region-listing.js
+          node --check jobs/job-detail.js
+          node --check hi/jobs/jobs.js
+          node --check bn/jobs/jobs.js
+          node --check jobs/scripts/generate-static-pages.js
+          node --check jobs/scripts/validate-jobs.js
           node --check js/eligibility-engine.js
           node --check js/app.js
           node --check scripts/validate-exams.js
