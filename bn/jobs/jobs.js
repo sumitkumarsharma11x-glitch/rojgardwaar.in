@@ -1,17 +1,26 @@
 (() => {
-  const list=document.getElementById("job-list"),search=document.getElementById("job-search"),category=document.getElementById("category-filter"),status=document.getElementById("status-filter"),count=document.getElementById("result-count"),clear=document.getElementById("clear-filters");
-  let jobs=[];
-  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const pick=(job,bn,en)=>job[bn]||job[en]||"";
-  const statusLabel=v=>({open:"আবেদন চলছে",upcoming:"শীঘ্রই শুরু",closed:"আবেদন বন্ধ"}[v]||"অবস্থা যাচাই করুন");
+  const list=document.getElementById("job-list"),search=document.getElementById("job-search"),category=document.getElementById("category-filter"),status=document.getElementById("status-filter"),count=document.getElementById("result-count"),clear=document.getElementById("clear-filters"),state=document.getElementById("state-filter"),qualification=document.getElementById("qualification-filter"),deadline=document.getElementById("deadline-filter"),pagination=document.getElementById("job-pagination");
+  const lang="bn",pageSize=10;let jobs=[],currentPage=1;
+  const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const field=(j,k)=>j[k+(lang==="hi"?"Hi":lang==="bn"?"Bn":"")]||j[k]||"";
+  const statusLabel=v=>({open:"আবেদন চলছে",upcoming:"শীঘ্রই শুরু",closed:"আবেদন বন্ধ"}[v]||v||"—");
+  const datePart=v=>{const m=String(v||"").match(/\b(20\d{2}-\d{2}-\d{2})\b/);return m?m[1]:"";};
   function render(){
-    const term=search.value.trim().toLocaleLowerCase("bn");
-    const filtered=jobs.filter(j=>[j.titleBn,j.organizationBn,j.qualificationBn,j.locationBn,j.title,j.organization,j.qualification,j.location,j.category].join(" ").toLocaleLowerCase("bn").includes(term)&&(category.value==="all"||j.category===category.value)&&(status.value==="all"||j.status===status.value));
-    count.textContent=filtered.length+"টি বিজ্ঞপ্তি";
-    if(!filtered.length){list.innerHTML=jobs.length?'<p class="notice">এই ফিল্টারে কোনো বিজ্ঞপ্তি পাওয়া যায়নি। অন্যভাবে খুঁজুন অথবা ফিল্টার মুছুন।</p>':'<p class="notice"><strong>যাচাইকৃত চাকরির বিজ্ঞপ্তি প্রস্তুত করা হচ্ছে।</strong><br>সরকারি বিজ্ঞপ্তি যাচাই করার পরেই এখানে নিয়োগ প্রকাশ করা হবে। অনুগ্রহ করে পরে আবার দেখুন।</p>';return;}
-    list.innerHTML=filtered.map(j=>`<article class="job-card"><h3><a href="./${encodeURIComponent(j.id)}.html">${esc(pick(j,"titleBn","title"))}</a></h3><p>${esc(pick(j,"organizationBn","organization"))} · ${esc(pick(j,"locationBn","location")||"ভারত")}</p><p>শিক্ষাগত যোগ্যতা: ${esc(pick(j,"qualificationBn","qualification")||"সরকারি বিজ্ঞপ্তি দেখুন")}</p><div class="meta"><span class="pill ${esc(j.status)}">${statusLabel(j.status)}</span><span class="pill">${esc(j.categoryLabelBn||j.categoryLabel||j.category)}</span></div><p>সর্বশেষ যাচাই: ${esc(j.lastChecked||"উল্লেখ নেই")}</p></article>`).join("");
+   const term=search.value.trim().toLocaleLowerCase(lang),q=qualification.value.trim().toLocaleLowerCase(lang),d=deadline.value;
+   const filtered=jobs.filter(j=>{
+    const hay=[field(j,"title"),field(j,"organization"),field(j,"qualification"),field(j,"location"),j.title,j.organization,j.qualification,j.location,j.category].join(" ").toLocaleLowerCase(lang);
+    const end=datePart(j.applicationEnd);
+    return (!term||hay.includes(term))&&(!q||field(j,"qualification").toLocaleLowerCase(lang).includes(q)||String(j.qualification||"").toLocaleLowerCase().includes(q))&&(category.value==="all"||j.category===category.value)&&(status.value==="all"||j.status===status.value)&&(state.value==="all"||(state.value==="central"?j.region==="central":j.state===state.value))&&(!d||(end&&end>=d));
+   });
+   count.textContent=filtered.length+(lang==="hi"?" सूचनाएँ":lang==="bn"?"টি বিজ্ঞপ্তি":" notices");
+   if(!filtered.length){list.innerHTML='<p class="notice">'+(jobs.length?"এই ফিল্টারে কোনও বিজ্ঞপ্তি মেলেনি। অনুসন্ধান বদলান বা ফিল্টার মুছুন।":"এখনও যাচাইকৃত চাকরির বিজ্ঞপ্তি নেই।")+'</p>';pagination.innerHTML="";return;}
+   const pages=Math.max(1,Math.ceil(filtered.length/pageSize));if(currentPage>pages)currentPage=pages;
+   const start=(currentPage-1)*pageSize,visible=filtered.slice(start,start+pageSize);
+   list.innerHTML=visible.map(j=>{const url="./"+encodeURIComponent(j.id)+".html";return '<article class="job-card"><h3><a href="'+url+'">'+esc(field(j,"title"))+'</a></h3><p>'+esc(field(j,"organization"))+' · '+esc(field(j,"location")||"India")+'</p><p>যোগ্যতা: '+esc(field(j,"qualification")||"See official notification")+'</p><div class="meta"><span class="pill '+esc(j.status)+'">'+esc(statusLabel(j.status))+'</span><span class="pill">'+esc(field(j,"categoryLabel")||j.category)+'</span><span class="pill">'+esc(j.state||j.region||"—")+'</span></div><p>শেষ যাচাই: '+esc(j.lastChecked||"—")+'</p></article>';}).join("");
+   pagination.innerHTML=pages>1?'<button type="button" class="button secondary" data-page="'+(currentPage-1)+'" '+(currentPage===1?"disabled":"")+'>আগের</button><span>পৃষ্ঠা '+currentPage+' / '+pages+'</span><button type="button" class="button secondary" data-page="'+(currentPage+1)+'" '+(currentPage===pages?"disabled":"")+'>পরের</button>':"";
+   pagination.querySelectorAll("button[data-page]").forEach(b=>b.addEventListener("click",()=>{currentPage=Number(b.dataset.page);render();}));
   }
-  [search,category,status].forEach(el=>el.addEventListener("input",render));
-  clear.addEventListener("click",()=>{search.value="";category.value="all";status.value="all";render();});
-  fetch("../../jobs/data/jobs.json").then(r=>{if(!r.ok)throw Error("data unavailable");return r.json();}).then(data=>{if(!Array.isArray(data))throw Error("invalid data");jobs=data.filter(j=>j&&j.id&&j.title&&j.organization&&j.officialNotificationUrl&&j.lastChecked);render();}).catch(()=>{count.textContent="তথ্য পাওয়া যাচ্ছে না";list.innerHTML='<p class="notice">এই মুহূর্তে চাকরির তথ্য লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।</p>';});
-})();
+  [search,category,status,state,qualification,deadline].forEach(el=>el.addEventListener("input",()=>{currentPage=1;render();}));
+  clear.addEventListener("click",()=>{search.value="";category.value="all";status.value="all";state.value="all";qualification.value="";deadline.value="";currentPage=1;render();});
+  fetch("../../jobs/data/jobs.json").then(r=>{if(!r.ok)throw Error("data unavailable");return r.json();}).then(data=>{if(!Array.isArray(data))throw Error("invalid data");jobs=data.filter(j=>j&&j.id&&j.title&&j.organization&&j.officialNotificationUrl&&j.lastChecked).sort((a,b)=>String(b.publishedAt||b.lastUpdated||b.lastChecked||"").localeCompare(String(a.publishedAt||a.lastUpdated||a.lastChecked||"")));render();}).catch(()=>{count.textContent="—";list.innerHTML='<p class="notice">'+("চাকরির তথ্য লোড করা যায়নি। পরে আবার চেষ্টা করুন।')+'</p>';});
+ })();
