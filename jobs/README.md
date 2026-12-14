@@ -54,7 +54,7 @@ Do not publish a thin page simply to target a keyword. If the source does not co
 - A policy checklist reduces avoidable risk but cannot guarantee AdSense approval.
 
 ## Current dataset status
-The current dataset contains six verified notices as of 2026-12-13: UPSC NDA-I 2027, UPSC CDS-I 2027, CSIR MTS 2026, CSIR-CMERI Durgapur project engagement PRCT/06/2026, Purulia AYUSH RBSK Medical Officer reopening, and Purulia CMOH multiple contractual posts (Memo CMOH/Samiti/1105). Each record has English, Hindi and Bengali static detail pages generated from the same data. Keep listing pages noindex until the listing contains enough current, reviewed information to be useful on its own. Re-check deadlines, walk-in schedules and corrigenda before extending or renewing a notice.
+The current dataset contains seven recruitment records as of 2026-12-14: UPSC NDA-I 2027, UPSC CDS-I 2027, CSIR MTS 2026, CSIR-CMERI Durgapur project engagement PRCT/06/2026, Purulia AYUSH RBSK Medical Officer reopening, and Purulia CMOH multiple contractual posts (Memo CMOH/Samiti/1105). Each record has English, Hindi and Bengali static detail pages generated from the same data. Records use explicit `region` metadata (`central` or `state`) and a `state` key for state-level recruitment; do not infer a state's category from a posting address. Keep listing pages noindex until the listing contains enough current, reviewed information to be useful on its own. Re-check deadlines, walk-in schedules and corrigenda before extending or renewing a notice.
 
 
 ## Exam updates
@@ -72,7 +72,7 @@ The current dataset contains six verified notices as of 2026-12-13: UPSC NDA-I 2
 - Bihar: /jobs/bihar/, /hi/jobs/bihar/, /bn/jobs/bihar/
 - Each hub is a translated, indexable directory of relevant recruitment bodies and applicant checks. The hubs link to the general verified-notice listing and language-specific exam-updates index.
 - The main Jobs listing remains noindex while its active dataset is small. Regional hubs must not imply that all listed boards have an active vacancy.
-- The current hub pages are navigation/editorial directories, not yet dynamic state filters. Before claiming that a hub lists only that region's active vacancies, add a reviewed `region` field (central / state) and `state` field (west-bengal / jharkhand / bihar) to each applicable record, update `jobs.js` to filter by those fields, and regenerate static detail pages.
+- Regional hubs now read the Master Jobs Database using explicit `region` and `state` fields. Central institutions located in West Bengal remain in the Central hub; only state-level West Bengal recruitment appears in the West Bengal hub. Jharkhand and Bihar hubs show an empty state until records are verified and added.
 - Keep the central-vs-state distinction based on the recruiting authority and service, not merely the job's physical posting location. A central institute located in West Bengal remains a central recruitment.
 - Daily editorial priority: Central Government first, followed by West Bengal, Jharkhand and Bihar. Target mix: 4 central and 4 state articles per day when verified updates are available; shift unused slots to another verified region rather than inventing or duplicating news.
 - Publish every article in reviewed English, Hindi and Bengali. Each version must preserve the same facts, dates, eligibility, source links and correction history.
