@@ -40,11 +40,12 @@
   <section class="filters" aria-label="Filter jobs">
     <label>Recruitment category<select id="category-filter"><option value="all">All categories</option><option value="central">Central Government</option><option value="railway">Railway</option><option value="ssc">SSC</option><option value="banking">Banking</option><option value="defence">Defence</option><option value="state">State Government</option><option value="other">Other</option></select></label>
     <label>Application status<select id="status-filter"><option value="all">All statuses</option><option value="open">Applications open</option><option value="upcoming">Upcoming</option><option value="closed">Closed</option></select></label>
-    <button id="clear-filters" type="button" class="button secondary">Clear filters</button>
+    <label>State / region<select id="state-filter"><option value="all">All regions</option><option value="central">Central</option><option value="west-bengal">West Bengal</option><option value="jharkhand">Jharkhand</option><option value="bihar">Bihar</option></select></label><label>Qualification contains<input id="qualification-filter" type="search" placeholder="e.g. 10th, 12th, Graduate"></label><label>Deadline on / after<input id="deadline-filter" type="date"></label><button id="clear-filters" type="button" class="button secondary">Clear filters</button>
   </section>
   <section class="results" aria-live="polite">
     <div class="results-heading"><h2>Latest verified notifications</h2><span id="result-count">Loading…</span></div>
     <div id="job-list" class="job-list"><p class="notice">Loading job notifications…</p></div>
+<div class="pagination" id="job-pagination" aria-label="Job pages"></div>
   </section>
   <aside class="trust-note"><strong>Important:</strong> RojgarDwaar is an independent information platform, not a government website. Always read the official notification before applying. Eligibility and dates can change through corrigenda.</aside>
   <section class="trust-note"><strong>Applicant guide:</strong> Learn <a href="/jobs/verify-notification.html">how to verify a government job notification before applying</a>, check official links and avoid recruitment scams.</section>
