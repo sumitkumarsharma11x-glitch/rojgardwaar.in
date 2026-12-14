@@ -159,3 +159,5 @@ body:has(.article)>footer a{color:#fff;text-decoration:underline}
 @media (max-width: 480px) {
   .article .detail-card .actions a { width: 100%; margin: 7px 0 !important; }
 }
+
+.pagination{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px 0}.pagination span{font-size:14px;font-weight:700;color:var(--muted)}.pagination button:disabled{opacity:.45;cursor:not-allowed}.region-group-title{margin:22px 0 0;color:var(--navy);font-size:17px}
