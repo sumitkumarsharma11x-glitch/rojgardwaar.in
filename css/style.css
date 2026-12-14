@@ -1251,3 +1251,21 @@ th{color:inherit}tbody tr:nth-child(even){background:#f3f6ff}
 footer,.site-footer{background:linear-gradient(110deg,#172b62,#344a9b 55%,#087e93);color:#eef4ff;border-top:4px solid #f3b544}
 footer a,.site-footer a{color:#fff}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Accessible CTA contrast fix — site-wide */
+a.btn-primary,
+a.btn-primary:link,
+a.btn-primary:visited,
+a.btn-primary:hover,
+a.btn-primary:focus,
+button.btn-primary,
+input.btn-primary {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1;
+}
+.btn-primary { text-shadow: none; }
+.btn-primary:disabled,
+button:disabled,
+input:disabled { cursor: not-allowed; }
