@@ -21,6 +21,28 @@ for (const [index, job] of jobs.entries()) {
     if (!job[key]) errors.push(label + ": missing language field " + key);
   }
 }
+for (const job of jobs) {
+  if (!job.id || job.status === "closed") continue;
+  for (const [dir, lang] of [["jobs", "en"], ["hi/jobs", "hi"], ["bn/jobs", "bn"]]) {
+    const page = dir + "/" + job.id + ".html";
+    if (!fs.existsSync(page)) errors.push(job.id + ": missing generated page " + page);
+    else {
+      const html = fs.readFileSync(page, "utf8");
+      if (!html.includes('<html lang="' + lang + '">')) errors.push(page + ": incorrect language declaration");
+      if (!html.includes('rel="canonical"')) errors.push(page + ": missing canonical");
+      if (!html.includes("hreflang=")) errors.push(page + ": missing language alternates");
+    }
+  }
+}
+const sitemap = fs.readFileSync("sitemap.xml", "utf8");
+if (!sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) errors.push("sitemap: missing XHTML namespace");
+const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+if (new Set(urls).size !== urls.length) errors.push("sitemap: duplicate URLs");
+for (const job of jobs.filter(item => item.status !== "closed")) {
+  for (const path of ["/jobs/" + job.id + ".html", "/hi/jobs/" + job.id + ".html", "/bn/jobs/" + job.id + ".html"]) {
+    if (!urls.includes("https://rojgardwaar.in" + path)) errors.push(job.id + ": sitemap missing " + path);
+  }
+}
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
