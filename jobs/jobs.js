@@ -4,8 +4,9 @@
   const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const field=(j,k)=>j[k+(lang==="hi"?"Hi":lang==="bn"?"Bn":"")]||j[k]||"";
   const statusLabel=v=>({open:"Applications open",upcoming:"Upcoming",closed:"Applications closed"}[v]||v||"—");
-  const effectiveStatus=j=>{const end=datePart(j.applicationEnd);if(end&&end<new Date().toISOString().slice(0,10))return "closed";return j.status||"—";};
-  const datePart=v=>{const m=String(v||"").match(/\b(20\d{2}-\d{2}-\d{2})\b/);return m?m[1]:"";};
+  const todayIndia=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const datePart=v=>{const m=String(v||"").match(/20[0-9]{2}-[0-9]{2}-[0-9]{2}/g);return m?m[m.length-1]:"";};
+  const effectiveStatus=j=>{const end=datePart(j.applicationEnd);if(end&&end<todayIndia())return "closed";return j.status||"—";};
   function render(){
    const term=search.value.trim().toLocaleLowerCase(lang),q=qualification.value.trim().toLocaleLowerCase(lang),d=deadline.value;
    const filtered=jobs.filter(j=>{
