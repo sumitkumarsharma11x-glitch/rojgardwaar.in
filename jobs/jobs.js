@@ -19,12 +19,10 @@
     if(!filtered.length){list.innerHTML='<p class="notice">'+(jobs.length?"No notices match these filters. Try another search or clear the filters.":"Verified job notices are being prepared.")+'</p>';pagination.innerHTML="";return;}
     const sorted=[...filtered].sort((a,b)=>sortDate(b).localeCompare(sortDate(a)));
     list.classList.add("job-list-rows");
-    list.innerHTML=sorted.map((j,index)=>{
+    list.innerHTML='<ul class="rd-post-list">'+sorted.map(j=>{
       const url="./"+encodeURIComponent(j.id)+".html";
-      const current=effectiveStatus(j);
-      const updated=sortDate(j)||"Not stated";
-      return '<article class="job-row"><span class="job-row-number">'+(index+1)+'.</span><div class="job-row-main"><h3><a href="'+url+'">'+esc(field(j,"title"))+'</a></h3><p>'+esc(field(j,"organization"))+' · '+esc(j.state||j.region||"India")+'</p><div class="job-row-meta"><span class="pill '+esc(current)+'">'+esc(statusLabel(current))+'</span><span>'+esc(field(j,"categoryLabel")||j.category||"Government Job")+'</span><span>Last Date: '+esc(j.applicationEnd||"Not stated")+'</span><span>Updated: '+esc(updated)+'</span></div></div></article>';
-    }).join("");
+      return '<li><a href="'+url+'">'+esc(field(j,"title"))+'</a></li>';
+    }).join("")+'</ul>';
     pagination.innerHTML="";
   }
   [search,category,status,state,qualification,deadline].forEach(el=>el.addEventListener("input",render));
