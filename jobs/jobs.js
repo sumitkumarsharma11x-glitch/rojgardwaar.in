@@ -4,19 +4,20 @@
   const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const field=(j,k)=>j[k+(lang==="hi"?"Hi":lang==="bn"?"Bn":"")]||j[k]||"";
   const statusLabel=v=>({open:"Applications open",upcoming:"Upcoming",closed:"Applications closed"}[v]||v||"—");
+  const effectiveStatus=j=>{const end=datePart(j.applicationEnd);if(end&&end<new Date().toISOString().slice(0,10))return "closed";return j.status||"—";};
   const datePart=v=>{const m=String(v||"").match(/\b(20\d{2}-\d{2}-\d{2})\b/);return m?m[1]:"";};
   function render(){
    const term=search.value.trim().toLocaleLowerCase(lang),q=qualification.value.trim().toLocaleLowerCase(lang),d=deadline.value;
    const filtered=jobs.filter(j=>{
     const hay=[field(j,"title"),field(j,"organization"),field(j,"qualification"),field(j,"location"),j.title,j.organization,j.qualification,j.location,j.category].join(" ").toLocaleLowerCase(lang);
     const end=datePart(j.applicationEnd);
-    return (!term||hay.includes(term))&&(!q||field(j,"qualification").toLocaleLowerCase(lang).includes(q)||String(j.qualification||"").toLocaleLowerCase().includes(q))&&(category.value==="all"||j.category===category.value)&&(status.value==="all"||j.status===status.value)&&(state.value==="all"||(state.value==="central"?j.region==="central":j.state===state.value))&&(!d||(end&&end>=d));
+    return (!term||hay.includes(term))&&(!q||field(j,"qualification").toLocaleLowerCase(lang).includes(q)||String(j.qualification||"").toLocaleLowerCase().includes(q))&&(category.value==="all"||j.category===category.value)&&(status.value==="all"||effectiveStatus(j)===status.value)&&(state.value==="all"||(state.value==="central"?j.region==="central":j.state===state.value))&&(!d||(end&&end>=d));
    });
    count.textContent=filtered.length+(lang==="hi"?" सूचनाएँ":lang==="bn"?"টি বিজ্ঞপ্তি":" notices");
    if(!filtered.length){list.innerHTML='<p class="notice">'+(jobs.length?"No notices match these filters. Try another search or clear the filters.":"Verified job notices are being prepared.")+'</p>';pagination.innerHTML="";return;}
    const pages=Math.max(1,Math.ceil(filtered.length/pageSize));if(currentPage>pages)currentPage=pages;
    const start=(currentPage-1)*pageSize,visible=filtered.slice(start,start+pageSize);
-   list.innerHTML=visible.map(j=>{const url="./"+encodeURIComponent(j.id)+".html";return '<article class="job-card"><h3><a href="'+url+'">'+esc(field(j,"title"))+'</a></h3><p>'+esc(field(j,"organization"))+' · '+esc(field(j,"location")||"India")+'</p><p>Qualification: '+esc(field(j,"qualification")||"See official notification")+'</p><div class="meta"><span class="pill '+esc(j.status)+'">'+esc(statusLabel(j.status))+'</span><span class="pill">'+esc(field(j,"categoryLabel")||j.category)+'</span><span class="pill">'+esc(j.state||j.region||"—")+'</span></div><p>Last verified: '+esc(j.lastChecked||"—")+'</p></article>';}).join("");
+   list.innerHTML=visible.map(j=>{const url="./"+encodeURIComponent(j.id)+".html";return '<article class="job-card"><h3><a href="'+url+'">'+esc(field(j,"title"))+'</a></h3><p>'+esc(field(j,"organization"))+' · '+esc(field(j,"location")||"India")+'</p><p>Qualification: '+esc(field(j,"qualification")||"See official notification")+'</p><div class="meta"><span class="pill '+esc(j.status)+'">'+esc(statusLabel(effectiveStatus(j)))+'</span><span class="pill">'+esc(field(j,"categoryLabel")||j.category)+'</span><span class="pill">'+esc(j.state||j.region||"—")+'</span></div><p>Last verified: '+esc(j.lastChecked||"—")+'</p></article>';}).join("");
    pagination.innerHTML=pages>1?'<button type="button" class="button secondary" data-page="'+(currentPage-1)+'" '+(currentPage===1?"disabled":"")+'>Previous</button><span>Page '+currentPage+' / '+pages+'</span><button type="button" class="button secondary" data-page="'+(currentPage+1)+'" '+(currentPage===pages?"disabled":"")+'>Next</button>':"";
    pagination.querySelectorAll("button[data-page]").forEach(b=>b.addEventListener("click",()=>{currentPage=Number(b.dataset.page);render();}));
   }
