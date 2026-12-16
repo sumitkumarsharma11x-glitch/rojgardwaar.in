@@ -580,3 +580,52 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .home-board-layout .home-state-column{width:100%;min-width:0}
 @media(max-width:1000px){.home-board-layout{grid-template-columns:minmax(0,1fr) 200px;gap:12px}.home-board-layout .home-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.home-board-layout{grid-template-columns:1fr}.home-board-layout .home-status-grid{grid-template-columns:1fr}.home-board-layout .home-state-column{order:2}}
+
+/* Final homepage layout correction: centered Latest Updates board */
+.home-status-board{
+  width:min(1280px,calc(100% - 40px));
+  max-width:1280px;
+  margin:24px auto 30px;
+  padding:22px 0 0;
+  box-sizing:border-box;
+}
+.home-status-board>h2{
+  margin:0 0 8px;
+  font-size:clamp(23px,2.2vw,30px);
+  line-height:1.25;
+}
+.home-status-board>.rd-lead{margin:0 0 16px;max-width:850px}
+.home-board-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 230px;
+  gap:18px;
+  align-items:start;
+  width:100%;
+}
+.home-board-layout .home-status-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  min-width:0;
+  align-items:stretch;
+}
+.home-status-column,.home-state-column{min-width:0;min-height:100%}
+.home-status-column ul{padding:6px 14px 8px 28px}
+.home-status-column li{overflow-wrap:anywhere}
+.home-state-column ul{padding:8px 14px}
+.home-state-column li{overflow-wrap:anywhere}
+@media(max-width:1050px){
+ .home-board-layout{grid-template-columns:minmax(0,1fr) 205px;gap:12px}
+ .home-board-layout .home-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .home-status-board{width:calc(100% - 28px);margin:16px auto 22px;padding-top:14px}
+ .home-board-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .home-board-layout .home-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .home-state-column{order:2}
+}
+@media(max-width:520px){
+ .home-board-layout .home-status-grid{grid-template-columns:minmax(0,1fr)}
+ .home-status-column h3,.home-state-column h3{font-size:18px}
+ .home-status-column li{font-size:13px;padding:8px 0}
+}
