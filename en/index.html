@@ -8,9 +8,10 @@
   <p class="rd-lead">नई भर्ती, Admit Card और Result की ताज़ा एवं पुरानी सूचनाएँ एक ही जगह देखें।</p>
   <div class="home-board-layout">
   <div class="home-status-grid">
-    <section class="home-status-column"><h3>Result</h3><ul id="home-result-list"><li>परिणाम अपडेट लोड हो रहे हैं…</li></ul><a class="home-status-more" href="/updates/">सभी Results देखें →</a></section>
-    <section class="home-status-column"><h3>Admit Card</h3><ul id="home-admit-list"><li>Admit Card अपडेट लोड हो रहे हैं…</li></ul><a class="home-status-more" href="/updates/">सभी Admit Cards देखें →</a></section>
-    <section class="home-status-column"><h3>Latest Job</h3><ul id="home-job-list"><li>भर्ती अपडेट लोड हो रहे हैं…</li></ul><a class="home-status-more" href="/jobs/">सभी Latest Jobs देखें →</a></section>
+    <section class="home-status-column"><h3>Latest Job</h3><ul id="home-job-list"><li>भर्ती अपडेट लोड हो रहे हैं…</li></ul><a class="home-status-more" href="/jobs/">View All Jobs →</a></section>
+    <section class="home-status-column"><h3>Results</h3><ul id="home-result-list"><li>परिणाम अपडेट लोड हो रहे हैं…</li></ul><a class="home-status-more" href="/updates/">View All Updates →</a></section>
+    <section class="home-status-column"><h3>Admit Card</h3><ul id="home-admit-list"><li>Admit Card अपडेट लोड हो रहे हैं…</li></ul><a class="home-status-more" href="/updates/">View All Updates →</a></section>
+    <section class="home-status-column"><h3>Answer Key</h3><ul id="home-answer-list"><li>Answer Key अपडेट लोड हो रहे हैं…</li></ul><a class="home-status-more" href="/updates/">View All Updates →</a></section>
   </div>
   <aside class="home-state-column"><h3>State Wise Jobs</h3><ul><li><a href="/jobs/central/">Central Government Jobs</a></li><li><a href="/jobs/west-bengal/">West Bengal Jobs</a></li><li><a href="/jobs/jharkhand/">Jharkhand Jobs</a></li><li><a href="/jobs/bihar/">Bihar Jobs</a></li></ul><a class="home-status-more" href="/jobs/">View All Government Jobs →</a></aside>
 </div>
@@ -25,17 +26,17 @@
 <script>(function(){const root=document.getElementById('home-latest-jobs');if(!root)return;const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));fetch('/jobs/data/jobs.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{const jobs=data.filter(j=>j&&j.id&&j.title&&j.organization&&j.lastChecked).sort((a,b)=>String(b.lastChecked).localeCompare(String(a.lastChecked))).slice(0,4);root.innerHTML=jobs.length?jobs.map(j=>'<article class="rd-card"><div class="rd-ic">🇮🇳</div><h3><a href="/jobs/job.html?id='+encodeURIComponent(j.id)+'">'+esc(j.title)+'</a></h3><p>'+esc(j.organization)+'</p><p>Last checked: '+esc(j.lastChecked)+'</p><a href="/jobs/job.html?id='+encodeURIComponent(j.id)+'">View details →</a></article>').join(''):'<article class="rd-card"><h3>No verified vacancies listed right now.</h3></article>';}).catch(()=>{root.innerHTML='<article class="rd-card"><h3>Job list could not be loaded.</h3><a href="/jobs/">Open Jobs Portal →</a></article>';});})();</script><script>(function(){const root=document.getElementById('home-latest-updates');if(!root)return;const lang='en';const locale='en-IN';const empty='No newly published recruitment updates are available right now.';const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const field=(j,k)=>j[k+(lang==='hi'?'Hi':lang==='bn'?'Bn':'')]||j[k]||'';const fmt=d=>{const x=new Date(d+'T00:00:00');return Number.isNaN(x.getTime())?d:new Intl.DateTimeFormat(locale,{day:'2-digit',month:'short',year:'numeric'}).format(x)};fetch('/jobs/data/jobs.json').then(r=>{if(!r.ok)throw new Error('Could not load jobs data');return r.json();}).then(data=>{if(!Array.isArray(data))throw new Error('Invalid jobs data');const jobs=data.filter(j=>j&&j.id&&j.title&&(j.publishedAt||j.lastUpdated||j.lastChecked)).sort((a,b)=>String(b.publishedAt||b.lastUpdated||b.lastChecked).localeCompare(String(a.publishedAt||a.lastUpdated||a.lastChecked))).slice(0,4);if(!jobs.length){root.innerHTML='<p class="home-update-empty">'+esc(empty)+'</p>';return;}root.innerHTML=jobs.map(j=>{const date=j.publishedAt||j.lastUpdated||j.lastChecked;const href=(lang==='hi'?'/hi':lang==='bn'?'/bn':'')+'/jobs/'+encodeURIComponent(j.id)+'.html';return '<a class="home-update-row" href="'+href+'"><span class="home-update-tag tag-jobs">'+esc(field(j,'categoryLabel')||(lang==='hi'?'भर्ती':lang==='bn'?'নিয়োগ':'Recruitment'))+'</span><strong>'+esc(field(j,'title'))+'</strong><time datetime="'+esc(date)+'">'+esc(fmt(date))+'</time><b class="home-row-arrow">›</b></a>';}).join('');}).catch(()=>{root.innerHTML='<p class="home-update-empty">'+esc(empty)+' <a href="'+(lang==='hi'?'/hi':lang==='bn'?'/bn':'')+'/jobs/">'+(lang==='hi'?'सभी भर्ती देखें':lang==='bn'?'সব নিয়োগ দেখুন':'View all jobs')+'</a></p>';});})();</script><script>
 (function(){
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const result=document.getElementById("home-result-list"),admit=document.getElementById("home-admit-list"),jobsRoot=document.getElementById("home-job-list");
- if(!result||!admit||!jobsRoot)return;
+ const result=document.getElementById("home-result-list"),admit=document.getElementById("home-admit-list"),answer=document.getElementById("home-answer-list"),jobsRoot=document.getElementById("home-job-list");
+ if(!result||!admit||!answer||!jobsRoot)return;
  const empty="अभी इस श्रेणी में सत्यापित अपडेट उपलब्ध नहीं है।";
  const render=(root,items)=>{root.innerHTML=items.length?items.map(x=>'<li><a href="'+esc(x.url)+'">'+esc(x.title)+'</a></li>').join(""):'<li class="home-status-empty">'+empty+'</li>';};
  fetch("/updates/").then(r=>{if(!r.ok)throw Error("updates");return r.text();}).then(html=>{
    const doc=new DOMParser().parseFromString(html,"text/html");
    const cards=[...doc.querySelectorAll(".job-card")].map(card=>{const a=card.querySelector("h2 a,h3 a,a");return a?{title:a.textContent.trim(),url:new URL(a.getAttribute("href"),location.origin).pathname}:null;}).filter(Boolean);
-   const results=cards.filter(x=>/(result|merit list|score card|selection list|final list)/i.test(x.title)).slice(0,6);
-   const admits=cards.filter(x=>/(admit card|hall ticket|call letter)/i.test(x.title)).slice(0,6);
-   render(result,results);render(admit,admits);
- }).catch(()=>{render(result,[]);render(admit,[]);});
+   render(result,cards.filter(x=>/(result|merit list|score card|selection list|final list)/i.test(x.title)).slice(0,6));
+   render(admit,cards.filter(x=>/(admit card|hall ticket|call letter)/i.test(x.title)).slice(0,6));
+   render(answer,cards.filter(x=>/(answer key|response sheet|objection)/i.test(x.title)).slice(0,6));
+ }).catch(()=>{render(result,[]);render(admit,[]);render(answer,[]);});
  fetch("/jobs/data/jobs.json").then(r=>{if(!r.ok)throw Error("jobs");return r.json();}).then(data=>{
    const items=(Array.isArray(data)?data:[]).filter(j=>j&&j.id&&j.title).sort((a,b)=>String(b.publishedAt||b.lastUpdated||b.lastChecked||"").localeCompare(String(a.publishedAt||a.lastUpdated||a.lastChecked||""))).slice(0,8).map(j=>({title:j.title,url:"/jobs/"+encodeURIComponent(j.id)+".html"}));
    render(jobsRoot,items);
