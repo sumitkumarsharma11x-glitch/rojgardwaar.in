@@ -14,6 +14,9 @@
   const L = labels[lang] || labels.en;
   const field = (job,key) => job[key + (lang==="hi"?"Hi":lang==="bn"?"Bn":"")] || job[key] || "";
   const escape = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const todayIndia=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const datePart = value => {const dates=String(value||"").match(/20[0-9]{2}-[0-9]{2}-[0-9]{2}/g);return dates?dates[dates.length-1]:"";};
+  const effectiveStatus = job => {const end=datePart(job.applicationEnd);if(end&&end<todayIndia())return "closed";return job.status||"—";};
   const matches = job => region === "central"
     ? job.region === "central"
     : job.region === "state" && job.state === region;
@@ -23,11 +26,12 @@
       .sort((a,b)=>String(b.publishedAt || b.lastUpdated || b.lastChecked || "").localeCompare(String(a.publishedAt || a.lastUpdated || a.lastChecked || "")));
     count.textContent = jobs.length;
     if(!jobs.length){list.innerHTML='<p class="notice">'+escape(L.empty)+'</p>';return;}
-    const active=jobs.filter(j=>j.status!=="closed");
-    const closed=jobs.filter(j=>j.status==="closed");
+    const active=jobs.filter(j=>effectiveStatus(j)!=="closed");
+    const closed=jobs.filter(j=>effectiveStatus(j)==="closed");
     const renderGroup=(items,label)=>items.length?'<h3 class="region-group-title">'+escape(label)+'</h3>'+items.map(j=>{
       const url=(lang==="en"?"/jobs/":"/"+lang+"/jobs/")+encodeURIComponent(j.id)+".html";
-      const status=L[j.status]||j.status||"";
+      const currentStatus=effectiveStatus(j);
+      const status=L[currentStatus]||currentStatus||"";
       return '<article class="job-card"><h3><a href="'+url+'">'+escape(field(j,"title"))+'</a></h3>'+
       '<p><strong>'+escape(L.org)+':</strong> '+escape(field(j,"organization"))+'</p>'+
       '<p><strong>'+escape(L.vac)+':</strong> '+escape(field(j,"vacancies")||"See notification")+'</p>'+
