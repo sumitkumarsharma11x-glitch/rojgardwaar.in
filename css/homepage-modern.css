@@ -561,3 +561,15 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .home-status-empty{color:#68748a;font-size:13px}
 .home-status-more{display:block;padding:10px 13px;border-top:1px solid #edf0f5;text-align:center;font-weight:750;font-size:13px;text-decoration:none;background:#fafbff}
 @media(max-width:760px){.home-status-grid{grid-template-columns:1fr}.home-status-column h3{font-size:19px}}
+
+/* State-wise government jobs sidebar beside homepage update columns */
+.home-status-grid{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(175px,.72fr)}
+.home-state-column{min-width:0;background:#fff;border:1px solid #e1a33a;border-radius:3px;overflow:hidden;box-shadow:0 5px 18px rgba(26,48,94,.07)}
+.home-state-column h3{margin:0;padding:9px 10px;background:#173d7a;color:#fff;text-align:center;font-size:18px;line-height:1.3}
+.home-state-column ul{list-style:none;margin:0;padding:7px 12px}
+.home-state-column li{padding:10px 0;border-bottom:1px solid #edf0f5;line-height:1.35;font-size:13px}
+.home-state-column li:last-child{border-bottom:0}
+.home-state-column li a{color:#174b9a;font-weight:700;text-decoration:none}
+.home-state-column li a:hover{text-decoration:underline}
+@media(max-width:1000px){.home-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.home-status-grid{grid-template-columns:1fr}.home-state-column h3{font-size:19px}}
