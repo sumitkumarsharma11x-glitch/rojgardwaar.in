@@ -23,14 +23,7 @@
   const matches=job=>region==="central"?job.region==="central":job.region==="state"&&job.state===region;
   const card=job=>{
     const url=(lang==="en"?"/jobs/":"/"+lang+"/jobs/")+encodeURIComponent(job.id)+".html";
-    const current=status(job);
-    return '<article class="job-card"><h3><a href="'+url+'">'+esc(field(job,"title"))+'</a></h3>'+
-      '<p><strong>'+esc(L.org)+':</strong> '+esc(field(job,"organization"))+'</p>'+
-      '<p><strong>'+esc(L.vac)+':</strong> '+esc(field(job,"vacancies")||"See notification")+'</p>'+
-      '<p><strong>'+esc(L.deadline)+':</strong> '+esc(job.applicationEnd||"See official notification")+'</p>'+
-      '<p><strong>'+esc(L.verified)+':</strong> '+esc(job.lastChecked||"—")+'</p>'+
-      '<div class="meta"><span class="pill '+esc(current)+'">'+esc(L[current]||current)+'</span><span class="pill">'+esc(field(job,"categoryLabel")||job.category||"")+'</span></div>'+
-      '<p><a class="apply-link" href="'+url+'">'+esc(L.view)+' →</a></p></article>';
+    return '<li><a href="'+url+'">'+esc(field(job,"title"))+'</a></li>';
   };
   fetch("/jobs/data/jobs.json").then(response=>{if(!response.ok)throw Error("Job data unavailable");return response.json();}).then(data=>{
     if(!Array.isArray(data))throw Error("Invalid job data");
@@ -39,8 +32,8 @@
     const active=jobs.filter(job=>status(job)!=="closed");
     latestCount.textContent=jobs.length;
     openCount.textContent=active.length;
-    latest.innerHTML=jobs.length?jobs.map(card).join(""):'<p class="notice">'+esc(L.empty)+'</p>';
-    open.innerHTML=active.length?active.map(card).join(""):'<p class="notice">'+esc(L.noOpen)+'</p>';
+    latest.innerHTML=jobs.length?'<ul class="rd-post-list">'+jobs.map(card).join("")+'</ul>':'<p class="notice">'+esc(L.empty)+'</p>';
+    open.innerHTML=active.length?'<ul class="rd-post-list">'+active.map(card).join("")+'</ul>':'<p class="notice">'+esc(L.noOpen)+'</p>';
   }).catch(()=>{
     latestCount.textContent="—";openCount.textContent="—";
     latest.innerHTML='<p class="notice">'+esc(L.empty)+'</p>';
