@@ -8,6 +8,8 @@
   const latestCount=root.querySelector("[data-latest-count]");
   const openCount=root.querySelector("[data-open-count]");
   if(!latest||!open||!latestCount||!openCount)return;
+  const openSection=open.closest(".results");
+  if(openSection)openSection.remove();
   const labels={
     en:{open:"Applications open",upcoming:"Upcoming",closed:"Applications closed",empty:"No verified recruitment notices are currently listed for this region.",vac:"Vacancies",org:"Organization",verified:"Last verified",view:"Read article",deadline:"Last date",noOpen:"There are no verified notices with an active application window at present."},
     hi:{open:"आवेदन जारी",upcoming:"जल्द शुरू",closed:"आवेदन बंद",empty:"इस क्षेत्र के लिए अभी कोई सत्यापित भर्ती सूचना उपलब्ध नहीं है।",vac:"रिक्तियाँ",org:"संस्था",verified:"अंतिम जाँच",view:"पूरा लेख पढ़ें",deadline:"अंतिम तारीख",noOpen:"फिलहाल आवेदन की तारीख के अनुसार कोई खुली सत्यापित भर्ती उपलब्ध नहीं है।"},
