@@ -573,3 +573,10 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .home-state-column li a:hover{text-decoration:underline}
 @media(max-width:1000px){.home-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.home-status-grid{grid-template-columns:1fr}.home-state-column h3{font-size:19px}}
+
+/* Correct homepage composition: three update columns plus a separate right sidebar */
+.home-board-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start}
+.home-board-layout .home-status-grid{grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+.home-board-layout .home-state-column{width:100%;min-width:0}
+@media(max-width:1000px){.home-board-layout{grid-template-columns:minmax(0,1fr) 200px;gap:12px}.home-board-layout .home-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.home-board-layout{grid-template-columns:1fr}.home-board-layout .home-status-grid{grid-template-columns:1fr}.home-board-layout .home-state-column{order:2}}
