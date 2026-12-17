@@ -3,33 +3,46 @@
   if (!root) return;
   const region = root.dataset.region;
   const lang = (document.documentElement.lang || "en").slice(0, 2);
-  const latest = root.querySelector("[data-latest-items]");
-  const latestCount = root.querySelector("[data-latest-count]");
+  const latest = root.querySelector("[data-latest-items], [data-region-items]");
+  const latestCount = root.querySelector("[data-latest-count], [data-region-count]");
   if (!latest || !latestCount) return;
-  const openSection = document.querySelector("[data-open-items]")?.closest(".results");
-  if (openSection) openSection.remove();
   const labels = {
-    en: { empty: "No verified recruitment notices are currently listed for this region." },
-    hi: { empty: "इस क्षेत्र के लिए अभी कोई सत्यापित भर्ती सूचना उपलब्ध नहीं है।" },
-    bn: { empty: "এই অঞ্চলের জন্য বর্তমানে কোনও যাচাইকৃত নিয়োগের বিজ্ঞপ্তি নেই।" }
+    en: { empty: "No verified recruitment notices are currently listed for this region.", updateEmpty: "No verified state-specific updates are currently published." },
+    hi: { empty: "इस क्षेत्र के लिए अभी कोई सत्यापित भर्ती सूचना उपलब्ध नहीं है।", updateEmpty: "इस राज्य के लिए अभी कोई सत्यापित परीक्षा अपडेट प्रकाशित नहीं है।" },
+    bn: { empty: "এই অঞ্চলের জন্য বর্তমানে কোনও যাচাইকৃত নিয়োগের বিজ্ঞপ্তি নেই।", updateEmpty: "এই রাজ্যের জন্য বর্তমানে কোনও যাচাইকৃত পরীক্ষার আপডেট প্রকাশিত হয়নি।" }
   };
   const L = labels[lang] || labels.en;
-  const field = (job, key) => job[key + (lang === "hi" ? "Hi" : lang === "bn" ? "Bn" : "")] || job[key] || "";
+  const field = (post, key) => post[key + (lang === "hi" ? "Hi" : lang === "bn" ? "Bn" : "")] || post[key] || "";
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const matches = job => region === "central" ? job.region === "central" : job.region === "state" && job.state === region;
-  const card = job => {
-    const url = (lang === "en" ? "/jobs/" : "/" + lang + "/jobs/") + encodeURIComponent(job.id) + ".html";
-    return '<li><a href="' + url + '">' + esc(field(job, "title")) + '</a></li>';
-  };
-  fetch("/jobs/data/jobs.json").then(response => {
-    if (!response.ok) throw Error("Job data unavailable");
+  const matchesJob = post => post.postType === "job" && (region === "central" ? post.region === "central" : post.region === "state" && Array.isArray(post.states) && post.states.includes(region));
+  const matchesStateUpdate = post => post.status === "published" && post.postType !== "job" && Array.isArray(post.states) && post.states.includes(region);
+  const href = post => post.url || ((lang === "en" ? "/jobs/" : "/" + lang + "/jobs/") + encodeURIComponent(post.id) + ".html");
+  const list = items => items.length ? '<ul class="rd-post-list">' + items.map(post => '<li><a href="' + esc(href(post)) + '">' + esc(field(post, "title")) + '</a></li>').join("") + '</ul>' : '<p class="notice">' + esc(L.updateEmpty) + '</p>';
+  fetch("/jobs/data/posts.json").then(response => {
+    if (!response.ok) throw Error("Post registry unavailable");
     return response.json();
   }).then(data => {
-    if (!Array.isArray(data)) throw Error("Invalid job data");
-    const jobs = data.filter(job => job && job.id && job.title && job.officialNotificationUrl && matches(job))
-      .sort((a, b) => String(b.publishedAt || b.lastUpdated || b.lastChecked || "").localeCompare(String(a.publishedAt || a.lastUpdated || a.lastChecked || "")));
+    if (!Array.isArray(data)) throw Error("Invalid post registry");
+    const live = data.filter(post => post && post.status === "published" && post.id && post.title && post.officialUrl && post.updatedAt);
+    const jobs = live.filter(matchesJob).sort((a,b) => String(b.publishedAt || b.updatedAt).localeCompare(String(a.publishedAt || a.updatedAt)));
     latestCount.textContent = jobs.length;
-    latest.innerHTML = jobs.length ? '<ul class="rd-post-list">' + jobs.map(card).join("") + '</ul>' : '<p class="notice">' + esc(L.empty) + '</p>';
+    latest.innerHTML = jobs.length ? list(jobs) : '<p class="notice">' + esc(L.empty) + '</p>';
+    const sectionMap = [
+      { type: "admit-card", pattern: /admit/i },
+      { type: "result", pattern: /result/i },
+      { type: "answer-key", pattern: /answer/i }
+    ];
+    root.parentElement.querySelectorAll("section.results").forEach(section => {
+      const heading = section.querySelector(".results-heading h2");
+      if (!heading) return;
+      const match = sectionMap.find(item => item.pattern.test(heading.textContent));
+      if (!match) return;
+      const target = section.querySelector(".job-list");
+      if (!target) return;
+      const items = live.filter(post => post.postType === match.type && matchesStateUpdate(post))
+        .sort((a,b) => String(b.publishedAt || b.updatedAt).localeCompare(String(a.publishedAt || a.updatedAt)));
+      target.innerHTML = list(items);
+    });
   }).catch(() => {
     latestCount.textContent = "—";
     latest.innerHTML = '<p class="notice">' + esc(L.empty) + '</p>';
