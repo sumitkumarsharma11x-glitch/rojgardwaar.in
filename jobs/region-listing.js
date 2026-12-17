@@ -15,7 +15,7 @@
   const field = (post, key) => post[key + (lang === "hi" ? "Hi" : lang === "bn" ? "Bn" : "")] || post[key] || "";
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const matchesJob = post => post.postType === "job" && (region === "central" ? post.region === "central" : post.region === "state" && Array.isArray(post.states) && post.states.includes(region));
-  const matchesStateUpdate = post => post.status === "published" && post.postType !== "job" && Array.isArray(post.states) && post.states.includes(region);
+  const matchesStateUpdate = post => post.status === "published" && post.postType !== "job" && (region === "central" ? post.region === "central" : Array.isArray(post.states) && post.states.includes(region));
   const href = post => post.url || ((lang === "en" ? "/jobs/" : "/" + lang + "/jobs/") + encodeURIComponent(post.id) + ".html");
   const list = items => items.length ? '<ul class="rd-post-list">' + items.map(post => '<li><a href="' + esc(href(post)) + '">' + esc(field(post, "title")) + '</a></li>').join("") + '</ul>' : '<p class="notice">' + esc(L.updateEmpty) + '</p>';
   fetch("/jobs/data/posts.json").then(response => {
@@ -28,21 +28,39 @@
     latestCount.textContent = jobs.length;
     latest.innerHTML = jobs.length ? list(jobs) : '<p class="notice">' + esc(L.empty) + '</p>';
     const sectionMap = [
-      { type: "admit-card", pattern: /admit/i },
-      { type: "result", pattern: /result/i },
-      { type: "answer-key", pattern: /answer/i }
+      { type: "admit-card", pattern: /^(all )?admit cards?$/i },
+      { type: "result", pattern: /^(all )?(exam )?results?$/i },
+      { type: "answer-key", pattern: /^(all )?answer keys?$/i }
     ];
+    let foundTypes = new Set();
     root.parentElement.querySelectorAll("section.results").forEach(section => {
       const heading = section.querySelector(".results-heading h2");
       if (!heading) return;
-      const match = sectionMap.find(item => item.pattern.test(heading.textContent));
+      const match = sectionMap.find(item => item.pattern.test(heading.textContent.trim()));
       if (!match) return;
       const target = section.querySelector(".job-list");
       if (!target) return;
+      foundTypes.add(match.type);
       const items = live.filter(post => post.postType === match.type && matchesStateUpdate(post))
         .sort((a,b) => String(b.publishedAt || b.updatedAt).localeCompare(String(a.publishedAt || a.updatedAt)));
       target.innerHTML = list(items);
     });
+    if (foundTypes.size < 3) {
+      const labels = lang === "hi"
+        ? { "admit-card": "Admit Card", result: "Exam Results", "answer-key": "Answer Keys" }
+        : lang === "bn"
+          ? { "admit-card": "Admit Card", result: "পরীক্ষার ফলাফল", "answer-key": "Answer Key" }
+          : { "admit-card": "All Admit Cards", result: "All Exam Results", "answer-key": "All Answer Keys" };
+      const anchor = root;
+      sectionMap.filter(item => !foundTypes.has(item.type)).forEach(item => {
+        const section = document.createElement("section");
+        section.className = "results";
+        const items = live.filter(post => post.postType === item.type && matchesStateUpdate(post))
+          .sort((a,b) => String(b.publishedAt || b.updatedAt).localeCompare(String(a.publishedAt || a.updatedAt)));
+        section.innerHTML = '<div class="results-heading"><h2>' + labels[item.type] + '</h2></div><div class="job-list">' + list(items) + '</div>';
+        anchor.insertAdjacentElement("afterend", section);
+      });
+    }
   }).catch(() => {
     latestCount.textContent = "—";
     latest.innerHTML = '<p class="notice">' + esc(L.empty) + '</p>';
