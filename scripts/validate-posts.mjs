@@ -17,7 +17,7 @@ const errors = [];
 const ids = new Set();
 if (!Array.isArray(posts)) throw new Error("posts.json must contain an array");
 for (const [index, post] of posts.entries()) {
-  const where = \`posts.json[\${index}]\`;
+  const where = `posts.json[${index}]`;
   if (!post || typeof post !== "object") { errors.push(where + ": invalid record"); continue; }
   if (!post.id || typeof post.id !== "string") errors.push(where + ": id is required");
   else if (ids.has(post.id)) errors.push(where + ": duplicate id " + post.id);
@@ -35,4 +35,4 @@ for (const [index, post] of posts.entries()) {
   catch { errors.push(where + ": officialUrl must be a valid http(s) URL"); }
 }
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
-console.log(\`Validated \${posts.length} published posts; \${ids.size} unique IDs.\`);
+console.log(`Validated ${posts.length} published posts; ${ids.size} unique IDs.`);
