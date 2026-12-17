@@ -190,3 +190,9 @@ body:has(.article)>footer a{color:#fff;text-decoration:underline}
 .rd-post-list a:hover{color:#8b1230}
 .job-list .notice{margin:14px 0;background:#fff;color:#4b5563;padding:8px 0}
 @media(max-width:620px){.results{border-radius:0}.job-list{padding:0 14px}.results-heading{padding:9px 10px}}
+
+/* Expandable long post lists */
+.rd-post-list li[hidden]{display:none!important}
+.rd-view-more{display:inline-block;margin:4px 0 8px 20px;padding:8px 18px;border:1px solid #b0183c;border-radius:3px;background:#b0183c;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.rd-view-more:hover{background:#8e1230;border-color:#8e1230}
+.rd-view-more:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
