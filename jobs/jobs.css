@@ -196,3 +196,11 @@ body:has(.article)>footer a{color:#fff;text-decoration:underline}
 .rd-view-more{display:inline-block;margin:4px 0 8px 20px;padding:8px 18px;border:1px solid #b0183c;border-radius:3px;background:#b0183c;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .rd-view-more:hover{background:#8e1230;border-color:#8e1230}
 .rd-view-more:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+
+/* Keep listing section headline text white on the red header bar */
+.results-heading,
+.results-heading h2,
+.results-heading h2 a,
+.results-heading span {
+  color: #fff !important;
+}
