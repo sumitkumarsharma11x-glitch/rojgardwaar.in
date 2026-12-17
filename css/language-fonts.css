@@ -1,0 +1,11 @@
+/* Language-specific homepage typography */
+html[lang="en"] body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+html[lang="hi"] body { font-family: "Noto Sans Devanagari", Mangal, sans-serif; }
+html[lang="bn"] body { font-family: "Noto Sans Bengali", "Noto Sans", sans-serif; }
+html[lang="bn"] .home-status-board,
+html[lang="bn"] .home-status-board * { font-family: "Noto Sans Bengali", "Noto Sans", sans-serif; }
+html[lang="hi"] .home-status-board,
+html[lang="hi"] .home-status-board * { font-family: "Noto Sans Devanagari", Mangal, sans-serif; }
+html[lang="en"] .home-status-board,
+html[lang="en"] .home-status-board * { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+.home-status-empty,.home-status-loading { color:#64748b; font-size:13px; padding:10px 8px; }
