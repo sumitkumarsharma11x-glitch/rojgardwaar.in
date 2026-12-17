@@ -27,5 +27,5 @@
   }
   [search,category,status,state,qualification,deadline].forEach(el=>el.addEventListener("input",render));
   clear.addEventListener("click",()=>{search.value="";category.value="all";status.value="all";state.value="all";qualification.value="";deadline.value="";render();});
-  fetch("./data/jobs.json").then(r=>{if(!r.ok)throw Error("data unavailable");return r.json();}).then(data=>{if(!Array.isArray(data))throw Error("invalid data");jobs=data.filter(j=>j&&j.id&&j.title&&j.organization&&j.officialNotificationUrl&&j.lastChecked).sort((a,b)=>sortDate(b).localeCompare(sortDate(a)));render();}).catch(()=>{count.textContent="—";list.innerHTML='<p class="notice">Job data could not be loaded. Please try again later.</p>';});
+  fetch("./data/posts.json").then(r=>{if(!r.ok)throw Error("data unavailable");return r.json();}).then(data=>{if(!Array.isArray(data))throw Error("invalid data");jobs=data.filter(j=>j&&j.postType==="job"&&j.status==="published"&&j.id&&j.title&&j.organization&&j.officialUrl&&j.updatedAt).sort((a,b)=>sortDate(b).localeCompare(sortDate(a)));render();}).catch(()=>{count.textContent="—";list.innerHTML='<p class="notice">Job data could not be loaded. Please try again later.</p>';});
 })();
