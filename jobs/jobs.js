@@ -6,14 +6,14 @@
   const statusLabel=v=>({open:"Applications open",upcoming:"Upcoming",closed:"Applications closed"}[v]||v||"—");
   const todayIndia=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   const datePart=v=>{const m=String(v||"").match(/20[0-9]{2}-[0-9]{2}-[0-9]{2}/g);return m?m[m.length-1]:"";};
-  const effectiveStatus=j=>{const end=datePart(j.applicationEnd);if(end&&end<todayIndia())return "closed";return j.status||"—";};
+  const effectiveStatus=j=>{const end=datePart(j.applicationEnd);if(end&&end<todayIndia())return "closed";return j.applicationStatus||"—";};
   const sortDate=j=>String(j.publishedAt||j.lastUpdated||j.lastChecked||"");
   function render(){
     const term=search.value.trim().toLocaleLowerCase(lang),q=qualification.value.trim().toLocaleLowerCase(lang),d=deadline.value;
     const filtered=jobs.filter(j=>{
       const hay=[field(j,"title"),field(j,"organization"),field(j,"qualification"),field(j,"location"),j.title,j.organization,j.qualification,j.location,j.category].join(" ").toLocaleLowerCase(lang);
       const end=datePart(j.applicationEnd);
-      return (!term||hay.includes(term))&&(!q||field(j,"qualification").toLocaleLowerCase(lang).includes(q)||String(j.qualification||"").toLocaleLowerCase().includes(q))&&(category.value==="all"||j.category===category.value)&&(status.value==="all"||effectiveStatus(j)===status.value)&&(state.value==="all"||(state.value==="central"?j.region==="central":j.state===state.value))&&(!d||(end&&end>=d));
+      return (!term||hay.includes(term))&&(!q||field(j,"qualification").toLocaleLowerCase(lang).includes(q)||String(j.qualification||"").toLocaleLowerCase().includes(q))&&(category.value==="all"||j.category===category.value)&&(status.value==="all"||effectiveStatus(j)===status.value)&&(state.value==="all"||(state.value==="central"?j.region==="central":Array.isArray(j.states)&&j.states.includes(state.value)))&&(!d||(end&&end>=d));
     });
     count.textContent=filtered.length+" notices";
     if(!filtered.length){list.innerHTML='<p class="notice">'+(jobs.length?"No notices match these filters. Try another search or clear the filters.":"Verified job notices are being prepared.")+'</p>';pagination.innerHTML="";return;}
