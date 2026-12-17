@@ -360,22 +360,18 @@ section[aria-labelledby="real-use-heading"] .rd-card:hover{transform:translateY(
 
 <script>(function(){const root=document.getElementById('home-latest-updates');if(!root)return;const lang='hi';const locale='hi-IN';const empty='अभी कोई नया प्रकाशित भर्ती अपडेट उपलब्ध नहीं है।';const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const field=(j,k)=>j[k+(lang==='hi'?'Hi':lang==='bn'?'Bn':'')]||j[k]||'';const fmt=d=>{const x=new Date(d+'T00:00:00');return Number.isNaN(x.getTime())?d:new Intl.DateTimeFormat(locale,{day:'2-digit',month:'short',year:'numeric'}).format(x)};fetch('/jobs/data/jobs.json').then(r=>{if(!r.ok)throw new Error('Could not load jobs data');return r.json();}).then(data=>{if(!Array.isArray(data))throw new Error('Invalid jobs data');const jobs=data.filter(j=>j&&j.id&&j.title&&(j.publishedAt||j.lastUpdated||j.lastChecked)).sort((a,b)=>String(b.publishedAt||b.lastUpdated||b.lastChecked).localeCompare(String(a.publishedAt||a.lastUpdated||a.lastChecked))).slice(0,4);if(!jobs.length){root.innerHTML='<p class="home-update-empty">'+esc(empty)+'</p>';return;}root.innerHTML=jobs.map(j=>{const date=j.publishedAt||j.lastUpdated||j.lastChecked;const href=(lang==='hi'?'/hi':lang==='bn'?'/bn':'')+'/jobs/'+encodeURIComponent(j.id)+'.html';return '<a class="home-update-row" href="'+href+'"><span class="home-update-tag tag-jobs">'+esc(field(j,'categoryLabel')||(lang==='hi'?'भर्ती':lang==='bn'?'নিয়োগ':'Recruitment'))+'</span><strong>'+esc(field(j,'title'))+'</strong><time datetime="'+esc(date)+'">'+esc(fmt(date))+'</time><b class="home-row-arrow">›</b></a>';}).join('');}).catch(()=>{root.innerHTML='<p class="home-update-empty">'+esc(empty)+' <a href="'+(lang==='hi'?'/hi':lang==='bn'?'/bn':'')+'/jobs/">'+(lang==='hi'?'सभी भर्ती देखें':lang==='bn'?'সব নিয়োগ দেখুন':'View all jobs')+'</a></p>';});})();</script><script>
 (function(){
+ const roots={job:document.getElementById("home-job-list"),"admit-card":document.getElementById("home-admit-list"),result:document.getElementById("home-result-list"),"answer-key":document.getElementById("home-answer-list")};
+ if(!roots.job||!roots["admit-card"]||!roots.result||!roots["answer-key"])return;
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const result=document.getElementById("home-result-list"),admit=document.getElementById("home-admit-list"),answer=document.getElementById("home-answer-list"),jobsRoot=document.getElementById("home-job-list");
- if(!result||!admit||!answer||!jobsRoot)return;
+ const lang=(document.documentElement.lang||"hi").slice(0,2);
+ const field=(p,k)=>p[k+(lang==="hi"?"Hi":lang==="bn"?"Bn":"")]||p[k]||"";
  const empty="अभी इस श्रेणी में सत्यापित अपडेट उपलब्ध नहीं है।";
- const render=(root,items)=>{root.innerHTML=items.length?items.map(x=>'<li><a href="'+esc(x.url)+'">'+esc(x.title)+'</a></li>').join(""):'<li class="home-status-empty">'+empty+'</li>';};
- fetch("/updates/").then(r=>{if(!r.ok)throw Error("updates");return r.text();}).then(html=>{
-   const doc=new DOMParser().parseFromString(html,"text/html");
-   const cards=[...doc.querySelectorAll(".job-card")].map(card=>{const a=card.querySelector("h2 a,h3 a,a");return a?{title:a.textContent.trim(),url:new URL(a.getAttribute("href"),location.origin).pathname}:null;}).filter(Boolean);
-   render(result,cards.filter(x=>/(result|merit list|score card|selection list|final list)/i.test(x.title)).slice(0,6));
-   render(admit,cards.filter(x=>/(admit card|hall ticket|call letter)/i.test(x.title)).slice(0,6));
-   render(answer,cards.filter(x=>/(answer key|response sheet|objection)/i.test(x.title)).slice(0,6));
- }).catch(()=>{render(result,[]);render(admit,[]);render(answer,[]);});
- fetch("/jobs/data/jobs.json").then(r=>{if(!r.ok)throw Error("jobs");return r.json();}).then(data=>{
-   const items=(Array.isArray(data)?data:[]).filter(j=>j&&j.id&&j.title).sort((a,b)=>String(b.publishedAt||b.lastUpdated||b.lastChecked||"").localeCompare(String(a.publishedAt||a.lastUpdated||a.lastChecked||""))).slice(0,8).map(j=>({title:j.title,url:"/jobs/"+encodeURIComponent(j.id)+".html"}));
-   render(jobsRoot,items);
- }).catch(()=>render(jobsRoot,[]));
+ const render=(root,items)=>{root.innerHTML=items.length?items.map(p=>'<li><a href="'+esc(p.url||("/jobs/"+p.id+".html"))+'">'+esc(field(p,"title"))+'</a></li>').join(""):'<li class="home-status-empty">'+empty+'</li>';};
+ fetch("/jobs/data/posts.json").then(r=>{if(!r.ok)throw Error("registry");return r.json();}).then(data=>{
+  const live=data.filter(p=>p&&p.status==="published"&&p.id&&p.title&&p.officialUrl&&p.updatedAt);
+  render(roots.job,live.filter(p=>p.postType==="job").sort((a,b)=>String(b.publishedAt||b.updatedAt).localeCompare(String(a.publishedAt||a.updatedAt))).slice(0,8));
+  ["admit-card","result","answer-key"].forEach(type=>render(roots[type],live.filter(p=>p.postType===type).sort((a,b)=>String(b.publishedAt||b.updatedAt).localeCompare(String(a.publishedAt||a.updatedAt))).slice(0,6)));
+ }).catch(()=>Object.values(roots).forEach(root=>render(root,[])));
 })();
 </script>
 </body>
